@@ -1,0 +1,3965 @@
+{
+  "id": "differential-calculus",
+  "code": "DC",
+  "title": "Differential Calculus",
+  "exam": "IIT JAM MS 2027",
+  "section": "Section 2 — Differential Calculus of One and Two Real Variables",
+  "description": "108 newly authored [PYQ-Style] problems synthesizing the JAM 2027 MS syllabus, Short Notes v2 (Points 1–61), and 2005–2025 PYQs across 26 patterns.",
+  "sourceNote": "98 in-scope PYQs mapped (15 removed ODEs and 3 pure Integral Calculus items separated). PDF Erratum noted on Q114 (mathematically B, printed A).",
+  "notationNotes": [
+    "$\\log x$ denotes the natural logarithm $\\ln x$ (Notes Pt 10).",
+    "$\\lfloor x \\rfloor$ is the greatest integer $\\le x$, $\\{x\\} = x - \\lfloor x \\rfloor$ is the fractional part, and $\\operatorname{sgn}(x)$ is the sign function (Notes Pt 17).",
+    "Mixed partials follow Notes Pt 52: $f_{xy} = \\frac{\\partial}{\\partial x}\\!\\left(\\frac{\\partial f}{\\partial y}\\right)$ and $f_{yx} = \\frac{\\partial}{\\partial y}\\!\\left(\\frac{\\partial f}{\\partial x}\\right)$.",
+    "Hessian notation at a critical point $(a,b)$ follows Notes Pt 57: $r = f_{xx}$, $s = f_{xy}$, $t = f_{yy}$, $\\det H = rt - s^2$.",
+    "Gradient & Lagrange multiplier notation follow Notes Pt 61: $\\nabla f = \\lambda \\nabla g$.",
+    "Polar test for 2D limits follows Notes Pt 48: $f(x,y) = r^n K(\\theta)$."
+  ],
+  "patterns": [
+    {
+      "id": "DC-01",
+      "title": "1D Standard Limits ($0/0, \\infty/\\infty, \\infty-\\infty$) & Parameter Determination",
+      "pyqRefs": "Q67, Q85, Q91",
+      "syllabusStatus": "High-Yield",
+      "underRepresented": false,
+      "notesRefs": "Pts 3, 5, 6, 10, 11, 38",
+      "notesShortcut": "Maclaurin expand one order past leading cancellation; rationalise $\\infty-\\infty$ roots",
+      "spotItFast": "Finite limit with unknown $\\alpha,\\beta$ or cancelling leading terms ($\\tan x - \\sin x$)",
+      "primaryTraps": "Replacing terms *inside a sum/diff* by equivalents; L'Hospital converse-false trap"
+    },
+    {
+      "id": "DC-02",
+      "title": "Power Forms ($1^\\infty, 0^0, \\infty^0$), Growth Rates & Exact-$0\\times\\infty$",
+      "pyqRefs": "Q77",
+      "syllabusStatus": "UNDER-REPRESENTED",
+      "underRepresented": true,
+      "notesRefs": "Pts 7, 9, 10, 11",
+      "notesShortcut": "$1^\\infty \\Rightarrow e^{\\lim g(f-1)}$; take $\\log$ for $0^0,\\infty^0$; $\\log x \\ll x^a \\ll e^{px}$",
+      "spotItFast": "Variable in exponent, $f'(x)\\to L$ at $\\infty$, or floor factor vanishing identically",
+      "primaryTraps": "Forgetting to exponentiate $M \\to e^M$; treating exact $0\\times\\infty$ as indeterminate"
+    },
+    {
+      "id": "DC-03",
+      "title": "Disguised Derivative Limits, Finite-Sum Difference Quotients & FTC/Integral Limits",
+      "pyqRefs": "Q6, Q29, Q76, Q96, Q105, Q106",
+      "syllabusStatus": "High-Yield (2022–23)",
+      "underRepresented": false,
+      "notesRefs": "Pts 11, 22, 38 + FTC",
+      "notesShortcut": "rewrite $n(f(a+p/n)-f(a-q/n))\\to (p+q)f'(a)$; differentiate integral bounds with Leibniz",
+      "spotItFast": "Fixed-$k$ sum times $n$, $\\lim_{h\\to 0}$ with shifted argument, or $\\int_{u(x)}^{v(x)}$ in $0/0$",
+      "primaryTraps": "Confusing fixed-$k$ sum with Riemann sum; missing minus sign on lower bound or chain factor"
+    },
+    {
+      "id": "DC-04",
+      "title": "One-Sided Limits, Floor/Fractional Part, Squeeze & Sequential DNE",
+      "pyqRefs": "Q83",
+      "syllabusStatus": "Moderate / Gap",
+      "underRepresented": false,
+      "notesRefs": "Pts 1, 2, 4, 8, 17",
+      "notesShortcut": "check LHL/RHL; $\\lfloor y\\rfloor \\in (y-1, y]$; bounded $\\times (\\to 0) = 0$; two sequences for DNE",
+      "spotItFast": "$\\lfloor\\cdot\\rfloor, \\{\\cdot\\}, |x|/x, e^{1/x}$, or $\\sin(1/x)$ inside limit",
+      "primaryTraps": "Plugging in limit value before evaluating $\\lfloor\\cdot\\rfloor$ ($1^-$ vs $1^+$); ignoring sign flip for $x<0$"
+    },
+    {
+      "id": "DC-05",
+      "title": "Piecewise Continuity, Jump Cancellation, Floor Compositions & Censored-CDF Jump",
+      "pyqRefs": "Q12, Q62, Q71, Q114",
+      "syllabusStatus": "High-Yield (2025 MS)",
+      "underRepresented": false,
+      "notesRefs": "Pts 12, 13, 15, 16, 17",
+      "notesShortcut": "check LHL, RHL & $f(a)$; product with zero factor kills jump; endpoint one-sided limits",
+      "spotItFast": "Piecewise split, $\\lfloor g(x)\\rfloor$ on $[a,b]$, or $\\min\\{X,c\\}$ / truncated CDF",
+      "primaryTraps": "Assuming disc. $\\times$ conts. = disc.; local min vs max inside $\\lfloor\\cdot\\rfloor$; wrong endpoint check"
+    },
+    {
+      "id": "DC-06",
+      "title": "$\\mathbb{Q}$ vs $\\mathbb{Q}^c$ Split Functions & Oscillatory Continuity",
+      "pyqRefs": "Q42, Q108",
+      "syllabusStatus": "Moderate",
+      "underRepresented": false,
+      "notesRefs": "Pts 14, 18",
+      "notesShortcut": "conts exactly where $g(x)=h(x)$; dense rational/irrational sequences; $|x|^p\\cdot\\text{bdd}\\to 0$",
+      "spotItFast": "Split on $x\\in\\mathbb{Q}$ vs $x\\notin\\mathbb{Q}$, or $\\sin(1/x^q)$ at $0$",
+      "primaryTraps": "Missing roots of $g(x)=h(x)$; forgetting $a_n^{1/n}\\to r<1 \\Rightarrow a_n\\to 0$"
+    },
+    {
+      "id": "DC-07",
+      "title": "IVT, IVP, EVT & Global Mapping Properties (One-One / Onto / Parity)",
+      "pyqRefs": "Q20, Q45, Q52, Q53, Q90, Q113",
+      "syllabusStatus": "High-Yield (2025)",
+      "underRepresented": false,
+      "notesRefs": "Pts 19, 20, 21",
+      "notesShortcut": "IVP+monotone $\\Rightarrow$ conts; IVP+gappy $\\Rightarrow$ const; IVP+inj. $\\Rightarrow$ strictly monotone",
+      "spotItFast": "\"Satisfies IVP\", \"one-one/onto\", odd polynomial, or even/odd $g(x)$",
+      "primaryTraps": "Assuming IVP $\\Rightarrow$ conts; \"at least\" vs \"exactly\"; forgetting $0$ function is both even & odd"
+    },
+    {
+      "id": "DC-08",
+      "title": "1D Differentiability: Modulus, Fractional Power, $\\mathbb{Q}/\\mathbb{Q}^c$ Tangency, Oscillatory, FTC & $D^2$ vs $C^2$",
+      "pyqRefs": "Q2, Q4, Q9, Q22, Q26, Q35, Q58, Q65, Q74, Q84, Q94",
+      "syllabusStatus": "#1 Highest-Yield 1D",
+      "underRepresented": false,
+      "notesRefs": "Pts 22, 31",
+      "notesShortcut": "check conts first, then LHD=RHD; $(x-a)|x-a|$ smooths corner; $g(a)=h(a)$ & $g'(a)=h'(a)$ for $\\mathbb{Q}/\\mathbb{Q}^c$",
+      "spotItFast": "$|x-a|$, $x^{p/q}$, $x^p\\sin(1/x^q)$, $\\int_0^x f$, or \"twice differentiable\"",
+      "primaryTraps": "Assuming $|x|$ always breaks diff.; $D^1 \\Rightarrow C^1$ or $D^2 \\Rightarrow C^2$ false converses"
+    },
+    {
+      "id": "DC-09",
+      "title": "Rolle's Theorem, Iterated Rolle & Exact Root Counting (Poly + Transcendental)",
+      "pyqRefs": "Q1, Q5, Q10, Q39, Q48, Q54, Q55, Q72, Q80, Q95, Q102, Q104, Q112",
+      "syllabusStatus": "#1 Highest-Yield Theorem",
+      "underRepresented": false,
+      "notesRefs": "Pts 23, 24, 25",
+      "notesShortcut": "$n$ roots $\\Rightarrow f^{(k)}$ has $\\ge n-k$; integrating factor $(e^{kx}p)'$; IVT + monotonic intervals",
+      "spotItFast": "\"Number of real roots\", $p'(x)+kp(x)=0$, or $h(x)=(x-a)(x-b)g(x)$",
+      "primaryTraps": "Forgetting endpoint zeros; undercounting transcendental dips near boundary roots"
+    },
+    {
+      "id": "DC-10",
+      "title": "LMVT, Repeated LMVT + Rolle on $f'$, Auxiliary MVT & Asymptotic $f'$",
+      "pyqRefs": "Q10, Q37, Q59, Q111, Q115",
+      "syllabusStatus": "High-Yield (2024–25)",
+      "underRepresented": false,
+      "notesRefs": "Pts 26, 27",
+      "notesShortcut": "equal secant slopes $\\Rightarrow f'(c_1)=f'(c_2) \\Rightarrow f''(c)=0$; LMVT on $[n,n+1]$ gives $\\liminf |f'|=0$",
+      "spotItFast": "Values of $f$ at 3–4 points, $f'(c)=g(f(c))$, or $\\lim_{x\\to\\infty} f(x)=L$",
+      "primaryTraps": "Thinking $f\\to 0\\Rightarrow f'\\to 0$; strictly inc. $\\Rightarrow f'>0$; matching $f$ values instead of slopes"
+    },
+    {
+      "id": "DC-11",
+      "title": "Lipschitz/Hölder Rigidity, Effective Power $p>1$, LMVT & Monotonicity Inequalities",
+      "pyqRefs": "Q7, Q17, Q46, Q47, Q68, Q82, Q89, Q99",
+      "syllabusStatus": "High-Yield",
+      "underRepresented": false,
+      "notesRefs": "Pts 27, 28, 29",
+      "notesShortcut": "compute effective power $p$ of $|g(t)|^\\alpha$: $p>1 \\Rightarrow f$ constant; $|f'|\\le M$ tent bound",
+      "spotItFast": "$|f(x)-f(y)|\\le C|g(x-y)|^\\alpha$, $A(x-y)\\le \\Delta f \\le A(x-y)+B(x-y)^2$, or $f(x)f'(x)<0$",
+      "primaryTraps": "Answering $\\alpha>1$ by habit instead of $p>1$; sign flip dividing by $x-y<0$; assuming $f>0$ in $ff'<0$"
+    },
+    {
+      "id": "DC-12",
+      "title": "Cauchy's Mean Value Theorem & Darboux's Theorem",
+      "pyqRefs": "Q113 (part II)",
+      "syllabusStatus": "UNDER-REPRESENTED",
+      "underRepresented": true,
+      "notesRefs": "Pts 30, 31",
+      "notesShortcut": "$\\frac{f(b)-f(a)}{g(b)-g(a)}=\\frac{f'(c)}{g'(c)}$ requires $g'\\ne 0$; derivatives have IVP (no jump/removable disc.)",
+      "spotItFast": "Ratio of increments of two functions, or \"can $g$ be the derivative of some $f$?\"",
+      "primaryTraps": "Dividing by $g'(c)=0$; assuming $f'$ continuous is needed for IVP"
+    },
+    {
+      "id": "DC-13",
+      "title": "Higher-Order $n$-th Derivatives & Leibniz's Rule for $(uv)^{(n)}$",
+      "pyqRefs": "*(0 PYQs)*",
+      "syllabusStatus": "UNDER-REPRESENTED GAP",
+      "underRepresented": true,
+      "notesRefs": "Pts 32, 33",
+      "notesShortcut": "$u=$ polynomial factor, $v=$ known $n$-th deriv.; trig shift $+\\frac{n\\pi}{2}$; differentiate ODE $n$ times",
+      "spotItFast": "$y^{(n)}(x)$, partial fractions, or $(1-x^2)y''+axy'+by=0$ asking for $y^{(n)}(0)$",
+      "primaryTraps": "Swapping $u,v$; wrong binomial coeff $\\binom{n}{r}$; dropping $(-1)^{n-1}(n-1)!$ in $\\log$"
+    },
+    {
+      "id": "DC-14",
+      "title": "Taylor Polynomials, $f^{(n)}(0)=n![x^n]$, ODE Taylor Coeffs & Lagrange/Cauchy Remainders",
+      "pyqRefs": "Q21, Q14(a)",
+      "syllabusStatus": "UNDER-REPRESENTED GAP",
+      "underRepresented": true,
+      "notesRefs": "Pts 34, 35, 36, 37, 38",
+      "notesShortcut": "read $f^{(n)}(0)$ from series without differentiating; $R_n = \\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}$ vs Cauchy",
+      "spotItFast": "\"Coefficient of $x^n$\", $f^{(k)}(0)$ for large $k$, remainder term $R_n$, or $\\theta\\in(0,1)$",
+      "primaryTraps": "Forgetting to divide/multiply by $n!$; assuming Taylor series always converges to $f$ ($e^{-1/x^2}$)"
+    },
+    {
+      "id": "DC-15",
+      "title": "Critical vs Stationary Points, 1st/2nd/Higher-Order Tests & Endpoint Conditions",
+      "pyqRefs": "Q14(a), Q16, Q69, Q75, Q81",
+      "syllabusStatus": "High-Yield",
+      "underRepresented": false,
+      "notesRefs": "Pts 39, 40, 41, 42",
+      "notesShortcut": "$f'=\\dots=f^{(n-1)}=0, f^{(n)}\\ne 0$: even gives extremum, odd gives inflection; endpoint $f'(a)\\le 0$ for max",
+      "spotItFast": "Non-diff. corners, vanishing low derivatives, endpoint extrema, or $x^p(c+\\sin(1/x))$",
+      "primaryTraps": "Assuming endpoint max forces $f'(a)=0$; assuming local min implies monotonicity near $0$"
+    },
+    {
+      "id": "DC-16",
+      "title": "Global Extrema on $[a,b]$ & Unbounded Domains ($\\mathbb{R}, [0,\\infty)$)",
+      "pyqRefs": "Q3, Q25, Q63, Q88, Q110",
+      "syllabusStatus": "High-Yield (2024)",
+      "underRepresented": false,
+      "notesRefs": "Pts 42, 43",
+      "notesShortcut": "compare interior CPs (incl. cusps) + endpoints; check $f'>0$ or $f''\\ge c>0$ coercivity",
+      "spotItFast": "$(x-c)^{2/3}$ on $[a,b]$, rational on $\\mathbb{R}$, or quadratic + trig on $\\mathbb{R}$",
+      "primaryTraps": "Dropping endpoints; reporting maximizer $x^*$ instead of max value $f(x^*)$; ignoring $x\\to\\pm\\infty$"
+    },
+    {
+      "id": "DC-17",
+      "title": "Convexity, Concavity & Points of Inflection",
+      "pyqRefs": "Q46, Q110 (indirect)",
+      "syllabusStatus": "UNDER-REPRESENTED GAP",
+      "underRepresented": true,
+      "notesRefs": "Pt 44",
+      "notesShortcut": "candidate $f''=0$ or DNE, confirm **sign change** of $f''$",
+      "spotItFast": "\"Point of inflection\", \"convex/concave on $\\mathbb{R}$\", or parameter for zero inflections",
+      "primaryTraps": "Treating $f''(c)=0$ alone as inflection ($x^4$); counting vertical asymptote as inflection"
+    },
+    {
+      "id": "DC-18",
+      "title": "2D Limits, Continuity & Boundedness: Polar $r^n K(\\theta)$ & Non-Linear Paths",
+      "pyqRefs": "Q8, Q23, Q34",
+      "syllabusStatus": "High-Yield",
+      "underRepresented": false,
+      "notesRefs": "Pts 45–50",
+      "notesShortcut": "match denominator degree with $x=my^k$; polar $r^n K(\\theta)$ proves existence; 3 boundedness checks",
+      "spotItFast": "$\\lim_{(x,y)\\to(0,0)}$ ratio, power $p$ for existence, or \"is $f$ bounded?\"",
+      "primaryTraps": "Concluding limit exists from all lines $y=mx$; missing zero-denominator curve $x+y=0$"
+    },
+    {
+      "id": "DC-19",
+      "title": "1st-Order Partial Derivatives: Limit Defn, Non-Smooth Slices & Radial $r\\sin(1/r)$",
+      "pyqRefs": "Q30, Q109",
+      "syllabusStatus": "High-Yield (2024)",
+      "underRepresented": false,
+      "notesRefs": "Pt 51",
+      "notesShortcut": "rules away from $(0,0)$, limit defn at $(0,0)$; slice along $y=b$ for $f_x$",
+      "spotItFast": "$|xy|$, $\\sqrt{x^2+y^2}\\sin(1/r)$, or piecewise 2D asking where $f_x$ exists",
+      "primaryTraps": "Writing $\\sqrt{h^2}=h$; assuming $|xy|$ kills $f_x(0,0)$; assuming disc. $\\Rightarrow f_x,f_y$ DNE"
+    },
+    {
+      "id": "DC-20",
+      "title": "2D Differentiability, Continuous Partials vs Differentiability & Bounded Partials",
+      "pyqRefs": "Q11, Q14(b), Q86, Q92, Q97, Q103",
+      "syllabusStatus": "#1 Highest-Yield 2D",
+      "underRepresented": false,
+      "notesRefs": "Pt 53",
+      "notesShortcut": "test $\\frac{\\Delta f - df}{\\sqrt{h^2+k^2}}\\to 0$ in polar; $C^1\\Rightarrow$ diff., converse FALSE",
+      "spotItFast": "Homogeneous deg-1 rational, $r^2\\sin(1/r)$, or \"which is FALSE / NOT true?\"",
+      "primaryTraps": "Assuming conts + partials exist $\\Rightarrow$ diff.; assuming $f_x$ disc. or bounded $\\Rightarrow$ not diff."
+    },
+    {
+      "id": "DC-21",
+      "title": "Mixed Second-Order Partials ($f_{xy}$ vs $f_{yx}$, Schwarz/Clairaut Non-Equality)",
+      "pyqRefs": "*(0 PYQs)*",
+      "syllabusStatus": "UNDER-REPRESENTED GAP",
+      "underRepresented": true,
+      "notesRefs": "Pt 52",
+      "notesShortcut": "compute $f_{xy}(0,0)=\\lim_{h\\to 0}\\frac{f_y(h,0)-f_y(0,0)}{h}$ & $f_{yx}(0,0)$ directly via limit defn",
+      "spotItFast": "$\\frac{xy(ax^2-by^2)}{x^2+y^2}$, $x^2\\tan^{-1}(y/x)$, or comparing $f_{xy}(0,0)$ and $f_{yx}(0,0)$",
+      "primaryTraps": "Applying $f_{xy}=f_{yx}$ blindly when mixed partials are discontinuous; swapping order convention"
+    },
+    {
+      "id": "DC-22",
+      "title": "Total Differential, Multivariable Chain Rule, Implicit Diff. & Euler's Theorem",
+      "pyqRefs": "Q49",
+      "syllabusStatus": "UNDER-REPRESENTED GAP",
+      "underRepresented": true,
+      "notesRefs": "Pts 50, 54, 55",
+      "notesShortcut": "$xf_x+yf_y=nf$, $x^2f_{xx}+2xyf_{xy}+y^2f_{yy}=n(n-1)f$; apply to $g^{-1}(u)$; $dy/dx=-F_x/F_y$",
+      "spotItFast": "$xf_x+yf_y$, $u=\\sin^{-1}(\\text{homog.})$, $\\int_0^x\\int_0^x f$, or $F(x,y)=0$",
+      "primaryTraps": "Applying Euler directly to $u$ instead of $g^{-1}(u)$; missing cross term $2xyf_{xy}$ or 1D FTC trap"
+    },
+    {
+      "id": "DC-23",
+      "title": "Unconstrained 2D Critical Points & Standard Hessian Test ($rt-s^2\\ne 0$)",
+      "pyqRefs": "Q28, Q33, Q66, Q87, Q98, Q101",
+      "syllabusStatus": "High-Yield",
+      "underRepresented": false,
+      "notesRefs": "Pts 56, 57",
+      "notesShortcut": "verify $f_x=f_y=0$ FIRST; factor $f_x=0$ for all branches; separable $g(x)-g(y)$ shortcut",
+      "spotItFast": "\"Point $(a,b)$ is...\", \"number of critical points\", or saddle/local max/min",
+      "primaryTraps": "Classifying a non-CP; dropping a branch of $f_x=0$; sign error in $rt-s^2$ or confusing $\\pm 3xy$"
+    },
+    {
+      "id": "DC-24",
+      "title": "Degenerate Hessian ($rt-s^2=0$), Peano-Surface Trap & Line of CPs",
+      "pyqRefs": "Q40, Q60, Q78, Q107",
+      "syllabusStatus": "High-Yield (2024)",
+      "underRepresented": false,
+      "notesRefs": "Pts 56, 58",
+      "notesShortcut": "study sign of $f(x,y)-f(a,b)$ along **parabolas** & null directions; complete the square",
+      "spotItFast": "$rt-s^2=0$, $x^2-kxy^2$, $(y-ax^2)(y-bx^2)$, $x^3-3xy^2$, or $(ax+by)^2+\\dots$",
+      "primaryTraps": "Testing only straight lines (Peano trap!); concluding \"neither max, min, nor saddle\" from $D=0$"
+    },
+    {
+      "id": "DC-25",
+      "title": "Global Extrema on Closed Bounded Regions & Half-Planes",
+      "pyqRefs": "Q19, Q38, Q73",
+      "syllabusStatus": "Moderate-High",
+      "underRepresented": false,
+      "notesRefs": "Pt 60",
+      "notesShortcut": "check (1) interior CPs, (2) every boundary segment, (3) every corner; reject infeasible CPs",
+      "spotItFast": "Triangle, rectangle, closed disc $x^2+y^2\\le R^2$, or half-plane $x\\le y$",
+      "primaryTraps": "Using an unconstrained min that lies outside the region; forgetting corner/boundary values"
+    },
+    {
+      "id": "DC-26",
+      "title": "Constrained Optimization: Substitution + Domain Restriction, Polar/Eigenvalues & Lagrange Multipliers",
+      "pyqRefs": "Q93, Q100, Q116",
+      "syllabusStatus": "#1 Highest-Yield Applied 2D",
+      "underRepresented": false,
+      "notesRefs": "Pts 59, 61",
+      "notesShortcut": "polar/eigenvalue for quadratic on circle (off-diag $=b/2$); check domain after substitution; $\\nabla f = \\lambda\\nabla g$",
+      "spotItFast": "Extrema on $x^2+y^2=R^2$, $x^2-y^2=1$, ellipse, or 3-variable plane/sphere",
+      "primaryTraps": "Using $b$ instead of $b/2$ in matrix; ignoring $|y|\\le R$ or $|x|\\ge 1$; picking antipodal max for min"
+    }
+  ],
+  "problems": [
+    {
+      "id": "DC-Q1",
+      "number": 1,
+      "unitId": "differential-calculus",
+      "patternId": "DC-01",
+      "format": "MCQ",
+      "difficulty": "Core",
+      "targetTimeMin": 1.5,
+      "isHybridTwist": false,
+      "marks": 1,
+      "negativeMarks": 0.333333,
+      "statement": "The value of\n$$\\lim_{x \\to 0} \\frac{\\tan x - \\sin x}{x(1 - \\cos 2x)}$$\nis",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$"
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{1}{4}$"
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{1}{2}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{1}{6}$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "B"
+      },
+      "solution": "Expand one order past cancellation (Notes Pt 38): $\\tan x - \\sin x = \\left(x + \\frac{x^3}{3}\\right) - \\left(x - \\frac{x^3}{6}\\right) + O(x^5) = \\frac{x^3}{2} + O(x^5)$.\nDenominator (Notes Pt 5): $x(1 - \\cos 2x) \\sim x \\cdot 2x^2 = 2x^3$.\nRatio $\\to \\frac{1/2}{2} = \\frac{1}{4}$.",
+      "commonMistake": "Replacing $\\tan x - \\sin x$ by $x - x = 0$ (Notes Pt 6 forbids substituting equivalents inside a sum/difference)."
+    },
+    {
+      "id": "DC-Q2",
+      "number": 2,
+      "unitId": "differential-calculus",
+      "patternId": "DC-01",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $\\alpha, \\beta \\in \\mathbb{R}$ be such that\n$$\\lim_{x \\to 0} \\frac{e^{2x} - 1 - \\alpha x - \\beta x^2}{x^2 \\sin x} = \\gamma$$\nexists and is finite. Then $\\alpha + \\beta + \\gamma$ equals ______ (round off to 2 decimal places).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "5.33",
+        "exact": 5.33,
+        "min": 5.32,
+        "max": 5.35,
+        "roundingNote": "round off to 2 decimal places"
+      },
+      "solution": "Expand $e^{2x} - 1 = 2x + 2x^2 + \\frac{4}{3}x^3 + O(x^4)$ (Notes Pt 38).\nSince denominator $x^2\\sin x \\sim x^3$, finite limit forces $\\alpha = 2$ and $\\beta = 2$ to kill the $x$ and $x^2$ terms.\nThen $\\gamma = \\frac{4}{3}$, so $\\alpha + \\beta + \\gamma = 2 + 2 + \\frac{4}{3} = \\frac{16}{3} \\approx 5.33$.",
+      "commonMistake": "Using $\\frac{2^3}{3!} = \\frac{8}{6}$ incorrectly as $\\frac{2}{3}$ or forgetting the coefficient $2^2/2! = 2$ in $\\beta$."
+    },
+    {
+      "id": "DC-Q3",
+      "number": 3,
+      "unitId": "differential-calculus",
+      "patternId": "DC-01",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "The value of\n$$\\lim_{x \\to \\infty} \\left(\\sqrt{4x^2 + 6x + 1} - \\sqrt{4x^2 - 2x + 5}\\right)$$\nis ______ (exact integer or decimal).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "2",
+        "exact": 2.0,
+        "min": 2.0,
+        "max": 2.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "Rationalise $\\infty - \\infty$ (Notes Pt 6, M7): multiply numerator and denominator by the conjugate sum.\nNumerator $= (4x^2 + 6x + 1) - (4x^2 - 2x + 5) = 8x - 4$.\nDivide by $x$: $\\frac{8 - 4/x}{\\sqrt{4 + 6/x + 1/x^2} + \\sqrt{4 - 2/x + 5/x^2}} \\to \\frac{8}{2 + 2} = 2$.",
+      "commonMistake": "Forgetting the leading $\\sqrt{4} = 2$ in the denominator (giving $\\frac{8}{2} = 4$ or $0$)."
+    },
+    {
+      "id": "DC-Q4",
+      "number": 4,
+      "unitId": "differential-calculus",
+      "patternId": "DC-01",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $f(x) = x + \\sin x \\cos x$ and $g(x) = x$, and also let $p(x) = x^2\\sin(1/x)$ (with $p(0)=0$) and $q(x) = x$. Consider the following statements:\n- (I) $\\lim_{x\\to\\infty} \\frac{f(x)}{g(x)} = 1$, and by L'Hospital's rule $\\lim_{x\\to\\infty} \\frac{f'(x)}{g'(x)} = 1$.\n- (II) $\\lim_{x\\to 0} \\frac{p(x)}{q(x)} = 0$, whereas $\\lim_{x\\to 0} \\frac{p'(x)}{q'(x)}$ does not exist.\n- (III) $\\lim_{x\\to 0} \\left(\\frac{1}{e^{3x}-1} - \\frac{1}{3x}\\right) = -\\frac{1}{2}$.\n\nWhich of the following is TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only (II) is true"
+        },
+        {
+          "key": "B",
+          "text": "(I) and (II) are true, (III) is false"
+        },
+        {
+          "key": "C",
+          "text": "(II) and (III) are true, (I) is false"
+        },
+        {
+          "key": "D",
+          "text": "Only (I) and (III) are true"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "(I) False: $\\frac{f'(x)}{g'(x)} = 1 + \\cos 2x$ oscillates as $x\\to\\infty$, so L'Hospital cannot be used (converse fails, Notes Pt 11).\n(II) True: $\\frac{p(x)}{q(x)} = x\\sin\\frac{1}{x} \\to 0$, while $\\frac{p'(x)}{q'(x)} = 2x\\sin\\frac{1}{x} - \\cos\\frac{1}{x}$ oscillates (Notes Pt 11 logical warning).\n(III) True: $\\frac{3x - (e^{3x}-1)}{3x(e^{3x}-1)} \\sim \\frac{-\\frac{9}{2}x^2}{9x^2} = -\\frac{1}{2}$ (Notes Pt 38).",
+      "commonMistake": "Assuming $\\lim f/g = L$ implies $\\lim f'/g' = L$ in (I)."
+    },
+    {
+      "id": "DC-Q5",
+      "number": 5,
+      "unitId": "differential-calculus",
+      "patternId": "DC-02",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be a differentiable function such that $\\lim_{x \\to \\infty} f(x) = \\infty$ and $\\lim_{x \\to \\infty} f'(x) = 3$. Then\n$$\\lim_{x \\to \\infty} \\left(1 + \\frac{f(x) - 2\\sin x}{2x^2}\\right)^x$$\nequals ______ (round off to 2 decimal places).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "4.48",
+        "exact": 4.48,
+        "min": 4.46,
+        "max": 4.5,
+        "roundingNote": "round off to 2 decimal places"
+      },
+      "solution": "$1^\\infty$ shortcut (Notes Pt 10): $\\lim_{x\\to\\infty} \\left(1 + \\frac{f(x)-2\\sin x}{2x^2}\\right)^x = e^M$, where $M = \\lim_{x\\to\\infty} \\frac{f(x) - 2\\sin x}{2x}$.\nSince $\\frac{2\\sin x}{x} \\to 0$ and L'Hospital ($\\infty/\\infty$) gives $\\lim_{x\\to\\infty} \\frac{f(x)}{x} = \\lim_{x\\to\\infty} f'(x) = 3$, we get $M = \\frac{3}{2}$.\nUndo the log: $e^{3/2} \\approx 4.48$.",
+      "commonMistake": "Stopping at $M = 1.5$ and forgetting to exponentiate to $e^{1.5}$."
+    },
+    {
+      "id": "DC-Q6",
+      "number": 6,
+      "unitId": "differential-calculus",
+      "patternId": "DC-02",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $L_1 = \\lim_{x \\to 0^+} (\\sin x)^x$ and $L_2 = \\lim_{x \\to \\infty} (x^2 + e^x)^{1/x}$. Then $L_1 + L_2$ equals",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$"
+        },
+        {
+          "key": "B",
+          "text": "$e$"
+        },
+        {
+          "key": "C",
+          "text": "$1 + e$"
+        },
+        {
+          "key": "D",
+          "text": "$2e$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "For $L_1$ ($0^0$ form, Notes Pt 10): $\\log L_1 = \\lim_{x\\to 0^+} x\\log(\\sin x) = \\lim_{x\\to 0^+} x\\log x + x\\log\\!\\left(\\frac{\\sin x}{x}\\right) = 0 + 0 = 0 \\implies L_1 = 1$.\nFor $L_2$ ($\\infty^0$ form): factor out the dominant term $e^x$: $(x^2+e^x)^{1/x} = e\\,(1 + x^2 e^{-x})^{1/x} \\to e\\cdot 1 = e$ (Notes Pt 9).\nHence $L_1 + L_2 = 1 + e$.",
+      "commonMistake": "Thinking $0^0 = 0$ (giving $L_1 = 0$) or taking $\\log$ and forgetting to exponentiate back."
+    },
+    {
+      "id": "DC-Q7",
+      "number": 7,
+      "unitId": "differential-calculus",
+      "patternId": "DC-02",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Define\n$$L = \\lim_{x \\to \\infty} \\left(x^3 \\log\\!\\left(1 + \\left\\lfloor \\frac{5}{x} \\right\\rfloor\\right)\\right),$$\nwhere $\\lfloor \\cdot \\rfloor$ denotes the greatest integer function. Then",
+      "options": [
+        {
+          "key": "A",
+          "text": "$L = 0$"
+        },
+        {
+          "key": "B",
+          "text": "$L = 5$"
+        },
+        {
+          "key": "C",
+          "text": "$L = \\infty$"
+        },
+        {
+          "key": "D",
+          "text": "$L$ does not exist"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "A"
+      },
+      "solution": "Apply the exact-$0 \\times \\infty$ rule (Notes Pt 7): for all $x > 5$, $0 < \\frac{5}{x} < 1$, so $\\left\\lfloor \\frac{5}{x} \\right\\rfloor = 0$ **identically**.\nTherefore $x^3 \\log(1 + 0) = 0$ for every $x > 5$, so $L = 0$.",
+      "commonMistake": "Replacing $\\left\\lfloor \\frac{5}{x}\\right\\rfloor$ by $\\frac{5}{x}$ and writing $x^3 \\cdot \\frac{5}{x} = 5x^2 \\to \\infty$."
+    },
+    {
+      "id": "DC-Q8",
+      "number": 8,
+      "unitId": "differential-calculus",
+      "patternId": "DC-02",
+      "format": "MSQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Which of the following limits is/are equal to $0$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\displaystyle\\lim_{x \\to \\infty} \\frac{(\\log x)^{10}}{x^{0.1}}$"
+        },
+        {
+          "key": "B",
+          "text": "$\\displaystyle\\lim_{x \\to 0^+} x^{0.01} (\\log x)^5$"
+        },
+        {
+          "key": "C",
+          "text": "$\\displaystyle\\lim_{x \\to \\infty} \\frac{x^{50}}{e^{0.02 x}}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\displaystyle\\lim_{x \\to \\infty} \\left(1 + \\frac{1}{x^2}\\right)^x - 1$"
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "solution": "Use growth-rate hierarchy $\\log x \\ll x^a \\ll e^{px}$ (Notes Pt 9):\n(A) $(\\log x)^{10}/x^{0.1} = \\bigl(\\frac{\\log x}{x^{0.01}}\\bigr)^{10} \\to 0$.\n(B) $x^{0.01}(\\log x)^5 = \\bigl(x^{0.002}\\log x\\bigr)^5 \\to 0$ as $x\\to 0^+$.\n(C) Any polynomial divided by any growing exponential goes to $0$.\n(D) $(1 + 1/x^2)^x = e^{\\lim x\\cdot(1/x^2)} = e^0 = 1$, so subtracting $1$ gives $0$ (Notes Pt 10).",
+      "commonMistake": "Thinking a large power like $(\\log x)^{10}$ or $x^{50}$ can beat a tiny positive exponent $x^{0.1}$ or $e^{0.02x}$."
+    },
+    {
+      "id": "DC-Q9",
+      "number": 9,
+      "unitId": "differential-calculus",
+      "patternId": "DC-03",
+      "format": "NAT",
+      "difficulty": "Core",
+      "targetTimeMin": 1.5,
+      "isHybridTwist": false,
+      "marks": 1,
+      "negativeMarks": 0,
+      "statement": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be differentiable with $f'(2) = 7$. Then\n$$\\lim_{n \\to \\infty} n\\left[f\\!\\left(2 + \\frac{4}{n}\\right) - f\\!\\left(2 - \\frac{3}{n}\\right)\\right]$$\nequals ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "49",
+        "exact": 49.0,
+        "min": 49.0,
+        "max": 49.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "Add and subtract $f(2)$: $n\\bigl[f(2+\\frac{4}{n})-f(2)\\bigr] + n\\bigl[f(2)-f(2-\\frac{3}{n})\\bigr]$ (Notes Pt 22).\nThis equals $4\\frac{f(2+4/n)-f(2)}{4/n} + 3\\frac{f(2-3/n)-f(2)}{-3/n} \\to (4 + 3)f'(2) = 7 \\times 7 = 49$.",
+      "commonMistake": "Subtracting instead of adding the coefficients ($4 - 3 = 1$ instead of $4 + 3 = 7$)."
+    },
+    {
+      "id": "DC-Q10",
+      "number": 10,
+      "unitId": "differential-calculus",
+      "patternId": "DC-03",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f(x) = x^2 \\log x + \\sin(x - 1)$ for $x > 0$. Then\n$$\\lim_{n \\to \\infty} n\\left[\\sum_{k=1}^{8} f\\!\\left(1 + \\frac{k}{n}\\right) - 8\\sin 0\\right]$$\nequals ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "72",
+        "exact": 72.0,
+        "min": 72.0,
+        "max": 72.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "Note $f(1) = 1^2\\log 1 + \\sin 0 = 0 = \\sin 0$.\nRewrite as $\\sum_{k=1}^{8} k \\cdot \\frac{f(1+k/n)-f(1)}{k/n} \\to f'(1)\\sum_{k=1}^8 k = 36\\,f'(1)$.\nSince $f'(x) = 2x\\log x + x + \\cos(x-1)$, $f'(1) = 0 + 1 + 1 = 2$, so the limit is $36 \\times 2 = 72$.",
+      "commonMistake": "Treating the fixed $8$-term sum as a Riemann sum, or missing the $x$ term from differentiating $\\log x$."
+    },
+    {
+      "id": "DC-Q11",
+      "number": 11,
+      "unitId": "differential-calculus",
+      "patternId": "DC-03",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $g : \\mathbb{R} \\to \\mathbb{R}$ be defined by\n$$g(x) = \\begin{cases} \\displaystyle\\lim_{h \\to 0} \\frac{(x+h)\\cos\\!\\left(\\frac{1}{x}+h\\right) - x\\cos\\!\\left(\\frac{1}{x}\\right)}{h}, & x \\neq 0, \\\\ 0, & x = 0. \\end{cases}$$\nWhich of the following statements is **NOT** true?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$g\\!\\left(\\frac{1}{\\pi}\\right) = -1$"
+        },
+        {
+          "key": "B",
+          "text": "$g\\!\\left(\\frac{2}{\\pi}\\right) = -\\frac{2}{\\pi}$"
+        },
+        {
+          "key": "C",
+          "text": "$g\\!\\left(-\\frac{1}{\\pi}\\right) = -1$"
+        },
+        {
+          "key": "D",
+          "text": "$g$ is continuous at $x = 0$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "D"
+      },
+      "solution": "Notice $h$ shifts the argument as $\\frac{1}{x} + h$, NOT $\\frac{1}{x+h}$! So $g(x) = \\left.\\frac{d}{dh}\\bigl[(x+h)\\cos(\\frac{1}{x}+h)\\bigr]\\right|_{h=0} = \\cos\\frac{1}{x} - x\\sin\\frac{1}{x}$.\nCheck values: $g(\\frac{1}{\\pi}) = \\cos\\pi - 0 = -1$ (A true); $g(\\frac{2}{\\pi}) = 0 - \\frac{2}{\\pi}\\sin\\frac{\\pi}{2} = -\\frac{2}{\\pi}$ (B true); $g(-\\frac{1}{\\pi}) = \\cos(-\\pi) - 0 = -1$ (C true).\nAs $x\\to 0$, $\\cos\\frac{1}{x}$ oscillates while $x\\sin\\frac{1}{x}\\to 0$, so $g$ is NOT continuous at $0$ (D false).",
+      "commonMistake": "Computing $\\frac{d}{dx}\\bigl(x\\cos\\frac{1}{x}\\bigr)$ instead of differentiating with respect to $h$ at $h = 0$."
+    },
+    {
+      "id": "DC-Q12",
+      "number": 12,
+      "unitId": "differential-calculus",
+      "patternId": "DC-03",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be defined by $f(t) = \\frac{e^{2t} - 1}{t}$ for $t \\neq 0$ and $f(0) = 2$. Then\n$$\\lim_{x \\to 0} \\frac{1}{x^2} \\int_{x^2}^{x^3} f(t)\\,dt$$\nis equal to",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-2$"
+        },
+        {
+          "key": "B",
+          "text": "$0$"
+        },
+        {
+          "key": "C",
+          "text": "$2$"
+        },
+        {
+          "key": "D",
+          "text": "does not exist"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "A"
+      },
+      "solution": "$f$ is continuous on $\\mathbb{R}$ with $f(0) = 2$ (Notes Pt 5, Pt 16).\nApply L'Hospital ($0/0$) + Leibniz rule on bounds: $\\lim_{x\\to 0} \\frac{3x^2 f(x^3) - 2x f(x^2)}{2x} = \\lim_{x\\to 0}\\bigl(\\frac{3}{2}x f(x^3) - f(x^2)\\bigr) = 0 - f(0) = -2$.",
+      "commonMistake": "Dropping the minus sign from the lower limit $x^2$, which dominates $x^3$ as $x\\to 0$ (getting $+2$ or $0$)."
+    },
+    {
+      "id": "DC-Q13",
+      "number": 13,
+      "unitId": "differential-calculus",
+      "patternId": "DC-04",
+      "format": "NAT",
+      "difficulty": "Core",
+      "targetTimeMin": 1.5,
+      "isHybridTwist": false,
+      "marks": 1,
+      "negativeMarks": 0,
+      "statement": "Let\n$$f(x) = \\begin{cases} k^2 x + 1, & x < 2, \\\\ 3x - k, & x > 2. \\end{cases}$$\nThe sum of all real values of $k$ for which $\\lim_{x \\to 2} f(x)$ exists is ______ (exact decimal).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "-0.5",
+        "exact": -0.5,
+        "min": -0.5,
+        "max": -0.5,
+        "roundingNote": "exact decimal"
+      },
+      "solution": "Equate LHL and RHL at $x = 2$ (Notes Pt 2): $2k^2 + 1 = 6 - k \\implies 2k^2 + k - 5 = 0$.\nDiscriminant $\\Delta = 1 + 40 = 41 > 0$, so both roots are real.\nBy Vieta's formulas, sum of roots $= -\\frac{1}{2} = -0.5$.",
+      "commonMistake": "Dropping the sign or solving for roots unnecessarily and rounding poorly."
+    },
+    {
+      "id": "DC-Q14",
+      "number": 14,
+      "unitId": "differential-calculus",
+      "patternId": "DC-04",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "The value of $\\lim_{x \\to 0} x \\left\\lfloor \\frac{7}{x} \\right\\rfloor$ is",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$"
+        },
+        {
+          "key": "B",
+          "text": "$7$"
+        },
+        {
+          "key": "C",
+          "text": "$-7$"
+        },
+        {
+          "key": "D",
+          "text": "does not exist"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "B"
+      },
+      "solution": "Put $y = \\frac{1}{x}$ (Notes Pt 4 worked example): $x\\lfloor 7/x\\rfloor = \\frac{\\lfloor 7y\\rfloor}{y}$.\nFrom $7y - 1 < \\lfloor 7y\\rfloor \\le 7y$: for $y > 0$, $7 - \\frac{1}{y} < \\frac{\\lfloor 7y\\rfloor}{y} \\le 7$; for $y < 0$, signs flip to $7 \\le \\frac{\\lfloor 7y\\rfloor}{y} < 7 - \\frac{1}{y}$.\nBoth one-sided limits equal $7$ by Sandwich Theorem.",
+      "commonMistake": "Thinking the floor function forces a sign jump between $x\\to 0^+$ and $x\\to 0^-$."
+    },
+    {
+      "id": "DC-Q15",
+      "number": 15,
+      "unitId": "differential-calculus",
+      "patternId": "DC-04",
+      "format": "NAT",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "For $n = 1, 2, \\dots, 40$ and $x \\in \\mathbb{R}$, define\n$$f_{2n}(x) = \\begin{cases} \\left\\lfloor \\frac{\\sin x}{x} \\right\\rfloor, & x \\neq 0, \\\\ 1, & x = 0, \\end{cases} \\qquad f_{2n-1}(x) = \\begin{cases} \\left\\lfloor \\frac{\\tan x}{x} \\right\\rfloor, & x \\neq 0, \\\\ 0, & x = 0, \\end{cases}$$\nand let $g(x) = \\left\\{\\frac{\\sin x}{x}\\right\\}$ for $x \\neq 0$, $g(0) = 0$. Then\n$$\\lim_{x \\to 0} \\left(\\sum_{k=1}^{40} f_k(x) + 10\\,g(x)\\right)$$\nequals ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "30",
+        "exact": 30.0,
+        "min": 30.0,
+        "max": 30.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "For all $x$ sufficiently close to $0$ ($x \\neq 0$), use $\\sin x < x < \\tan x$ for $x\\in(0,\\pi/2)$ and evenness (Notes Pt 4): $0 < \\frac{\\sin x}{x} < 1$ and $1 < \\frac{\\tan x}{x} < 2$.\nHence $\\lfloor \\sin x/x\\rfloor = 0$, $\\lfloor \\tan x/x\\rfloor = 1$, and $\\{\\sin x/x\\} = \\frac{\\sin x}{x} \\to 1$.\nSum has $20$ even terms ($0$), $20$ odd terms ($1$), plus $10\\,g(x) \\to 10$: total $= 0 + 20 + 10 = 30$.",
+      "commonMistake": "Plugging in $x = 0$ directly to get $\\lfloor 1\\rfloor = 1$ for even terms instead of taking the limit as $x\\to 0$."
+    },
+    {
+      "id": "DC-Q16",
+      "number": 16,
+      "unitId": "differential-calculus",
+      "patternId": "DC-04",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Which of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\displaystyle\\lim_{x \\to 0} \\frac{1}{1 + e^{1/x}}$ does not exist."
+        },
+        {
+          "key": "B",
+          "text": "$\\displaystyle\\lim_{x \\to 0} \\frac{x}{1 + e^{1/x}} = 0$."
+        },
+        {
+          "key": "C",
+          "text": "$\\displaystyle\\lim_{x \\to 0} \\cos\\!\\left(\\frac{\\pi}{x}\\right)$ does not exist, yet $\\displaystyle\\lim_{x \\to 0} \\frac{\\sin x}{x}\\cos\\!\\left(\\frac{\\pi}{x}\\right) = 0$."
+        },
+        {
+          "key": "D",
+          "text": "$\\displaystyle\\lim_{x \\to 0} x^2 \\left\\lfloor \\frac{1}{x} \\right\\rfloor = 0$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "solution": "(A) True: as $x\\to 0^+$, $e^{1/x}\\to\\infty \\implies$ RHL $= 0$; as $x\\to 0^-$, $e^{1/x}\\to 0 \\implies$ LHL $= 1$; DNE (Notes Pt 8).\n(B) True: $0 < \\frac{1}{1+e^{1/x}} < 1$, so by Squeeze Theorem $x \\cdot (\\text{bounded}) \\to 0$ (Notes Pt 4).\n(C) False: $\\frac{\\sin x}{x} \\to 1$ (NOT $0$!), so $\\frac{\\sin x}{x}\\cos(\\pi/x)$ still oscillates.\n(D) True: $x^2\\lfloor 1/x\\rfloor = x \\cdot (x\\lfloor 1/x\\rfloor) \\to 0 \\cdot 1 = 0$.",
+      "commonMistake": "Treating $\\frac{\\sin x}{x}$ as tending to $0$ instead of $1$ in (C)."
+    },
+    {
+      "id": "DC-Q17",
+      "number": 17,
+      "unitId": "differential-calculus",
+      "patternId": "DC-05",
+      "format": "MSQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f(x) = \\cos(\\pi x) + \\lfloor x^2 \\rfloor$ and $g(x) = \\sin\\!\\left(\\frac{\\pi x}{3}\\right)$ for $x \\in \\mathbb{R}$. At $x = 3$, which of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f$ is continuous at $x = 3$."
+        },
+        {
+          "key": "B",
+          "text": "$g$ is continuous at $x = 3$."
+        },
+        {
+          "key": "C",
+          "text": "$f + g$ is continuous at $x = 3$."
+        },
+        {
+          "key": "D",
+          "text": "$f \\cdot g$ is continuous at $x = 3$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "B",
+          "D"
+        ]
+      },
+      "solution": "At $x = 3$: $\\cos(\\pi x)$ is continuous with value $-1$, while $\\lfloor x^2\\rfloor$ jumps from $8$ (LHL) to $9$ (RHL).\nSo $f$ has LHL $= 7$, RHL $= 8$ (A false, and C false since $g$ is continuous).\n$g(x) = \\sin(\\pi x/3)$ is continuous with $g(3) = 0$ (B true), which kills the finite jump of $f$: $\\lim_{x\\to 3} f(x)g(x) = 0 = f(3)g(3)$ (D true, Notes Pt 16).",
+      "commonMistake": "Assuming (discontinuous) $\\times$ (continuous) must be discontinuous."
+    },
+    {
+      "id": "DC-Q18",
+      "number": 18,
+      "unitId": "differential-calculus",
+      "patternId": "DC-05",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $f : [-1, 1] \\to \\mathbb{R}$ be defined by\n$$f(x) = \\frac{x^2 + \\lfloor \\cos(\\pi x) \\rfloor}{1 + |x|}.$$\nOn $[-1, 1]$, the set of all points of discontinuity of $f$ is",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\{-1, 0, 1\\}$"
+        },
+        {
+          "key": "B",
+          "text": "$\\left\\{-\\frac{1}{2}, 0, \\frac{1}{2}\\right\\}$"
+        },
+        {
+          "key": "C",
+          "text": "$\\left\\{-1, -\\frac{1}{2}, 0, \\frac{1}{2}, 1\\right\\}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\{0\\}$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "B"
+      },
+      "solution": "Check where $\\cos(\\pi x)$ takes integer values on $[-1, 1]$ (Notes Pt 13, Pt 17):\n- $x = \\pm 1$: $\\cos(\\pi x) = -1$ and strictly in $(-1, 0)$ just inside $[-1, 1]$, so $\\lfloor \\cos(\\pi x)\\rfloor = -1$ identically near $\\pm 1$ $\\implies$ **continuous** at both endpoints!\n- $x = \\pm \\frac{1}{2}$: $\\cos(\\pi x)$ crosses $0$, so $\\lfloor \\cos(\\pi x)\\rfloor$ jumps between $-1$ and $0$ $\\implies$ **discontinuous**.\n- $x = 0$: $\\cos(0) = 1$, but for $x\\neq 0$ near $0$, $\\cos(\\pi x)\\in(0,1)$ so $\\lfloor\\cos(\\pi x)\\rfloor = 0 \\neq 1$ $\\implies$ **removable discontinuity**.\nDiscontinuity set: $\\left\\{-\\frac{1}{2}, 0, \\frac{1}{2}\\right\\}$.",
+      "commonMistake": "Reflexively marking endpoints $\\pm 1$ discontinuous without checking one-sided approach inside $[-1, 1]$."
+    },
+    {
+      "id": "DC-Q19",
+      "number": 19,
+      "unitId": "differential-calculus",
+      "patternId": "DC-05",
+      "format": "MSQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Which of the following statements is/are TRUE for functions defined on $\\mathbb{R}$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "If $f(x) = \\frac{x^2 - 4}{x - 2}$ ($x\\neq 2$) and $f(2) = 5$, then $x = 2$ is a removable discontinuity of $f$."
+        },
+        {
+          "key": "B",
+          "text": "If $|f|$ is continuous at $x = a$, then $f$ is continuous at $x = a$."
+        },
+        {
+          "key": "C",
+          "text": "$f(x) = \\lfloor x \\rfloor \\sin(\\pi x)$ is continuous on all of $\\mathbb{R}$."
+        },
+        {
+          "key": "D",
+          "text": "$f(x) = \\operatorname{sgn}(x) \\cdot |x|$ has a jump discontinuity at $x = 0$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "C"
+        ]
+      },
+      "solution": "(A) True: $\\lim_{x\\to 2}\\frac{x^2-4}{x-2} = 4 \\neq 5 = f(2)$, removable discontinuity (Notes Pt 16A).\n(B) False: converse fails; Dirichlet $\\pm 1$ has $|f|\\equiv 1$ continuous (Notes Pt 15).\n(C) True: at every integer $n$, $\\sin(\\pi x)\\to 0$ kills the jump of $\\lfloor x\\rfloor$ (Notes Pt 16 worked example).\n(D) False: $\\operatorname{sgn}(x)|x| = x$ everywhere, which is continuous at $0$!",
+      "commonMistake": "Assuming $\\operatorname{sgn}(x)$ always leaves a jump even when multiplied by $|x|$."
+    },
+    {
+      "id": "DC-Q20",
+      "number": 20,
+      "unitId": "differential-calculus",
+      "patternId": "DC-05",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $X$ be a continuous random variable with $\\operatorname{Exp}(1/2)$ distribution, and define $Y = \\max\\{1, \\min\\{X, 4\\}\\}$. Let $F_Y$ be the cumulative distribution function of $Y$. The sum of the jump sizes of $F_Y$ at all points of discontinuity of $F_Y$ is ______ (round off to 2 decimal places).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "0.53",
+        "exact": 0.53,
+        "min": 0.51,
+        "max": 0.55,
+        "roundingNote": "round off to 2 decimal places"
+      },
+      "solution": "$F_Y(y) = 0$ for $y < 1$, $1 - e^{-y/2}$ for $1 \\le y < 4$, and $1$ for $y \\ge 4$.\nDiscontinuities are at $y = 1$ with jump $P(X \\le 1) = 1 - e^{-0.5} \\approx 0.3935$, and at $y = 4$ with jump $P(X \\ge 4) = e^{-2} \\approx 0.1353$.\nTotal jump sum $= 1 - e^{-0.5} + e^{-2} \\approx 0.5288 \\approx 0.53$.",
+      "commonMistake": "Missing the lower-censoring jump at $y = 1$ or computing $1 - e^{-2}$ instead of $e^{-2}$ at $y = 4$."
+    },
+    {
+      "id": "DC-Q21",
+      "number": 21,
+      "unitId": "differential-calculus",
+      "patternId": "DC-06",
+      "format": "NAT",
+      "difficulty": "Core",
+      "targetTimeMin": 1.5,
+      "isHybridTwist": false,
+      "marks": 1,
+      "negativeMarks": 0,
+      "statement": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be defined by\n$$f(x) = \\begin{cases} x^3 - 2x, & x \\in \\mathbb{Q}, \\\\ 2x^2 - x - 2, & x \\notin \\mathbb{Q}. \\end{cases}$$\nThe exact number of points in $\\mathbb{R}$ at which $f$ is continuous is ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "3",
+        "exact": 3.0,
+        "min": 3.0,
+        "max": 3.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "By Notes Pt 18, $f$ is continuous exactly at the real roots of $g(x) = h(x)$:\n$x^3 - 2x = 2x^2 - x - 2 \\implies x^3 - 2x^2 - x + 2 = (x - 2)(x^2 - 1) = (x - 2)(x - 1)(x + 1) = 0$.\nThere are exactly $3$ distinct real roots: $-1, 1, 2$.",
+      "commonMistake": "Assuming a $\\mathbb{Q}/\\mathbb{Q}^c$ split function can be continuous at most at one point (or nowhere)."
+    },
+    {
+      "id": "DC-Q22",
+      "number": 22,
+      "unitId": "differential-calculus",
+      "patternId": "DC-06",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $\\{a_n\\}$ be a sequence of positive real numbers with $\\lim_{n\\to\\infty} a_n^{1/n} = \\frac{2}{3}$. Define\n$$f(x) = \\begin{cases} x^2 \\sin\\!\\left(\\frac{1}{x^3}\\right), & x \\neq 0, \\\\ \\displaystyle\\lim_{n \\to \\infty} \\frac{e^{a_n} - 1}{\\cos(a_n)}, & x = 0. \\end{cases}$$\nThen",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f$ is continuous at $x = 0$ and differentiable at $x = 0$."
+        },
+        {
+          "key": "B",
+          "text": "$f$ is continuous at $x = 0$ but NOT differentiable at $x = 0$."
+        },
+        {
+          "key": "C",
+          "text": "$f$ is NOT continuous at $x = 0$."
+        },
+        {
+          "key": "D",
+          "text": "$f$ is continuous only at $x = 0$."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "A"
+      },
+      "solution": "By Cauchy's root test, $\\lim a_n^{1/n} = \\frac{2}{3} < 1 \\implies a_n \\to 0$, so $f(0) = \\frac{e^0 - 1}{\\cos 0} = 0$.\nThen $|f(x)| \\le x^2 \\to 0 = f(0)$ (continuous at $0$), and $\\left|\\frac{f(x)-f(0)}{x}\\right| = \\left|x\\sin\\frac{1}{x^3}\\right| \\le |x| \\to 0$ (differentiable at $0$, $f'(0) = 0$).",
+      "commonMistake": "Setting $\\lim a_n = \\frac{2}{3}$ instead of $0$, or being scared off by $\\frac{1}{x^3}$ inside $\\sin$."
+    },
+    {
+      "id": "DC-Q23",
+      "number": 23,
+      "unitId": "differential-calculus",
+      "patternId": "DC-06",
+      "format": "MCQ",
+      "difficulty": "Core",
+      "targetTimeMin": 1.5,
+      "isHybridTwist": false,
+      "marks": 1,
+      "negativeMarks": 0.333333,
+      "statement": "Define $f_1, f_2 : \\mathbb{R} \\to \\mathbb{R}$ by\n$$f_1(x) = \\begin{cases} \\sin\\!\\left(\\frac{1}{x}\\right) - \\cos\\!\\left(\\frac{1}{x}\\right), & x \\neq 0, \\\\ 0, & x = 0, \\end{cases} \\qquad f_2(x) = \\begin{cases} \\sqrt{|x|}\\left(\\sin\\!\\left(\\frac{1}{x}\\right) - \\cos\\!\\left(\\frac{1}{x}\\right)\\right), & x \\neq 0, \\\\ 0, & x = 0. \\end{cases}$$\nThen at $x = 0$,",
+      "options": [
+        {
+          "key": "A",
+          "text": "both $f_1$ and $f_2$ are continuous."
+        },
+        {
+          "key": "B",
+          "text": "neither $f_1$ nor $f_2$ is continuous."
+        },
+        {
+          "key": "C",
+          "text": "$f_1$ is continuous, but $f_2$ is NOT continuous."
+        },
+        {
+          "key": "D",
+          "text": "$f_1$ is NOT continuous, but $f_2$ is continuous."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "D"
+      },
+      "solution": "Rewrite $f_1(x) = \\sqrt{2}\\sin\\!\\left(\\frac{1}{x} - \\frac{\\pi}{4}\\right)$, which oscillates between $-\\sqrt{2}$ and $\\sqrt{2}$ as $x\\to 0$, so $f_1$ is NOT continuous at $0$ (Notes Pt 8, Pt 16D).\nFor $f_2$, $|f_2(x)| \\le \\sqrt{2}\\sqrt{|x|} \\to 0 = f_2(0)$, so $f_2$ IS continuous at $0$ by Squeeze Theorem (Notes Pt 4).",
+      "commonMistake": "Thinking $\\sqrt{|x|}$ is too weak to squeeze the oscillation (any positive power $|x|^\\alpha$, $\\alpha > 0$, suffices)."
+    },
+    {
+      "id": "DC-Q24",
+      "number": 24,
+      "unitId": "differential-calculus",
+      "patternId": "DC-06",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Define $f, g : \\mathbb{R} \\to \\mathbb{R}$ by\n$$f(x) = \\begin{cases} 1, & x \\in \\mathbb{Q}, \\\\ -1, & x \\notin \\mathbb{Q}, \\end{cases} \\qquad g(x) = \\begin{cases} x^2, & x \\in \\mathbb{Q}, \\\\ 0, & x \\notin \\mathbb{Q}. \\end{cases}$$\nWhich of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f \\circ f$ is continuous everywhere on $\\mathbb{R}$."
+        },
+        {
+          "key": "B",
+          "text": "$f \\cdot g$ is continuous at $x = 0$ and nowhere else."
+        },
+        {
+          "key": "C",
+          "text": "$f + g$ is continuous at $x = 0$."
+        },
+        {
+          "key": "D",
+          "text": "$g$ is differentiable at $x = 0$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "solution": "(A) True: $f(x) \\in \\{1, -1\\} \\subset \\mathbb{Q}$, so $(f\\circ f)(x) = 1$ identically on $\\mathbb{R}$.\n(B) True: $(f\\cdot g)(x) = x^2$ on $\\mathbb{Q}$ and $0$ on $\\mathbb{Q}^c$; continuous iff $x^2 = 0$, i.e., only at $x = 0$ (Notes Pt 18).\n(C) False: $f(x)+g(x)$ equals $1+x^2\\to 1$ on $\\mathbb{Q}$ and $-1$ on $\\mathbb{Q}^c$, so limit DNE at $0$.\n(D) True: $\\left|\\frac{g(x)-g(0)}{x}\\right| \\le |x| \\to 0 \\implies g'(0) = 0$ (Notes Pt 22).",
+      "commonMistake": "Assuming the composition $f\\circ f$ of a nowhere-continuous function must be discontinuous."
+    },
+    {
+      "id": "DC-Q25",
+      "number": 25,
+      "unitId": "differential-calculus",
+      "patternId": "DC-07",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f : [0, 1] \\to \\mathbb{R}$ be a function. Which of the following statements is/are necessarily TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "If $f$ satisfies the Intermediate Value Property (IVP) and is non-decreasing, then $f$ is continuous on $[0, 1]$."
+        },
+        {
+          "key": "B",
+          "text": "If $f$ satisfies the IVP and $f(x) \\in \\mathbb{Q}$ for all $x \\in [0, 1]$, then $f$ is constant."
+        },
+        {
+          "key": "C",
+          "text": "If $f$ satisfies the IVP and is injective, then $f$ is continuous on $[0, 1]$."
+        },
+        {
+          "key": "D",
+          "text": "If $f$ satisfies the IVP, then $f$ is bounded on $[0, 1]$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "solution": "Directly from Notes Pt 20: (A) IVP + monotone $\\implies$ continuous; (B) IVP + gappy range ($\\mathbb{Q}$) $\\implies$ constant; (C) IVP + injective $\\implies$ strictly monotone $\\implies$ continuous.\n(D) False: take $f(x) = \\frac{1}{x}\\sin\\frac{1}{x}$ for $x\\in(0,1]$ and $f(0) = 0$; it has IVP on $[0,1]$ (takes every real value near $0^+$) yet is unbounded.",
+      "commonMistake": "Confusing IVP with continuity in (D) and applying EVT to an IVP-only function."
+    },
+    {
+      "id": "DC-Q26",
+      "number": 26,
+      "unitId": "differential-calculus",
+      "patternId": "DC-07",
+      "format": "MSQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f : [0, 2] \\to \\mathbb{R}$ be continuous with $f(0) = -2$, $f(1) = 3$, and $f(2) = -1$. Which of the following statements is/are necessarily TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f$ attains the value $0$ at least twice in $(0, 2)$."
+        },
+        {
+          "key": "B",
+          "text": "The range of $f$ is $[-2, 3]$."
+        },
+        {
+          "key": "C",
+          "text": "There exists $\\xi \\in (0, 2)$ such that $f(\\xi) = \\frac{1}{4}f(0) + \\frac{1}{2}f(1) + \\frac{1}{4}f(2)$."
+        },
+        {
+          "key": "D",
+          "text": "$f$ attains both a global maximum and a global minimum on $[0, 2]$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      "solution": "(A) True: IVT gives at least one root in $(0,1)$ and one in $(1,2)$ (Notes Pt 19).\n(B) False: range *contains* $[-2,3]$ by IVT, but $f$ could dip below $-2$ or rise above $3$ elsewhere.\n(C) True: the convex combination $\\frac{1}{4}(-2)+\\frac{1}{2}(3)+\\frac{1}{4}(-1) = \\frac{3}{4} \\in (-2, 3)$, so IVT yields $\\xi \\in (0,2)$ (Notes Pt 19).\n(D) True: Extreme Value Theorem on compact $[0,2]$ (Notes Pt 21).",
+      "commonMistake": "Assuming the image of $[0,2]$ must be exactly $[\\min f(x_i), \\max f(x_i)]$."
+    },
+    {
+      "id": "DC-Q27",
+      "number": 27,
+      "unitId": "differential-calculus",
+      "patternId": "DC-07",
+      "format": "MCQ",
+      "difficulty": "Core",
+      "targetTimeMin": 1.5,
+      "isHybridTwist": false,
+      "marks": 1,
+      "negativeMarks": 0.333333,
+      "statement": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be defined by $f(x) = x^5 + 3x^3 + 7x - 11$. Then $f$ is",
+      "options": [
+        {
+          "key": "A",
+          "text": "one-one and onto"
+        },
+        {
+          "key": "B",
+          "text": "one-one but not onto"
+        },
+        {
+          "key": "C",
+          "text": "onto but not one-one"
+        },
+        {
+          "key": "D",
+          "text": "neither one-one nor onto"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "A"
+      },
+      "solution": "$f'(x) = 5x^4 + 9x^2 + 7 \\ge 7 > 0$ for all $x\\in\\mathbb{R}$, so $f$ is strictly increasing $\\implies$ **one-one** (Notes Pt 27).\nAs an odd-degree polynomial, $\\lim_{x\\to\\pm\\infty} f(x) = \\pm\\infty$, so by IVT $f$ is **onto** $\\mathbb{R}$.",
+      "commonMistake": "Forgetting to check surjectivity via end behavior + IVT."
+    },
+    {
+      "id": "DC-Q28",
+      "number": 28,
+      "unitId": "differential-calculus",
+      "patternId": "DC-07",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "For any function $f : \\mathbb{R} \\to \\mathbb{R}$, define $h(x) = f(x) - f(-x)$ and $k(x) = f(x)\\bigl(f(x) - f(-x)\\bigr)$. Which of the following statements is **TRUE**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "If $f$ is even, then $k$ is odd and NOT even."
+        },
+        {
+          "key": "B",
+          "text": "If $f$ is odd, then $k$ is even."
+        },
+        {
+          "key": "C",
+          "text": "$k$ is odd for every function $f$."
+        },
+        {
+          "key": "D",
+          "text": "$h$ is even for every function $f$."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "B"
+      },
+      "solution": "Compute $k(-x) = f(-x)\\bigl(f(-x) - f(x)\\bigr) = -f(-x)h(x)$.\nIf $f$ is odd ($f(-x) = -f(x)$), then $k(x) = 2[f(x)]^2$, which is **even** (B true).\nIf $f$ is even, $k(x) \\equiv 0$, which is BOTH even and odd (so (A)'s claim \"NOT even\" is false!).\n(C) fails for $f(x) = x$; (D) fails because $h(-x) = -h(x)$ is odd, not even.",
+      "commonMistake": "Forgetting that the zero function $k \\equiv 0$ is simultaneously even and odd (falling for option A)."
+    },
+    {
+      "id": "DC-Q29",
+      "number": 29,
+      "unitId": "differential-calculus",
+      "patternId": "DC-08",
+      "format": "MCQ",
+      "difficulty": "Core",
+      "targetTimeMin": 1.5,
+      "isHybridTwist": false,
+      "marks": 1,
+      "negativeMarks": 0.333333,
+      "statement": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be defined by\n$$f(x) = (x - 2)|x^2 - 4| + |x + 3| + x|x|.$$\nThe set of all points in $\\mathbb{R}$ where $f$ is **NOT** differentiable is",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\{-3, -2, 0, 2\\}$"
+        },
+        {
+          "key": "B",
+          "text": "$\\{-3, -2, 2\\}$"
+        },
+        {
+          "key": "C",
+          "text": "$\\{-3, -2\\}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\{-3, 2\\}$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "Factor $(x-2)|x^2-4| = (x-2)|x-2|\\cdot |x+2|$: the factor $(x-2)|x-2|$ is $C^1$ at $x=2$ (derivative $0$), whereas $|x+2|$ has a corner at $x=-2$.\n$|x+3|$ has a corner at $x=-3$, while $x|x|$ is $C^1$ at $x=0$ (derivative $0$).\nSo $f$ fails to be differentiable only at $\\{-3, -2\\}$.",
+      "commonMistake": "Marking every zero inside an absolute value bar ($0, 2, -2, -3$) as non-differentiable without checking for smoothing factors."
+    },
+    {
+      "id": "DC-Q30",
+      "number": 30,
+      "unitId": "differential-calculus",
+      "patternId": "DC-08",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $a, b \\in \\mathbb{R}$ and define $f : \\mathbb{R} \\to \\mathbb{R}$ by\n$$f(x) = \\begin{cases} x^3 + 2x, & x \\in \\mathbb{Q}, \\\\ ax + b, & x \\notin \\mathbb{Q}. \\end{cases}$$\nIf $f$ is differentiable at $x = 2$, then $a - b$ equals ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "30",
+        "exact": 30.0,
+        "min": 30.0,
+        "max": 30.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "For differentiability of a $\\mathbb{Q}/\\mathbb{Q}^c$ split at $x = 2$, both value and derivative of $g(x)=x^3+2x$ and $h(x)=ax+b$ must match at $x = 2$ (Notes Pt 18, Pt 22).\n$g'(2) = 3(4) + 2 = 14 \\implies a = 14$.\n$g(2) = 8 + 4 = 12 \\implies 14(2) + b = 12 \\implies b = -16$.\nThus $a - b = 14 - (-16) = 30$.",
+      "commonMistake": "Matching only $g(2) = h(2)$, or forgetting the negative sign in $a - b$."
+    },
+    {
+      "id": "DC-Q31",
+      "number": 31,
+      "unitId": "differential-calculus",
+      "patternId": "DC-08",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "For real constants $a, b$, define\n$$f(x) = \\begin{cases} \\dfrac{a\\sin(3x) - 6x}{x}, & x < 0, \\\\ b x + \\dfrac{e^x - 1 - x}{x}, & x > 0, \\\\ 0, & x = 0. \\end{cases}$$\nIf $f$ is differentiable at $x = 0$, then $a + 2b$ equals",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$"
+        },
+        {
+          "key": "B",
+          "text": "$2$"
+        },
+        {
+          "key": "C",
+          "text": "$3$"
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{3}{2}$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "A"
+      },
+      "solution": "First check continuity at $0$: LHL $= 3a - 6$, RHL $= 0$, $f(0) = 0 \\implies 3a - 6 = 0 \\implies a = 2$.\nNext match derivatives (Notes Pt 22, Pt 38):\n$\\text{LHD} = \\lim_{x\\to 0^-}\\frac{2(\\sin 3x - 3x)}{x^2} = 0$, and $\\text{RHD} = b + \\lim_{x\\to 0^+}\\frac{e^x - 1 - x}{x^2} = b + \\frac{1}{2}$.\nEquating gives $b = -\\frac{1}{2}$, so $a + 2b = 2 + 2(-\\frac{1}{2}) = 1$.",
+      "commonMistake": "Using $\\frac{\\sin 3x - 3x}{x^2}$ as if it were $\\frac{\\sin 3x - 3x}{x^3}$, or forgetting to check continuity first."
+    },
+    {
+      "id": "DC-Q32",
+      "number": 32,
+      "unitId": "differential-calculus",
+      "patternId": "DC-08",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Consider the following four functions on $\\mathbb{R}$ (each assigned value $0$ at $x = 0$):\n$$f_1(x) = x \\sin^2\\!\\left(\\frac{1}{x}\\right), \\quad f_2(x) = x(\\sin x)\\sin\\!\\left(\\frac{1}{x}\\right), \\quad f_3(x) = x|x|^{1/2}, \\quad f_4(x) = x^2\\sin\\!\\left(\\frac{1}{x}\\right).$$\nWhich of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f_1$ is NOT differentiable at $x = 0$."
+        },
+        {
+          "key": "B",
+          "text": "$f_2$ is differentiable at $x = 0$ with $f_2'(0) = 0$."
+        },
+        {
+          "key": "C",
+          "text": "$f_3$ is differentiable on all of $\\mathbb{R}$, but $f_3''(0)$ does not exist."
+        },
+        {
+          "key": "D",
+          "text": "$f_4$ is differentiable at $x = 0$, and $f_4'$ is continuous at $x = 0$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "solution": "(A) True: $\\frac{f_1(x)-0}{x} = \\sin^2(1/x) \\in [0,1]$, which oscillates and has no limit at $0$.\n(B) True: $\\left|\\frac{f_2(x)-0}{x}\\right| = |\\sin x \\sin(1/x)| \\le |\\sin x| \\to 0 \\implies f_2'(0) = 0$.\n(C) True: $f_3'(x) = \\frac{3}{2}|x|^{1/2}$ exists everywhere ($f_3'(0)=0$), but $\\frac{f_3'(h)-0}{h} = \\frac{3}{2}\\frac{\\operatorname{sgn}(h)}{|h|^{1/2}} \\to \\pm\\infty$.\n(D) False: $f_4'(x) = 2x\\sin(1/x) - \\cos(1/x)$ has no limit at $0$ (Notes Pt 31 box).",
+      "commonMistake": "Thinking $\\sin^2(1/x)$ converges because it is non-negative, or confusing $D^1$ with $C^1$ in (D)."
+    },
+    {
+      "id": "DC-Q33",
+      "number": 33,
+      "unitId": "differential-calculus",
+      "patternId": "DC-08",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 3.0,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $g : [0, 3] \\to \\mathbb{R}$ be defined by\n$$g(t) = \\begin{cases} 2t, & 0 \\le t < 1, \\\\ t^2 + 1, & 1 \\le t < 2, \\\\ t^2 + 3, & 2 \\le t \\le 3, \\end{cases}$$\nand define $G(x) = \\int_0^x g(t)\\,dt$ for $x \\in [0, 3]$. Also let $h : \\mathbb{R} \\to \\mathbb{R}$ be an arbitrary twice differentiable function. Which of the following statements is/are necessarily TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$G$ is differentiable at $x = 1$ with $G'(1) = 2$."
+        },
+        {
+          "key": "B",
+          "text": "$G$ is differentiable at $x = 2$."
+        },
+        {
+          "key": "C",
+          "text": "$h''$ is continuous on $\\mathbb{R}$."
+        },
+        {
+          "key": "D",
+          "text": "$h'$ is bounded on $[-5, 5]$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "D"
+        ]
+      },
+      "solution": "By FTC, $G'(x) = g(x)$ wherever $g$ is continuous:\n- At $t=1$: $g(1^-) = 2 = 1^2+1 = g(1^+)$ $\\implies g$ continuous at $1 \\implies G'(1) = 2$ (A true).\n- At $t=2$: $g(2^-) = 5 \\neq 7 = g(2^+)$ $\\implies$ jump discontinuity $\\implies G$ not diff. at $2$ (B false).\nFor twice-differentiable $h$: $h''$ need NOT be continuous (C false), whereas $h'$ IS differentiable hence continuous, so by EVT $h'$ is bounded on compact $[-5, 5]$ (D true).",
+      "commonMistake": "Assuming every piecewise knot breaks differentiability of $G$, or assuming $D^2 \\implies C^2$."
+    },
+    {
+      "id": "DC-Q34",
+      "number": 34,
+      "unitId": "differential-calculus",
+      "patternId": "DC-09",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $g : \\mathbb{R} \\to \\mathbb{R}$ be a thrice differentiable function that has exactly $4$ distinct real roots in $(0, 3)$. Define $h(x) = x(x - 3)g(x)$. If $m$ is the number of distinct real roots of $h'''(x) = 0$ in $(0, 3)$, then the minimum possible value of $m$ is ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "3",
+        "exact": 3.0,
+        "min": 3.0,
+        "max": 3.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "$h(x) = x(x-3)g(x)$ vanishes at $0$, $3$, and the $4$ distinct roots of $g$ in $(0,3)$, giving $6$ distinct zeros in $[0,3]$.\nBy iterated Rolle's theorem (Notes Pt 24): $h'$ has $\\ge 5$, $h''$ has $\\ge 4$, and $h'''$ has $\\ge 6 - 3 = 3$ distinct real roots in $(0,3)$.",
+      "commonMistake": "Forgetting the $2$ endpoint roots $x = 0$ and $x = 3$ supplied by $x(x-3)$ (getting $4 - 3 = 1$)."
+    },
+    {
+      "id": "DC-Q35",
+      "number": 35,
+      "unitId": "differential-calculus",
+      "patternId": "DC-09",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "The exact number of real roots of the equation\n$$f(x) = x + 2\\pi\\cos x = 0$$\non $\\mathbb{R}$ is",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$"
+        },
+        {
+          "key": "B",
+          "text": "$2$"
+        },
+        {
+          "key": "C",
+          "text": "$3$"
+        },
+        {
+          "key": "D",
+          "text": "$5$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "D"
+      },
+      "solution": "Roots lie in $[-2\\pi, 2\\pi]$ since $|\\cos x| \\le 1$. Note the exact boundary root $x = -2\\pi$ with $f'(-2\\pi) = 1 > 0$.\nSince $f'(x) = 1 - 2\\pi\\sin x$ vanishes twice per period where $\\sin x = \\frac{1}{2\\pi}$:\n- Near $-2\\pi$: $f(-2\\pi)=0$, rises to positive max, dips below $0$ at $-\\frac{3\\pi}{2}$ ($-\\frac{3\\pi}{2} < 0$) $\\implies$ **2 roots** near $[-2\\pi, -\\frac{3\\pi}{2}]$.\n- On $[-\\frac{3\\pi}{2}, 2\\pi]$: $f(-\\frac{\\pi}{2})<0$, $f(0)=2\\pi>0$, $f(\\frac{\\pi}{2})=\\frac{\\pi}{2}>0$, $f(\\pi)=-\\pi<0$, $f(\\frac{3\\pi}{2})=\\frac{3\\pi}{2}>0$, $f(2\\pi)=4\\pi>0$ $\\implies$ **3 more roots**.\nTotal $= 5$ real roots!",
+      "commonMistake": "Missing the root just to the right of the exact boundary root $x = -2\\pi$ (counting $3$ or $4$ instead of $5$)."
+    },
+    {
+      "id": "DC-Q36",
+      "number": 36,
+      "unitId": "differential-calculus",
+      "patternId": "DC-09",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $p(x) = (x - 1)(x - 2)(x - 4) = x^3 - 7x^2 + 14x - 8$. Consider the equation\n$$3x^2 - 14x + 14 + \\frac{1}{3}(x^3 - 7x^2 + 14x - 8) = 0.$$\nWhich of the following statements is TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It has no real root in $(1, 2)$."
+        },
+        {
+          "key": "B",
+          "text": "It has exactly one real root in $(1, 2)$ and exactly one real root in $(2, 4)$."
+        },
+        {
+          "key": "C",
+          "text": "It has exactly two distinct real roots in $(2, 4)$."
+        },
+        {
+          "key": "D",
+          "text": "It has all three real roots in $(1, 4)$."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "B"
+      },
+      "solution": "Recognize the integrating-factor form: $p'(x) + \\frac{1}{3}p(x) = 0 \\iff \\frac{d}{dx}\\bigl(e^{x/3}p(x)\\bigr) = 0$ (Notes Pt 24).\nSince $e^{x/3}p(x)$ vanishes at $1, 2, 4$, Rolle's theorem gives $\\ge 1$ root in $(1,2)$ and $\\ge 1$ root in $(2,4)$.\nAs $x\\to -\\infty$, $e^{x/3}p(x)\\to 0$ and $e^{1/3}p(1)=0$, so Rolle/EVT gives a **3rd root** in $(-\\infty, 1)$, exhausting degree $3$!\nHence **exact** count: 1 in $(-\\infty,1)$, 1 in $(1,2)$, 1 in $(2,4)$.",
+      "commonMistake": "Assuming Rolle alone proves \"exactly one\" without locating the 3rd root in $(-\\infty, 1)$ to exhaust degree $3$."
+    },
+    {
+      "id": "DC-Q37",
+      "number": 37,
+      "unitId": "differential-calculus",
+      "patternId": "DC-09",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $k > 0$ be the supremum of all real numbers $b > 0$ for which the polynomial\n$$f(x) = x^4 + bx^3 + 16$$\nhas no real root. Then $k$ equals ______ (round off to 2 decimal places).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "3.51",
+        "exact": 3.51,
+        "min": 3.49,
+        "max": 3.53,
+        "roundingNote": "round off to 2 decimal places"
+      },
+      "solution": "$f'(x) = x^2(4x + 3b) = 0$ gives the unique global minimum at $x = -\\frac{3b}{4}$ (since $f(x)\\to +\\infty$ as $x\\to\\pm\\infty$).\nNo real root $\\iff f\\!\\left(-\\frac{3b}{4}\\right) = 16 - \\frac{27b^4}{256} > 0 \\iff b^4 < \\frac{4096}{27}$.\nThus $k = \\frac{8}{3^{3/4}} \\approx 3.5095 \\approx 3.51$.",
+      "commonMistake": "Thinking $b > 0$ prevents roots (ignoring $x < 0$), or forgetting the $4$-th root on $\\frac{4096}{27}$."
+    },
+    {
+      "id": "DC-Q38",
+      "number": 38,
+      "unitId": "differential-calculus",
+      "patternId": "DC-09",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Which of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "If $f : \\mathbb{R} \\to \\mathbb{R}$ is a non-constant thrice differentiable function satisfying $f\\!\\left(2 + \\frac{1}{n}\\right) = 5$ for all integers $n \\ge 1$, then $f'(2) = f''(2) = 0$."
+        },
+        {
+          "key": "B",
+          "text": "Rolle's theorem is applicable to $f(x) = |x - 1|$ on $[0, 2]$ because $f(0) = f(2)$."
+        },
+        {
+          "key": "C",
+          "text": "The quadratic $f(x) = 3x^2 - 12x + 7$ on $[0, 4]$ satisfies Rolle's theorem at the unique point $c = 2$."
+        },
+        {
+          "key": "D",
+          "text": "If $f$ is differentiable on $\\mathbb{R}$ and $f'(x) = 0$ has $3$ distinct real roots, then $f(x) = 0$ has at most $4$ distinct real roots."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      "solution": "(A) True: continuity gives $f(2)=5$; repeated Rolle on $[2+\\frac{1}{n+1}, 2+\\frac{1}{n}]$ gives $c_n\\to 2$ with $f'(c_n)=0$ and $d_n\\to 2$ with $f''(d_n)=0$; continuity of $f', f''$ forces $f'(2)=f''(2)=0$.\n(B) False: $|x-1|$ is NOT differentiable at $x = 1 \\in (0,2)$ (Notes Pt 23).\n(C) True: $f(0)=f(4)=7$, and quadratic shortcut gives $c = \\frac{0+4}{2} = 2$ (Notes Pt 25).\n(D) True: reverse Rolle bound (Notes Pt 24).",
+      "commonMistake": "Being distracted by \"non-constant\" in (A) or skipping differentiability before applying Rolle in (B)."
+    },
+    {
+      "id": "DC-Q39",
+      "number": 39,
+      "unitId": "differential-calculus",
+      "patternId": "DC-10",
+      "format": "MSQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be twice differentiable with $f(0) = 1$, $f(2) = 7$, $f(5) = 7$, and $f(7) = 13$. Which of the following statements is/are necessarily TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "There exists $c_1 \\in (0, 2)$ such that $f'(c_1) = 3$."
+        },
+        {
+          "key": "B",
+          "text": "There exists $c_2 \\in (5, 7)$ such that $f'(c_2) = 3$."
+        },
+        {
+          "key": "C",
+          "text": "There exists $c_3 \\in (0, 7)$ such that $f''(c_3) = 0$."
+        },
+        {
+          "key": "D",
+          "text": "$f''(x) > 0$ for all $x \\in (0, 7)$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "solution": "Apply LMVT on adjacent intervals (Notes Pt 26):\n- On $[0, 2]$: $\\frac{7-1}{2-0} = 3 \\implies \\exists c_1\\in(0,2)$ with $f'(c_1) = 3$ (A true).\n- On $[5, 7]$: $\\frac{13-7}{7-5} = 3 \\implies \\exists c_2\\in(5,7)$ with $f'(c_2) = 3$ (B true).\n- Apply Rolle's theorem to $f'$ on $[c_1, c_2]$: $\\exists c_3\\in(c_1, c_2)\\subset(0,7)$ with $f''(c_3) = 0$ (C true; D false!).",
+      "commonMistake": "Looking only for equal values of $f$ instead of matching secant slopes to apply Rolle to $f'$."
+    },
+    {
+      "id": "DC-Q40",
+      "number": 40,
+      "unitId": "differential-calculus",
+      "patternId": "DC-10",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Suppose $f : (0, \\infty) \\to (0, \\infty)$ is continuously differentiable and $\\lim_{x \\to \\infty} f(x) = 4$. Which of the following statements is/are necessarily TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\lim_{x \\to \\infty} f'(x) = 0$."
+        },
+        {
+          "key": "B",
+          "text": "$\\limsup_{x \\to \\infty} f'(x) = 0$."
+        },
+        {
+          "key": "C",
+          "text": "$\\liminf_{x \\to \\infty} f'(x) = 0$."
+        },
+        {
+          "key": "D",
+          "text": "$\\liminf_{x \\to \\infty} |f'(x)| = 0$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "D"
+        ]
+      },
+      "solution": "Apply LMVT on $[n, n+1]$: $\\exists c_n\\in(n, n+1)$ with $f'(c_n) = f(n+1) - f(n) \\to 4 - 4 = 0$, forcing $\\liminf_{x\\to\\infty}|f'(x)| = 0$ (D true).\nCounterexample for (A), (B), (C): $f(x) = 4 + \\frac{\\sin(x^3)}{x+2} > 0$ is $C^1$ on $(0,\\infty)$ with $\\lim_{x\\to\\infty} f(x) = 4$, yet $f'(x) \\approx \\frac{3x^2\\cos(x^3)}{x+2}$ gives $\\limsup f' = +\\infty$ and $\\liminf f' = -\\infty$.",
+      "commonMistake": "Assuming $f(x)\\to L$ implies $f'(x)\\to 0$, or confusing $\\liminf f' = 0$ with $\\liminf |f'| = 0$."
+    },
+    {
+      "id": "DC-Q41",
+      "number": 41,
+      "unitId": "differential-calculus",
+      "patternId": "DC-10",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $f : [0, 1] \\to \\mathbb{R}$ be continuous on $[0, 1]$ and differentiable on $(0, 1)$, with $f(0) = 0$ and $e^{f(1)} + f(1) = e + 1$. Then there necessarily exists $c \\in (0, 1)$ such that $f'(c)$ equals",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\dfrac{e}{e^{f(c)} + 1}$"
+        },
+        {
+          "key": "B",
+          "text": "$\\dfrac{e + 1}{e^{f(c)} + 1}$"
+        },
+        {
+          "key": "C",
+          "text": "$\\dfrac{e^{f(c)} + 1}{e}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\dfrac{1}{e^{f(c)} + 1}$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "A"
+      },
+      "solution": "Notice $(e^{f(x)} + f(x))' = (e^{f(x)} + 1)f'(x)$.\nDefine $h(x) = e^{f(x)} + f(x)$ on $[0,1]$: $h(0) = e^0 + 0 = 1$ and $h(1) = e + 1$.\nBy LMVT (Notes Pt 26), $\\exists c\\in(0,1)$ with $(e^{f(c)}+1)f'(c) = \\frac{h(1)-h(0)}{1-0} = e \\implies f'(c) = \\frac{e}{e^{f(c)}+1}$.",
+      "commonMistake": "Trying to solve $e^{f(1)} + f(1) = e + 1$ directly (though $f(1)=1$ happens to work, you don't need to assume uniqueness)."
+    },
+    {
+      "id": "DC-Q42",
+      "number": 42,
+      "unitId": "differential-calculus",
+      "patternId": "DC-10",
+      "format": "NAT",
+      "difficulty": "Core",
+      "targetTimeMin": 1.5,
+      "isHybridTwist": false,
+      "marks": 1,
+      "negativeMarks": 0,
+      "statement": "Let $f(x) = 2x^3 - 3x^2$ on $[0, 2]$. Let $c \\in (0, 2)$ be the point guaranteed by Lagrange's Mean Value Theorem on $[0, 2]$. Then $c$ equals ______ (round off to 2 decimal places).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "1.26",
+        "exact": 1.26,
+        "min": 1.25,
+        "max": 1.28,
+        "roundingNote": "round off to 2 decimal places"
+      },
+      "solution": "Average slope: $\\frac{f(2)-f(0)}{2-0} = \\frac{(16-12)-0}{2} = 2$.\nSolve $f'(c) = 6c^2 - 6c = 2 \\implies 3c^2 - 3c - 1 = 0 \\implies c = \\frac{3 \\pm \\sqrt{21}}{6}$.\nOnly $c = \\frac{3 + \\sqrt{21}}{6} = \\frac{1}{2} + \\frac{\\sqrt{21}}{6} \\approx 1.2638 \\approx 1.26$ lies in $(0, 2)$.",
+      "commonMistake": "Forgetting the quadratic midpoint shortcut holds *only* for quadratics (Notes Pt 25), not cubics!"
+    },
+    {
+      "id": "DC-Q43",
+      "number": 43,
+      "unitId": "differential-calculus",
+      "patternId": "DC-11",
+      "format": "NAT",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $\\alpha_1$ be the infimum of all $\\alpha > 0$ such that any function $f : \\mathbb{R} \\to \\mathbb{R}$ satisfying $|f(x) - f(y)| \\le 5\\,|1 - \\cos(x - y)|^\\alpha$ ($\\forall x, y \\in \\mathbb{R}$) must be constant. Let $\\alpha_2$ be the infimum of all $\\alpha > 0$ such that any $g : \\mathbb{R} \\to \\mathbb{R}$ satisfying $|g(x) - g(y)| \\le 3\\,|x - y|^{\\alpha/2}$ ($\\forall x, y \\in \\mathbb{R}$) must be constant. Then $\\alpha_1 + \\alpha_2$ equals ______ (exact decimal).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "2.5",
+        "exact": 2.5,
+        "min": 2.5,
+        "max": 2.5,
+        "roundingNote": "exact decimal"
+      },
+      "solution": "Use the effective-power table (Notes Pt 28):\n- $|1 - \\cos t|^\\alpha \\sim \\left(\\frac{t^2}{2}\\right)^\\alpha \\propto |t|^{2\\alpha}$, so constant iff $2\\alpha > 1 \\iff \\alpha > \\frac{1}{2} \\implies \\alpha_1 = 0.5$.\n- $|t|^{\\alpha/2}$ has effective power $\\frac{\\alpha}{2}$, so constant iff $\\frac{\\alpha}{2} > 1 \\iff \\alpha > 2 \\implies \\alpha_2 = 2$.\nSum: $\\alpha_1 + \\alpha_2 = 0.5 + 2 = 2.5$.",
+      "commonMistake": "Writing $\\alpha_1 = \\alpha_2 = 1$ by habit instead of requiring the *effective power* $p > 1$."
+    },
+    {
+      "id": "DC-Q44",
+      "number": 44,
+      "unitId": "differential-calculus",
+      "patternId": "DC-11",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ satisfy\n$$7(x - y) \\le f(x) - f(y) \\le 7(x - y) + 3(x - y)^2 \\qquad \\text{for all } x, y \\in \\mathbb{R}.$$\nIf $f(1) = -4$, then $f(15)$ equals ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "94",
+        "exact": 94.0,
+        "min": 94.0,
+        "max": 94.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "For $x > y$, divide by $x - y > 0$: $7 \\le \\frac{f(x)-f(y)}{x-y} \\le 7 + 3(x - y)$.\nFor $x < y$, dividing reverses the inequality: $7 + 3(x - y) \\le \\frac{f(x)-f(y)}{x-y} \\le 7$.\nLetting $x \\to y^{\\pm}$ gives $f'(y) = 7$ for all $y \\in \\mathbb{R}$ by Squeeze, so $f(x) = 7x + C$ (Notes Pt 27).\n$f(1) = -4 \\implies C = -11$, so $f(15) = 7(15) - 11 = 94$.",
+      "commonMistake": "Plugging in $y = 1, x = 15$ directly instead of first taking $x \\to y$ to get $f'(y) = 7$."
+    },
+    {
+      "id": "DC-Q45",
+      "number": 45,
+      "unitId": "differential-calculus",
+      "patternId": "DC-11",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f : [0, 4] \\to [0, \\infty)$ be continuous on $[0, 4]$ and differentiable on $(0, 4)$, with $f(0) = f(4) = 0$ and $|f'(x)| \\le 3$ for all $x \\in (0, 4)$. Which of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f(x) \\le \\min\\{3x,\\, 3(4 - x)\\}$ for all $x \\in [0, 4]$."
+        },
+        {
+          "key": "B",
+          "text": "If instead $g$ is differentiable on $[-1, 3]$ with $|g'(x)| \\le 2$, $g(-1) = 1$, and $g(3) = 9$, then $g(2) = 7$."
+        },
+        {
+          "key": "C",
+          "text": "$\\int_0^4 f(x)\\,dx < 12$."
+        },
+        {
+          "key": "D",
+          "text": "$f(2)$ can be equal to $6$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "solution": "(A) True: LMVT from $0$ and $4$ gives $f(x) \\le 3x$ and $f(x) \\le 3(4-x)$, the tent of base $4$ and height $6$ (area $= 12$).\n(B) True: average slope $\\frac{9-1}{3-(-1)} = 2$ saturates $|g'| \\le 2$, forcing $g(x) = 2x + 3$, so $g(2) = 7$.\n(C) True & (D) False: attaining $f(2) = 6$ forces $f(x) = 3x$ on $[0,2]$ and $f(x) = 3(4-x)$ on $[2,4]$, which has a corner at $x=2$ contradicting differentiability! Hence $f$ lies strictly below the tent apex and $\\int_0^4 f(x)\\,dx < 12$.",
+      "commonMistake": "Allowing non-strict $\\le 12$ by thinking the piecewise linear tent is differentiable at $x = 2$."
+    },
+    {
+      "id": "DC-Q46",
+      "number": 46,
+      "unitId": "differential-calculus",
+      "patternId": "DC-11",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be differentiable with $f(x)f'(x) > 0$ for all $x \\in \\mathbb{R}$. Which of the following is necessarily TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f$ is strictly increasing on $\\mathbb{R}$."
+        },
+        {
+          "key": "B",
+          "text": "$f$ is strictly decreasing on $\\mathbb{R}$."
+        },
+        {
+          "key": "C",
+          "text": "$|f|$ is strictly increasing on $\\mathbb{R}$."
+        },
+        {
+          "key": "D",
+          "text": "$f(x) > 0$ for all $x \\in \\mathbb{R}$."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "Notice $\\frac{d}{dx}\\bigl([f(x)]^2\\bigr) = 2f(x)f'(x) > 0$ for all $x \\in \\mathbb{R}$.\nSo $[f(x)]^2$ is strictly increasing on $\\mathbb{R}$, hence $|f(x)| = \\sqrt{[f(x)]^2}$ is strictly increasing on $\\mathbb{R}$ (C true).\nCounterexample for (A), (D): $f(x) = -e^x$ has $f(x)f'(x) = e^{2x} > 0$ yet $f < 0$ and $f$ is strictly decreasing! (B) fails for $f(x) = e^x$.",
+      "commonMistake": "Assuming $f(x) > 0$ so $f'(x) > 0$, forgetting that $f < 0$ with $f' < 0$ also gives $ff' > 0$."
+    },
+    {
+      "id": "DC-Q47",
+      "number": 47,
+      "unitId": "differential-calculus",
+      "patternId": "DC-12",
+      "format": "NAT",
+      "difficulty": "Core",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 1,
+      "negativeMarks": 0,
+      "statement": "Let $f(x) = x^3$ and $g(x) = x^2$ on $[1, 4]$. The point $c \\in (1, 4)$ guaranteed by Cauchy's Mean Value Theorem equals ______ (exact decimal).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "2.8",
+        "exact": 2.8,
+        "min": 2.8,
+        "max": 2.8,
+        "roundingNote": "exact decimal"
+      },
+      "solution": "Apply Cauchy's MVT (Notes Pt 30): $\\frac{f(4)-f(1)}{g(4)-g(1)} = \\frac{f'(c)}{g'(c)}$.\nLHS $= \\frac{64 - 1}{16 - 1} = \\frac{63}{15} = \\frac{21}{5}$; RHS $= \\frac{3c^2}{2c} = \\frac{3c}{2}$ (valid since $g'(x) = 2x \\neq 0$ on $(1, 4)$).\nSolve $\\frac{3c}{2} = \\frac{21}{5} \\implies c = \\frac{14}{5} = 2.8 \\in (1, 4)$.",
+      "commonMistake": "Applying LMVT separately to $f$ and $g$ (getting two different points $c_1 \\neq c_2$) instead of Cauchy's MVT."
+    },
+    {
+      "id": "DC-Q48",
+      "number": 48,
+      "unitId": "differential-calculus",
+      "patternId": "DC-12",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Consider $f(x) = x^3$ and $g(x) = x^2$ on $[-1, 1]$. Does Cauchy's Mean Value Theorem apply on $[-1, 1]$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, because both $f$ and $g$ are continuous on $[-1, 1]$ and differentiable on $(-1, 1)$, giving $c = 0$."
+        },
+        {
+          "key": "B",
+          "text": "Yes, because $g'(x) = 2x$ vanishes only at $x = 0$, which still gives $c = 0$ satisfying $\\frac{f(1)-f(-1)}{g(1)-g(-1)} = \\frac{f'(c)}{g'(c)}$."
+        },
+        {
+          "key": "C",
+          "text": "No, because $g(1) = g(-1)$ and $g'(0) = 0$; in fact, the cross-multiplied relation $(f(1)-f(-1))g'(c) = (g(1)-g(-1))f'(c)$ holds only at $c = 0$, where $\\frac{f'(c)}{g'(c)}$ is undefined."
+        },
+        {
+          "key": "D",
+          "text": "No, because $f$ is not continuous at $x = 0$."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "Cauchy's MVT requires $g'(x) \\neq 0$ on $(a, b)$ (Notes Pt 30).\nHere $g'(x) = 2x = 0$ at $x = 0 \\in (-1, 1)$, and $g(1) = g(-1) = 1$, so the quotient $\\frac{f(1)-f(-1)}{g(1)-g(-1)} = \\frac{2}{0}$ is undefined!\nIn the cross-multiplied form $2(2c) = 0 \\cdot (3c^2)$, only $c = 0$ works, where $\\frac{f'(0)}{g'(0)} = \\frac{0}{0}$.",
+      "commonMistake": "Checking only continuity and differentiability while skipping the $g'(x) \\neq 0$ hypothesis."
+    },
+    {
+      "id": "DC-Q49",
+      "number": 49,
+      "unitId": "differential-calculus",
+      "patternId": "DC-12",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "By Darboux's theorem, which of the following functions $g : [-1, 1] \\to \\mathbb{R}$ **cannot** be the derivative $f'$ of any differentiable function $f : [-1, 1] \\to \\mathbb{R}$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$g(x) = \\operatorname{sgn}(x)$"
+        },
+        {
+          "key": "B",
+          "text": "$g(x) = \\begin{cases} 0, & x \\neq 0, \\\\ 1, & x = 0. \\end{cases}$"
+        },
+        {
+          "key": "C",
+          "text": "$g(x) = \\begin{cases} 2x\\sin(1/x) - \\cos(1/x), & x \\neq 0, \\\\ 0, & x = 0. \\end{cases}$"
+        },
+        {
+          "key": "D",
+          "text": "$g(x) = \\lfloor x \\rfloor$"
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "solution": "By Darboux's theorem (Notes Pt 31), every derivative has the IVP and therefore CANNOT have a jump discontinuity or removable discontinuity.\n(A) $\\operatorname{sgn}(x)$ has a jump at $0$; (B) has a removable discontinuity at $0$; (D) $\\lfloor x\\rfloor$ has a jump at $0$ — none can be a derivative!\n(C) IS the exact derivative of $f(x) = x^2\\sin(1/x)$ ($f(0) = 0$), showing oscillatory discontinuities *can* occur in derivatives.",
+      "commonMistake": "Thinking (C) cannot be a derivative because it is discontinuous at $0$."
+    },
+    {
+      "id": "DC-Q50",
+      "number": 50,
+      "unitId": "differential-calculus",
+      "patternId": "DC-12",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be differentiable everywhere (not assumed to be $C^1$) such that $f'(x) \\neq 0$ for all $x \\in \\mathbb{R}$. Which of the following statements is necessarily TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f'$ must be continuous on $\\mathbb{R}$."
+        },
+        {
+          "key": "B",
+          "text": "$f$ is strictly monotone on $\\mathbb{R}$."
+        },
+        {
+          "key": "C",
+          "text": "$f$ must be surjective onto $\\mathbb{R}$."
+        },
+        {
+          "key": "D",
+          "text": "$f'$ can change sign across a point of oscillatory discontinuity."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "B"
+      },
+      "solution": "Suppose for contradiction that $f'(a) < 0 < f'(b)$ for some $a < b$.\nBy Darboux's theorem (Notes Pt 31, NO continuity of $f'$ needed!), $\\exists c\\in(a,b)$ with $f'(c) = 0$, contradicting $f' \\neq 0$.\nHence either $f' > 0$ everywhere or $f' < 0$ everywhere on $\\mathbb{R}$, so by LMVT (Notes Pt 27) $f$ is strictly monotone!",
+      "commonMistake": "Thinking you need $f'$ continuous to forbid sign changes (option D), or assuming $f(x) = e^x$ is surjective (option C)."
+    },
+    {
+      "id": "DC-Q51",
+      "number": 51,
+      "unitId": "differential-calculus",
+      "patternId": "DC-13",
+      "format": "NAT",
+      "difficulty": "Core",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 1,
+      "negativeMarks": 0,
+      "statement": "Let $y(x) = (x^2 + 3x)e^{2x}$. Using Leibniz's rule, the value of $y^{(10)}(0)$ equals ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "38400",
+        "exact": 38400.0,
+        "min": 38400.0,
+        "max": 38400.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "Apply Leibniz's rule with $u = x^2 + 3x$ (vanishes after 2 derivs) and $v = e^{2x}$ ($v^{(k)}(0) = 2^k$, Notes Pt 33).\nAt $x = 0$: $u(0) = 0$, $u'(0) = 3$, $u''(0) = 2$.\nSo $y^{(10)}(0) = \\binom{10}{1}\\cdot 3 \\cdot 2^9 + \\binom{10}{2}\\cdot 2 \\cdot 2^8 = 30\\cdot 512 + 90\\cdot 256 = 15360 + 23040 = 38400$.",
+      "commonMistake": "Forgetting $u(0) = 0$ or putting $u = e^{2x}$ instead of the polynomial factor."
+    },
+    {
+      "id": "DC-Q52",
+      "number": 52,
+      "unitId": "differential-calculus",
+      "patternId": "DC-13",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $y(x) = \\dfrac{1}{x^2 - 5x + 6}$ for $x > 3$. Then the $n$-th derivative $y^{(n)}(x)$ is equal to",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(-1)^n n!\\left[\\dfrac{1}{(x-3)^{n+1}} - \\dfrac{1}{(x-2)^{n+1}}\\right]$"
+        },
+        {
+          "key": "B",
+          "text": "$(-1)^n n!\\left[\\dfrac{1}{(x-2)^{n+1}} - \\dfrac{1}{(x-3)^{n+1}}\\right]$"
+        },
+        {
+          "key": "C",
+          "text": "$(-1)^{n-1} (n-1)!\\left[\\dfrac{1}{(x-3)^{n}} - \\dfrac{1}{(x-2)^{n}}\\right]$"
+        },
+        {
+          "key": "D",
+          "text": "$n!\\left[\\dfrac{1}{(x-3)^{n+1}} - \\dfrac{1}{(x-2)^{n+1}}\\right]$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "A"
+      },
+      "solution": "Partial fractions: $\\frac{1}{(x-3)(x-2)} = \\frac{1}{x-3} - \\frac{1}{x-2}$.\nApply Notes Pt 32: $\\frac{d^n}{dx^n}(x - a)^{-1} = \\frac{(-1)^n n!}{(x - a)^{n+1}}$.\nHence $y^{(n)}(x) = (-1)^n n!\\left[\\frac{1}{(x-3)^{n+1}} - \\frac{1}{(x-2)^{n+1}}\\right]$.",
+      "commonMistake": "Reversing the partial fraction signs (option B) or using the $\\log$ formula with $(n-1)!$ (option C)."
+    },
+    {
+      "id": "DC-Q53",
+      "number": 53,
+      "unitId": "differential-calculus",
+      "patternId": "DC-13",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $y(x) = \\log\\!\\left(\\frac{1 + x}{1 - x}\\right)$ for $|x| < 1$. Then $y^{(n)}(0)$ for $n \\ge 1$ is equal to",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$ if $n$ is even, and $2(n - 1)!$ if $n$ is odd."
+        },
+        {
+          "key": "B",
+          "text": "$0$ if $n$ is even, and $(n - 1)!$ if $n$ is odd."
+        },
+        {
+          "key": "C",
+          "text": "$2(n - 1)!$ if $n$ is even, and $0$ if $n$ is odd."
+        },
+        {
+          "key": "D",
+          "text": "$0$ if $n$ is even, and $(-1)^{n-1} 2n!$ if $n$ is odd."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "A"
+      },
+      "solution": "Split $y(x) = \\log(1 + x) - \\log(1 - x)$, and apply Notes Pt 32 (or Maclaurin series Pt 38):\n$y(x) = 2\\left(x + \\frac{x^3}{3} + \\frac{x^5}{5} + \\cdots\\right)$.\nUsing $y^{(n)}(0) = n!\\cdot[x^n]$ (Notes Pt 36): $0$ for even $n$, and $n!\\cdot\\frac{2}{n} = 2(n-1)!$ for odd $n$.",
+      "commonMistake": "Leaving the factor $n!$ instead of cancelling $n$ to get $2(n-1)!$, or missing the factor of $2$."
+    },
+    {
+      "id": "DC-Q54",
+      "number": 54,
+      "unitId": "differential-calculus",
+      "patternId": "DC-13",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 3.0,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $y(x) = x\\cos(2x)$. By Leibniz's rule, the value of $y^{(10)}\\!\\left(\\frac{\\pi}{4}\\right)$ is",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-2^8 \\cdot 10$"
+        },
+        {
+          "key": "B",
+          "text": "$2^9 \\cdot 10$"
+        },
+        {
+          "key": "C",
+          "text": "$2^8 \\cdot 10$"
+        },
+        {
+          "key": "D",
+          "text": "$-2^9 \\cdot 10$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "D"
+      },
+      "solution": "Apply Leibniz's rule with $u = x, v = \\cos(2x)$ (Notes Pt 32, Pt 33):\n$y^{(10)}(x) = x\\cdot 2^{10}\\cos(2x + 5\\pi) + \\binom{10}{1}\\cdot 1 \\cdot 2^9\\cos\\!\\left(2x + \\frac{9\\pi}{2}\\right)$.\nAt $x = \\frac{\\pi}{4}$: $\\cos\\!\\left(\\frac{\\pi}{2} + 5\\pi\\right) = 0$ and $\\cos(5\\pi) = -1$, so $y^{(10)}\\!\\left(\\frac{\\pi}{4}\\right) = -10\\cdot 2^9 = -2^9\\cdot 10$.",
+      "commonMistake": "Missing the binomial factor $\\binom{10}{1} = 10$ or dropping the phase shift $\\frac{n\\pi}{2}$ (wrong sign)."
+    },
+    {
+      "id": "DC-Q55",
+      "number": 55,
+      "unitId": "differential-calculus",
+      "patternId": "DC-14",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f$ be thrice differentiable near $0$ such that $f'(x) = 2 + x + [f(x)]^2$ and $f(0) = 1$. The coefficient of $x^2$ in the Maclaurin polynomial of $f(x)$ is ______ (exact decimal).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "3.5",
+        "exact": 3.5,
+        "min": 3.5,
+        "max": 3.5,
+        "roundingNote": "exact decimal"
+      },
+      "solution": "At $x = 0$: $f(0) = 1 \\implies f'(0) = 2 + 0 + 1^2 = 3$.\nDifferentiate: $f''(x) = 1 + 2f(x)f'(x) \\implies f''(0) = 1 + 2(1)(3) = 7$.\nCoefficient of $x^2$ in Maclaurin series is $\\frac{f''(0)}{2!} = \\frac{7}{2} = 3.5$ (Notes Pt 36).",
+      "commonMistake": "Reporting $f''(0) = 7$ without dividing by $2!$."
+    },
+    {
+      "id": "DC-Q56",
+      "number": 56,
+      "unitId": "differential-calculus",
+      "patternId": "DC-14",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f(x) = x^2 \\cos(2x) + \\log(1 + x^3)$ for $|x| < 1$. The value of $f^{(6)}(0)$ equals ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "120",
+        "exact": 120.0,
+        "min": 120.0,
+        "max": 120.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "Use Maclaurin series directly (Notes Pt 36, Pt 38):\n- $x^2\\cos(2x) = x^2\\!\\left(1 - \\frac{(2x)^2}{2!} + \\frac{(2x)^4}{4!} - \\cdots\\right)$: coefficient of $x^6$ is $+\\frac{16}{24} = \\frac{2}{3}$.\n- $\\log(1 + x^3) = x^3 - \\frac{x^6}{2} + \\cdots$: coefficient of $x^6$ is $-\\frac{1}{2}$.\nTotal $[x^6] = \\frac{2}{3} - \\frac{1}{2} = \\frac{1}{6} \\implies f^{(6)}(0) = 6!\\cdot\\frac{1}{6} = 120$.",
+      "commonMistake": "Attempting to differentiate $6$ times directly instead of reading $[x^6]$, or sign error in $-\\frac{x^6}{2}$."
+    },
+    {
+      "id": "DC-Q57",
+      "number": 57,
+      "unitId": "differential-calculus",
+      "patternId": "DC-14",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Consider Taylor's theorem for $f(x) = e^x$ about $a = 0$ with remainder $R_n(x)$ after the degree-$n$ polynomial $P_n(x)$. For $n = 1$ and $x = 1$, if $R_1(1) = \\frac{f''(c_L)}{2!} \\cdot 1^2$ (Lagrange's form) and $R_1(1) = \\frac{f''(c_C)}{1!} (1 - c_C)\\cdot 1$ (Cauchy's form), then the ratio $\\dfrac{e^{c_L}}{e^{c_C}(1 - c_C)}$ equals",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{1}{2}$"
+        },
+        {
+          "key": "B",
+          "text": "$1$"
+        },
+        {
+          "key": "C",
+          "text": "$2$"
+        },
+        {
+          "key": "D",
+          "text": "$e - 2$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "Both forms represent the exact same remainder $R_1(1) = e - (1 + 1) = e - 2$ (Notes Pt 35).\nEquating them: $\\frac{e^{c_L}}{2!} = \\frac{e^{c_C}(1 - c_C)}{1!} \\implies \\frac{e^{c_L}}{e^{c_C}(1 - c_C)} = \\frac{2!}{1!} = 2$.\nNo need to solve for $c_L$ or $c_C$!",
+      "commonMistake": "Trying to compute $c_L$ and $c_C$ numerically and losing precision, or inverting the ratio to $\\frac{1}{2}$."
+    },
+    {
+      "id": "DC-Q58",
+      "number": 58,
+      "unitId": "differential-calculus",
+      "patternId": "DC-14",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Which of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The Maclaurin series of $\\log(1 + x)$ converges to $\\log(1 + x)$ at $x = 1$, but diverges at $x = -1$."
+        },
+        {
+          "key": "B",
+          "text": "For $f(x) = \\begin{cases} e^{-1/x^2}, & x \\neq 0, \\\\ 0, & x = 0, \\end{cases}$ every derivative satisfies $f^{(n)}(0) = 0$, yet $f(x)$ is NOT equal to its Maclaurin series for any $x \\neq 0$."
+        },
+        {
+          "key": "C",
+          "text": "For $f(x) = \\sin x$ on $[0, 1]$, the Lagrange remainder $|R_3(1)|$ satisfies $|R_3(1)| \\le \\frac{1}{24}$."
+        },
+        {
+          "key": "D",
+          "text": "The Maclaurin series of $\\tan^{-1} x$ converges to $\\tan^{-1} x$ for all $x \\in \\mathbb{R}$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "solution": "(A) True: $\\log(1+x)$ converges to $\\log 2$ at $x=1$ (Notes Pt 37) and diverges to $-\\infty$ at $x=-1$.\n(B) True: classic smooth non-analytic function with $f^{(n)}(0) = 0$ for all $n$.\n(C) True: $|R_3(1)| = \\frac{|\\sin c|}{4!} \\le \\frac{1}{24}$ (Notes Pt 35 error bound).\n(D) False: Maclaurin series of $\\tan^{-1} x$ converges only for $|x| \\le 1$ (Notes Pt 38).",
+      "commonMistake": "Thinking $\\tan^{-1} x$ is equal to its Maclaurin series on all of $\\mathbb{R}$ because it is defined on $\\mathbb{R}$."
+    },
+    {
+      "id": "DC-Q59",
+      "number": 59,
+      "unitId": "differential-calculus",
+      "patternId": "DC-15",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be $5$ times differentiable near $x = 2$, with $f'(2) = f''(2) = f'''(2) = f^{(4)}(2) = 0$ and $f^{(5)}(2) = -12$. Then at $x = 2$, $f$ has",
+      "options": [
+        {
+          "key": "A",
+          "text": "a local maximum."
+        },
+        {
+          "key": "B",
+          "text": "a local minimum."
+        },
+        {
+          "key": "C",
+          "text": "neither a local maximum nor a local minimum."
+        },
+        {
+          "key": "D",
+          "text": "inconclusive behavior; more derivatives are needed."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "Apply the higher-order derivative test (Notes Pt 42): the first non-zero derivative at $x = 2$ is $f^{(5)}(2) = -12 \\neq 0$.\nSince $n = 5$ is **odd**, near $x = 2$ we have $f(x) - f(2) \\approx \\frac{-12}{5!}(x - 2)^5$, which changes sign across $x = 2$.\nHence $x = 2$ is neither a local maximum nor a local minimum (point of inflection).",
+      "commonMistake": "Seeing $f^{(5)}(2) < 0$ and falsely concluding \"local maximum\" without checking parity of $n$."
+    },
+    {
+      "id": "DC-Q60",
+      "number": 60,
+      "unitId": "differential-calculus",
+      "patternId": "DC-15",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f : [0, 2] \\to \\mathbb{R}$ be differentiable on $[0, 2]$ (with one-sided derivatives at $0$ and $2$). Suppose $f(x) < f(0) = f(1)$ for all $x \\in (0, 2] \\setminus \\{1\\}$. Which of the following statements is/are necessarily TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f'(1) = 0$."
+        },
+        {
+          "key": "B",
+          "text": "$f'(0) = 0$."
+        },
+        {
+          "key": "C",
+          "text": "$f'(0) \\le 0$."
+        },
+        {
+          "key": "D",
+          "text": "$f'(2) \\ge 0$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "C"
+        ]
+      },
+      "solution": "At the **interior** global max $x = 1 \\in (0, 2)$, Fermat's theorem gives $f'(1) = 0$ (A true, Notes Pt 40).\nAt the **left endpoint** max $x = 0$, the right-hand difference quotient $\\frac{f(h)-f(0)}{h} < 0$, so taking $h\\to 0^+$ gives $f'(0) \\le 0$ (C true; B false since $f'(0)$ need not be $0$!).\n(D) False: $f(2)$ is not guaranteed to be a local extremum (e.g., $f(x) = -x^2(x-1)^2$ has $f(0)=f(1)=0$, $f<0$ elsewhere, yet $f'(2) = -12 < 0$).",
+      "commonMistake": "Treating endpoint maxima like interior maxima and selecting $f'(0) = 0$ (B)."
+    },
+    {
+      "id": "DC-Q61",
+      "number": 61,
+      "unitId": "differential-calculus",
+      "patternId": "DC-15",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f : \\left[0, \\frac{\\pi}{2}\\right] \\to \\mathbb{R}$ be defined by $f(x) = \\alpha x + \\beta \\cos x$, where $\\alpha, \\beta \\in \\mathbb{R}$. Suppose $f$ attains a local maximum at $x = \\frac{\\pi}{6}$ with $f\\!\\left(\\frac{\\pi}{6}\\right) = \\frac{\\pi + 6\\sqrt{3}}{6}$. Then $2\\alpha + 3\\beta$ equals ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "8",
+        "exact": 8.0,
+        "min": 8.0,
+        "max": 8.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "Stationary condition: $f'\\!\\left(\\frac{\\pi}{6}\\right) = \\alpha - \\beta\\sin\\frac{\\pi}{6} = \\alpha - \\frac{\\beta}{2} = 0 \\implies \\beta = 2\\alpha$.\nValue condition: $f\\!\\left(\\frac{\\pi}{6}\\right) = \\alpha\\frac{\\pi}{6} + (2\\alpha)\\frac{\\sqrt{3}}{2} = \\alpha\\!\\left(\\frac{\\pi}{6} + \\sqrt{3}\\right) = \\frac{\\pi}{6} + \\sqrt{3} \\implies \\alpha = 1,\\; \\beta = 2$.\nCheck: $f''\\!\\left(\\frac{\\pi}{6}\\right) = -2\\cos\\frac{\\pi}{6} = -\\sqrt{3} < 0$ (genuine local maximum). Thus $2\\alpha + 3\\beta = 2(1) + 3(2) = 8$.",
+      "commonMistake": "Forgetting to verify the sign of $f''$ or arithmetic slip in $\\sin(\\pi/6) = \\frac{1}{2}$ vs $\\cos(\\pi/6) = \\frac{\\sqrt{3}}{2}$."
+    },
+    {
+      "id": "DC-Q62",
+      "number": 62,
+      "unitId": "differential-calculus",
+      "patternId": "DC-15",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Consider $f : \\mathbb{R} \\to \\mathbb{R}$ defined by\n$$f(x) = \\begin{cases} x^4\\left(3 + \\cos\\!\\left(\\frac{1}{x}\\right)\\right), & x \\neq 0, \\\\ 0, & x = 0. \\end{cases}$$\nWhich of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f$ attains its global minimum at $x = 0$."
+        },
+        {
+          "key": "B",
+          "text": "$f$ is differentiable at $x = 0$ with $f'(0) = 0$."
+        },
+        {
+          "key": "C",
+          "text": "$f$ is strictly increasing on $[0, \\delta)$ for some $\\delta > 0$."
+        },
+        {
+          "key": "D",
+          "text": "There exists a sequence $x_n \\to 0^+$ such that $f'(x_n) < 0$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "solution": "(A) True: for $x \\neq 0$, $f(x) \\ge 2x^4 > 0 = f(0)$, so $x = 0$ is the strict global minimum.\n(B) True: $\\left|\\frac{f(x)-0}{x}\\right| \\le 4|x|^3 \\to 0 \\implies f'(0) = 0$.\n(C) False & (D) True: for $x \\neq 0$, $f'(x) = 4x^3(3+\\cos\\frac{1}{x}) + x^2\\sin\\frac{1}{x}$. Along $x_n = \\frac{1}{2n\\pi - \\pi/2}\\to 0^+$, $\\sin(1/x_n) = -1$ and $x_n^2$ dominates $x_n^3$, so $f'(x_n) < 0$ for large $n$!",
+      "commonMistake": "Assuming $f(x) \\ge 2x^4$ with a strict global min at $0$ forces $f$ to be increasing on $[0, \\delta)$."
+    },
+    {
+      "id": "DC-Q63",
+      "number": 63,
+      "unitId": "differential-calculus",
+      "patternId": "DC-16",
+      "format": "NAT",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f(x) = 3(x - 1)^{2/3} - (x - 1)$ for $x \\in [-7, 28]$. If $M$ is the global maximum value and $m$ is the global minimum value of $f$ on $[-7, 28]$, then $M - m$ equals ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "20",
+        "exact": 20.0,
+        "min": 20.0,
+        "max": 20.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "$f'(x) = 2(x-1)^{-1/3} - 1$: critical points in $(-7, 28)$ are the cusp $x = 1$ ($f'$ DNE) and stationary point $x = 9$ ($2(x-1)^{-1/3} = 1 \\implies x - 1 = 8$).\nCompare CPs + endpoints (Notes Pt 43):\n- $f(-7) = 3(-8)^{2/3} - (-8) = 12 + 8 = 20$\n- $f(1) = 0$\n- $f(9) = 3(8)^{2/3} - 8 = 12 - 8 = 4$\n- $f(28) = 3(27)^{2/3} - 27 = 27 - 27 = 0$\nGlobal max $M = 20$, global min $m = 0 \\implies M - m = 20$.",
+      "commonMistake": "Dropping the endpoints $-7$ and $28$ (where the global max occurs!), or evaluating $(-8)^{2/3}$ with a minus sign."
+    },
+    {
+      "id": "DC-Q64",
+      "number": 64,
+      "unitId": "differential-calculus",
+      "patternId": "DC-16",
+      "format": "NAT",
+      "difficulty": "Core",
+      "targetTimeMin": 1.5,
+      "isHybridTwist": false,
+      "marks": 1,
+      "negativeMarks": 0,
+      "statement": "The global maximum value of\n$$f(x) = \\frac{x^2}{x^4 + 9} \\qquad (x \\in \\mathbb{R})$$\nis ______ (round off to 2 decimal places).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "0.17",
+        "exact": 0.17,
+        "min": 0.16,
+        "max": 0.18,
+        "roundingNote": "round off to 2 decimal places"
+      },
+      "solution": "Clearly $f(0) = 0$; for $x \\neq 0$, divide top and bottom by $x^2$ and apply AM-GM:\n$f(x) = \\frac{1}{x^2 + 9/x^2} \\le \\frac{1}{2\\sqrt{x^2 \\cdot 9/x^2}} = \\frac{1}{6} \\approx 0.1667 \\approx 0.17$ (equality at $x = \\pm\\sqrt{3}$).",
+      "commonMistake": "Reporting the maximizer $x = \\sqrt{3} \\approx 1.73$ instead of the maximum value $\\frac{1}{6} \\approx 0.17$."
+    },
+    {
+      "id": "DC-Q65",
+      "number": 65,
+      "unitId": "differential-calculus",
+      "patternId": "DC-16",
+      "format": "MCQ",
+      "difficulty": "Core",
+      "targetTimeMin": 1.5,
+      "isHybridTwist": false,
+      "marks": 1,
+      "negativeMarks": 0.333333,
+      "statement": "Let $f : [0, 5] \\to \\mathbb{R}$ be defined by $f(x) = x^7 + e^{-2x} + 4x + 3$. Then the global minimum value of $f$ on $[0, 5]$ is",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2$"
+        },
+        {
+          "key": "B",
+          "text": "$3$"
+        },
+        {
+          "key": "C",
+          "text": "$4$"
+        },
+        {
+          "key": "D",
+          "text": "attained at some $c \\in (0, 5)$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "Check the derivative first (Notes Pt 27): $f'(x) = 7x^6 - 2e^{-2x} + 4 \\ge 0 - 2(1) + 4 = 2 > 0$ for all $x \\in [0, 5]$ (since $e^{-2x} \\le 1$ on $[0, 5]$).\nSo $f$ is strictly increasing on $[0, 5]$, and its global minimum is attained at the left endpoint: $f(0) = 0 + 1 + 0 + 3 = 4$.",
+      "commonMistake": "Trying to solve $f'(x) = 0$ or evaluating $f(0)$ as $3$ by forgetting $e^0 = 1$."
+    },
+    {
+      "id": "DC-Q66",
+      "number": 66,
+      "unitId": "differential-calculus",
+      "patternId": "DC-16",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $f(x) = 5x^2 + 2\\cos x - \\sin(2x)$ for all $x \\in \\mathbb{R}$. Then $f$ has",
+      "options": [
+        {
+          "key": "A",
+          "text": "no point of local minimum."
+        },
+        {
+          "key": "B",
+          "text": "a point of local maximum."
+        },
+        {
+          "key": "C",
+          "text": "exactly one point of local minimum (which is also the global minimum)."
+        },
+        {
+          "key": "D",
+          "text": "infinitely many points of local minima."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "Compute $f''(x) = 10 - 2\\cos x + 4\\sin(2x) \\ge 10 - 2 - 4 = 4 > 0$ for all $x \\in \\mathbb{R}$.\nSo $f$ is strictly convex everywhere, and $f'(x) = 10x - 2\\sin x - 2\\cos(2x) \\to \\pm\\infty$ as $x\\to\\pm\\infty$.\nBy IVT + strict monotonicity of $f'$, $f'$ has a unique real zero $\\implies$ **exactly one** local (and global) minimum.",
+      "commonMistake": "Assuming the trig terms create multiple local extrema instead of bounding $f''(x)$ from below."
+    },
+    {
+      "id": "DC-Q67",
+      "number": 67,
+      "unitId": "differential-calculus",
+      "patternId": "DC-17",
+      "format": "NAT",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be a polynomial whose second derivative is\n$$f''(x) = (x - 1)^2 (x + 2)(x - 3)^3.$$\nThe exact number of points of inflection of $f$ on $\\mathbb{R}$ is ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "2",
+        "exact": 2.0,
+        "min": 2.0,
+        "max": 2.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "The candidate points are roots of $f''(x)$: $x = -2, 1, 3$ (Notes Pt 44).\nCheck sign changes across each root using multiplicity:\n- $x = -2$: multiplicity $1$ (odd) $\\implies$ sign change $\\implies$ **inflection**.\n- $x = 1$: multiplicity $2$ (even) $\\implies$ **NO** sign change $\\implies$ NOT inflection.\n- $x = 3$: multiplicity $3$ (odd) $\\implies$ sign change $\\implies$ **inflection**.\nTotal points of inflection $= 2$.",
+      "commonMistake": "Counting all $3$ distinct roots of $f''(x) = 0$ without checking even vs odd multiplicity."
+    },
+    {
+      "id": "DC-Q68",
+      "number": 68,
+      "unitId": "differential-calculus",
+      "patternId": "DC-17",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Consider the four functions on $\\mathbb{R}$ (or their maximal domains):\n$$f_1(x) = (x - 1)^{1/3}, \\quad f_2(x) = \\frac{1}{x}, \\quad f_3(x) = x|x|, \\quad f_4(x) = (x - 2)^4.$$\nWhich of them have a point of inflection at the point where concavity changes (at $x = 1, 0, 0, 2$ respectively)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only $f_1$"
+        },
+        {
+          "key": "B",
+          "text": "Only $f_1$ and $f_3$"
+        },
+        {
+          "key": "C",
+          "text": "$f_1, f_2$, and $f_3$"
+        },
+        {
+          "key": "D",
+          "text": "All four functions"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "B"
+      },
+      "solution": "Check continuity + concavity sign change at each point (Notes Pt 44):\n- $f_1(x) = (x-1)^{1/3}$: continuous at $1$, $f_1''(x) = -\\frac{2}{9}(x-1)^{-5/3}$ changes $+ \\to -$ $\\implies$ **inflection** (vertical tangent).\n- $f_2(x) = 1/x$: NOT defined / vertical asymptote at $0$ $\\implies$ **NOT** an inflection point.\n- $f_3(x) = x|x|$: continuous at $0$, $f_3'' = -2$ ($x<0$) and $+2$ ($x>0$) changes $- \\to +$ $\\implies$ **inflection**.\n- $f_4(x) = (x-2)^4$: $f_4'' = 12(x-2)^2 \\ge 0$, no sign change $\\implies$ local min, **NOT** inflection.",
+      "commonMistake": "Counting the vertical asymptote of $1/x$ as an inflection point, or requiring $f''(c)$ to exist."
+    },
+    {
+      "id": "DC-Q69",
+      "number": 69,
+      "unitId": "differential-calculus",
+      "patternId": "DC-17",
+      "format": "MSQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be twice differentiable. Which of the following statements is/are necessarily TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "If $f''(c) = 0$, then $(c, f(c))$ is a point of inflection of $f$."
+        },
+        {
+          "key": "B",
+          "text": "If $f''(x) > 0$ for all $x \\in \\mathbb{R}$, then $f$ can have at most one critical point on $\\mathbb{R}$."
+        },
+        {
+          "key": "C",
+          "text": "If $f''(x) \\ge 0$ for all $x \\in \\mathbb{R}$, then $f(x) \\ge f(0) + f'(0)x$ for all $x \\in \\mathbb{R}$."
+        },
+        {
+          "key": "D",
+          "text": "If $(c, f(c))$ is a point of inflection of $f$, then $f'(c) = 0$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "B",
+          "C"
+        ]
+      },
+      "solution": "(A) False: $f(x) = x^4$ has $f''(0) = 0$ without sign change (Notes Pt 44 box).\n(B) True: $f'' > 0 \\implies f'$ is strictly increasing, so $f'(x) = 0$ has at most $1$ real root.\n(C) True: convexity means the graph lies on or above every tangent line; by Taylor's theorem $f(x) = f(0) + f'(0)x + \\frac{f''(c)}{2}x^2 \\ge f(0) + f'(0)x$.\n(D) False: $f(x) = x^3 + x$ has an inflection at $x = 0$ with $f'(0) = 1 \\neq 0$.",
+      "commonMistake": "Confusing stationary points ($f'=0$) with points of inflection in (D), or skipping sign-change check in (A)."
+    },
+    {
+      "id": "DC-Q70",
+      "number": 70,
+      "unitId": "differential-calculus",
+      "patternId": "DC-17",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "The set of all real values of $\\lambda$ for which the quartic $f(x) = x^4 + \\lambda x^3 + 6x^2 + 5x + 1$ satisfies $f''(x) > 0$ for all $x \\in \\mathbb{R}$ is",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(-4, 4)$"
+        },
+        {
+          "key": "B",
+          "text": "$[-4, 4]$"
+        },
+        {
+          "key": "C",
+          "text": "$(-2, 2)$"
+        },
+        {
+          "key": "D",
+          "text": "$(-\\infty, 4)$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "A"
+      },
+      "solution": "Compute $f''(x) = 12x^2 + 6\\lambda x + 12 = 6(2x^2 + \\lambda x + 2)$.\nSince leading coefficient is $+2 > 0$, $f''(x) > 0$ for all $x \\in \\mathbb{R}$ iff discriminant $\\Delta < 0$:\n$\\lambda^2 - 4(2)(2) < 0 \\iff \\lambda^2 < 16 \\iff \\lambda \\in (-4, 4)$.",
+      "commonMistake": "Choosing $[-4, 4]$ (at $\\lambda = \\pm 4$, $f''(\\mp 1) = 0$, violating strict positivity $f'' > 0$)."
+    },
+    {
+      "id": "DC-Q71",
+      "number": 71,
+      "unitId": "differential-calculus",
+      "patternId": "DC-18",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Consider the two functions (defined to be $0$ at $(0, 0)$):\n$$f(x, y) = \\frac{x^3 y^2}{x^6 + y^4} \\quad \\text{and} \\quad g(x, y) = \\frac{x^2 + y^2}{x + y} \\quad (\\text{set } g(x, y) = 0 \\text{ when } x + y = 0).$$\nThen at $(0, 0)$,",
+      "options": [
+        {
+          "key": "A",
+          "text": "both $f$ and $g$ have limit $0$."
+        },
+        {
+          "key": "B",
+          "text": "$\\lim_{(x,y)\\to(0,0)} f(x, y) = 0$, while $\\lim_{(x,y)\\to(0,0)} g(x, y)$ does not exist."
+        },
+        {
+          "key": "C",
+          "text": "$\\lim_{(x,y)\\to(0,0)} g(x, y) = 0$, while $\\lim_{(x,y)\\to(0,0)} f(x, y)$ does not exist."
+        },
+        {
+          "key": "D",
+          "text": "neither $f$ nor $g$ has a limit at $(0, 0)$."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "D"
+      },
+      "solution": "Match denominator powers with curved paths (Notes Pt 47):\n- For $f(x,y) = \\frac{x^3y^2}{x^6+y^4}$, put $y^2 = m x^3$ (i.e., $y = \\sqrt{m}\\,x^{3/2}$, $x > 0$): $f = \\frac{m}{1+m^2}$ (depends on $m$) $\\implies$ DNE!\n- For $g(x,y) = \\frac{x^2+y^2}{x+y}$, approach the zero-denominator line via $y = -x + kx^2$: $g = \\frac{2x^2 - 2kx^3 + k^2x^4}{kx^2} \\to \\frac{2}{k}$ (depends on $k$) $\\implies$ DNE!",
+      "commonMistake": "Checking only straight lines $y = mx$, along which BOTH $f$ and $g$ falsely appear to have limit $0$."
+    },
+    {
+      "id": "DC-Q72",
+      "number": 72,
+      "unitId": "differential-calculus",
+      "patternId": "DC-18",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $p_0$ be the infimum of all real numbers $p > 0$ such that\n$$\\lim_{(x, y) \\to (0, 0)} \\frac{|x|^3 |y|^p}{x^6 + y^6}$$\nexists. Then $p_0$ equals ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "3",
+        "exact": 3.0,
+        "min": 3.0,
+        "max": 3.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "Convert to polar coordinates (Notes Pt 48):\n$\\frac{|x|^3|y|^p}{x^6+y^6} = r^{3+p-6}\\,\\frac{|\\cos\\theta|^3|\\sin\\theta|^p}{\\cos^6\\theta+\\sin^6\\theta} = r^{p-3} K(\\theta)$.\nSince $\\cos^6\\theta+\\sin^6\\theta \\ge \\frac{1}{4}$ and $K$ is non-constant, the limit exists (and equals $0$) iff $p - 3 > 0 \\iff p > 3$.\nHence $p_0 = \\inf(3, \\infty) = 3$.",
+      "commonMistake": "Checking only $x = y$ without verifying boundedness of $K(\\theta)$, or thinking $p = 3$ is included (at $p=3$, limit depends on $\\theta$)."
+    },
+    {
+      "id": "DC-Q73",
+      "number": 73,
+      "unitId": "differential-calculus",
+      "patternId": "DC-18",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Define $f : \\mathbb{R}^2 \\to \\mathbb{R}$ by\n$$f(x, y) = \\begin{cases} \\dfrac{\\sin\\bigl(3(x^2 + y^2)\\bigr)}{x^2 + y^2}\\, e^{2x \\sin(5/y)}, & y \\neq 0, \\\\ \\dfrac{\\sin(3x^2)}{x^2}, & y = 0,\\; x \\neq 0, \\\\ \\alpha, & (x, y) = (0, 0). \\end{cases}$$\nWhich of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "If $f$ is continuous at $(0, 0)$, then $\\alpha = 3$."
+        },
+        {
+          "key": "B",
+          "text": "For $h(x, y) = \\frac{x^2 - y^2}{x^2 + y^2}$ ($(x,y)\\neq (0,0)$), the two iterated limits $\\lim_{x\\to 0}\\lim_{y\\to 0} h(x,y)$ and $\\lim_{y\\to 0}\\lim_{x\\to 0} h(x,y)$ both exist and are equal."
+        },
+        {
+          "key": "C",
+          "text": "For $k(x, y) = \\frac{|x|\\,y}{|x| + |y|}$ ($(x,y)\\neq (0,0)$), $\\lim_{(x,y)\\to(0,0)} k(x,y) = 0$."
+        },
+        {
+          "key": "D",
+          "text": "For $f$ above with $\\alpha = 3$, $\\lim_{(x,y)\\to(0,0)} f(x,y)$ exists and equals $3$ even though $e^{2x\\sin(5/y)}$ oscillates rapidly as $y \\to 0$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      "solution": "(A) & (D) True: in polar, $\\frac{\\sin(3r^2)}{r^2} \\to 3$, and $|2x\\sin(5/y)| \\le 2|x| \\to 0 \\implies e^{2x\\sin(5/y)} \\to e^0 = 1$ (same on $y=0$ branch, where $\\frac{\\sin(3x^2)}{x^2}\\to 3$). So limit is $3$, giving continuity at $(0,0)$ iff $\\alpha = 3$.\n(B) False: $\\lim_{x\\to 0}\\lim_{y\\to 0} h = \\lim_{x\\to 0}(1) = 1$, while $\\lim_{y\\to 0}\\lim_{x\\to 0} h = \\lim_{y\\to 0}(-1) = -1$ (unequal!).\n(C) True: $|k(x,y)| = r\\frac{|\\cos\\theta\\sin\\theta|}{|\\cos\\theta|+|\\sin\\theta|} \\le r \\to 0$ (Notes Pt 48 worked example).",
+      "commonMistake": "Forgetting the factor of $3$ in $\\frac{\\sin(3r^2)}{r^2}$, or assuming $e^{2x\\sin(5/y)}$ ruins the limit even though $2x\\to 0$."
+    },
+    {
+      "id": "DC-Q74",
+      "number": 74,
+      "unitId": "differential-calculus",
+      "patternId": "DC-18",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Which of the following functions (defined to be $0$ wherever the denominator vanishes) is **bounded** on all of $\\mathbb{R}^2$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f_1(x, y) = \\dfrac{x^2 y}{x^2 + y^2}$"
+        },
+        {
+          "key": "B",
+          "text": "$f_2(x, y) = \\dfrac{x^2 - y^2}{x + y}$"
+        },
+        {
+          "key": "C",
+          "text": "$f_3(x, y) = \\dfrac{x^3 y}{x^6 + y^2}$"
+        },
+        {
+          "key": "D",
+          "text": "$f_4(x, y) = \\dfrac{x - 2y}{x + y}$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "Test boundedness (Notes Pt 50):\n- $f_1$: along $y = x$, $f_1(x, x) = \\frac{x}{2} \\to \\infty$ (unbounded).\n- $f_2$: equals $x - y$ for $x+y \\neq 0$ (unbounded).\n- $f_3$: by AM-GM, $x^6 + y^2 \\ge 2\\sqrt{x^6 y^2} = 2|x^3 y|$, so $|f_3(x,y)| \\le \\frac{1}{2}$ for all $(x,y) \\in \\mathbb{R}^2$ (**bounded**!).\n- $f_4$: put $y = 1, x\\to -1$: $\\frac{-3}{x+1}\\to\\pm\\infty$ (unbounded).",
+      "commonMistake": "Guessing $f_1$ is bounded because numerator and denominator look \"balanced\", forgetting $f_1$ has degree $3 - 2 = 1 > 0$."
+    },
+    {
+      "id": "DC-Q75",
+      "number": 75,
+      "unitId": "differential-calculus",
+      "patternId": "DC-19",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 1.5,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $f(x, y) = |xy| + 2x - 3y$ for all $(x, y) \\in \\mathbb{R}^2$. Then the partial derivative $f_x$ exists",
+      "options": [
+        {
+          "key": "A",
+          "text": "at $(0, 0)$ but NOT at $(0, 2)$."
+        },
+        {
+          "key": "B",
+          "text": "at $(0, 2)$ but NOT at $(0, 0)$."
+        },
+        {
+          "key": "C",
+          "text": "at both $(0, 0)$ and $(0, 2)$."
+        },
+        {
+          "key": "D",
+          "text": "at neither $(0, 0)$ nor $(0, 2)$."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "A"
+      },
+      "solution": "Evaluate along the horizontal slices $y = b$ (Notes Pt 51):\n- At $(0, 0)$: $f(x, 0) = |x\\cdot 0| + 2x = 2x$ (smooth!), so $f_x(0, 0) = 2$ **exists**.\n- At $(0, 2)$: $f(x, 2) = 2|x| + 2x - 6$ (corner at $x = 0$!), so LHD $= 0 \\neq 4 =$ RHD $\\implies f_x(0, 2)$ **does not exist**.",
+      "commonMistake": "Assuming the absolute value $|xy|$ destroys $f_x$ at $(0, 0)$ without fixing $y = 0$ first."
+    },
+    {
+      "id": "DC-Q76",
+      "number": 76,
+      "unitId": "differential-calculus",
+      "patternId": "DC-19",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Define $f : \\mathbb{R}^2 \\to \\mathbb{R}$ by\n$$f(x, y) = \\begin{cases} \\sqrt{x^2 + y^2}\\cos\\!\\left(\\dfrac{1}{\\sqrt{x^2 + y^2}}\\right), & (x, y) \\neq (0, 0), \\\\ 0, & (x, y) = (0, 0). \\end{cases}$$\nAt $(0, 0)$, which of the following statements is TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f$ is continuous, and both $f_x(0,0)$ and $f_y(0,0)$ exist."
+        },
+        {
+          "key": "B",
+          "text": "$f$ is continuous, and neither $f_x(0,0)$ nor $f_y(0,0)$ exists."
+        },
+        {
+          "key": "C",
+          "text": "$f$ is NOT continuous, yet both $f_x(0,0)$ and $f_y(0,0)$ exist."
+        },
+        {
+          "key": "D",
+          "text": "$f$ is NOT continuous, and neither $f_x(0,0)$ nor $f_y(0,0)$ exists."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "B"
+      },
+      "solution": "Continuity: $|f(x,y)| \\le \\sqrt{x^2+y^2} = r \\to 0 = f(0,0)$ $\\implies f$ is **continuous** at $(0,0)$ (Notes Pt 48).\nPartial derivative: $\\frac{f(h, 0) - f(0, 0)}{h} = \\frac{|h|}{h}\\cos\\!\\left(\\frac{1}{|h|}\\right) = \\operatorname{sgn}(h)\\cos\\!\\left(\\frac{1}{|h|}\\right)$, which oscillates as $h\\to 0$, so $f_x(0,0)$ (and by symmetry $f_y(0,0)$) **does not exist**.",
+      "commonMistake": "Writing $\\sqrt{h^2} = h$ and still getting oscillation, or confusing with $r^2\\cos(1/r)$ where partials do exist."
+    },
+    {
+      "id": "DC-Q77",
+      "number": 77,
+      "unitId": "differential-calculus",
+      "patternId": "DC-19",
+      "format": "MSQ",
+      "difficulty": "Core",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f : \\mathbb{R}^2 \\to \\mathbb{R}$ be defined by\n$$f(x, y) = \\begin{cases} \\dfrac{2xy}{x^2 + y^2}, & (x, y) \\neq (0, 0), \\\\ 0, & (x, y) = (0, 0). \\end{cases}$$\nWhich of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f$ is continuous at $(0, 0)$."
+        },
+        {
+          "key": "B",
+          "text": "$f_x(0, 0)$ exists and equals $0$."
+        },
+        {
+          "key": "C",
+          "text": "$f_y(0, 0)$ exists and equals $0$."
+        },
+        {
+          "key": "D",
+          "text": "$f$ is NOT differentiable at $(0, 0)$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "solution": "(A) False: along $y = mx$, $f = \\frac{2m}{1+m^2}$ depends on $m$, so limit DNE at $(0,0)$ (Notes Pt 47, Pt 53 box).\n(B) & (C) True: $f(h, 0) = 0$ and $f(0, k) = 0$, so from first principles $f_x(0,0) = 0$ and $f_y(0,0) = 0$.\n(D) True: not continuous $\\implies$ not differentiable (Notes Pt 53).",
+      "commonMistake": "Thinking non-continuity at $(0,0)$ prevents $f_x(0,0)$ and $f_y(0,0)$ from existing."
+    },
+    {
+      "id": "DC-Q78",
+      "number": 78,
+      "unitId": "differential-calculus",
+      "patternId": "DC-19",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f : \\mathbb{R}^2 \\to \\mathbb{R}$ be defined by\n$$f(x, y) = \\begin{cases} \\dfrac{3x^3 - 5y^3 + 2x^2 y}{x^2 + y^2}, & (x, y) \\neq (0, 0), \\\\ 0, & (x, y) = (0, 0). \\end{cases}$$\nThen $2 f_x(0, 0) - f_y(0, 0)$ equals ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "11",
+        "exact": 11.0,
+        "min": 11.0,
+        "max": 11.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "Compute partials at $(0,0)$ directly from the limit definition (Notes Pt 51):\n- $f_x(0,0) = \\lim_{h\\to 0}\\frac{f(h,0)-0}{h} = \\lim_{h\\to 0}\\frac{3h^3/h^2}{h} = 3$.\n- $f_y(0,0) = \\lim_{k\\to 0}\\frac{f(0,k)-0}{k} = \\lim_{k\\to 0}\\frac{-5k^3/k^2}{k} = -5$.\nHence $2f_x(0,0) - f_y(0,0) = 2(3) - (-5) = 11$.",
+      "commonMistake": "Trying to use the quotient rule at $(0,0)$ instead of first principles, or sign slip in $-(-5)$."
+    },
+    {
+      "id": "DC-Q79",
+      "number": 79,
+      "unitId": "differential-calculus",
+      "patternId": "DC-20",
+      "format": "MSQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f : \\mathbb{R}^2 \\to \\mathbb{R}$ be defined by\n$$f(x, y) = \\begin{cases} \\dfrac{xy(x - y)}{x^2 + y^2}, & (x, y) \\neq (0, 0), \\\\ 0, & (x, y) = (0, 0). \\end{cases}$$\nWhich of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f$ is continuous on all of $\\mathbb{R}^2$."
+        },
+        {
+          "key": "B",
+          "text": "$f_x(0, 0) = 0$ and $f_y(0, 0) = 0$."
+        },
+        {
+          "key": "C",
+          "text": "$f_x$ is continuous at $(0, 0)$."
+        },
+        {
+          "key": "D",
+          "text": "$f$ is NOT differentiable at $(0, 0)$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "solution": "(A) True: in polar, $f = r\\cos\\theta\\sin\\theta(\\cos\\theta-\\sin\\theta) \\implies |f| \\le 2r \\to 0 = f(0,0)$.\n(B) True: $f(h,0) = f(0,k) = 0 \\implies f_x(0,0) = f_y(0,0) = 0$.\n(D) True: $\\frac{\\Delta f - df}{r} = \\cos\\theta\\sin\\theta(\\cos\\theta-\\sin\\theta)$, which depends on $\\theta$ (not $0$), so NOT diff. at $(0,0)$ (Notes Pt 53).\n(C) False: $f_x(x,0) = 0$ while along $y = x$ ($x\\neq 0$), $f_x(x,x) = \\frac{1}{2}$ (also, continuous partials would contradict D!).",
+      "commonMistake": "Concluding differentiability from continuity + existence of partials."
+    },
+    {
+      "id": "DC-Q80",
+      "number": 80,
+      "unitId": "differential-calculus",
+      "patternId": "DC-20",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $f : \\mathbb{R}^2 \\to \\mathbb{R}$ be defined by\n$$f(x, y) = \\begin{cases} y^2 \\sin\\!\\left(\\dfrac{1}{y}\\right) + x^2 \\cos x, & y \\neq 0, \\\\ 0, & y = 0. \\end{cases}$$\nWhich of the following statements is **NOT** true?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f$ is continuous at $(0, 0)$."
+        },
+        {
+          "key": "B",
+          "text": "$f_x$ is continuous at $(0, 0)$."
+        },
+        {
+          "key": "C",
+          "text": "$f_y$ is NOT continuous at $(0, 0)$."
+        },
+        {
+          "key": "D",
+          "text": "$f$ is NOT differentiable at $(0, 0)$."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "D"
+      },
+      "solution": "Note the piecewise branch is the entire line $y = 0$: $f(x,0) = 0 \\implies f_x(x,0) = 0$.\n- (A) True: $|f(x,y)| \\le y^2 + x^2 = r^2 \\to 0 = f(0,0)$.\n- (B) True: for $y\\neq 0$, $f_x = 2x\\cos x - x^2\\sin x \\to 0$ as $(x,y)\\to(0,0)$, matching $f_x(x,0) = 0$.\n- (C) True: $f_y(0,0) = 0$, while for $y\\neq 0$, $f_y = 2y\\sin(1/y) - \\cos(1/y)$ oscillates.\n- (D) **FALSE (the answer!):** $\\frac{|\\Delta f - df|}{r} \\le \\frac{y^2 + x^2}{r} = r \\to 0$, so $f$ **IS** differentiable at $(0,0)$!",
+      "commonMistake": "Applying the false converse \"$f_y$ discontinuous $\\implies$ not differentiable\" (Notes Pt 53 warning)."
+    },
+    {
+      "id": "DC-Q81",
+      "number": 81,
+      "unitId": "differential-calculus",
+      "patternId": "DC-20",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $f : \\mathbb{R}^2 \\to \\mathbb{R}$ be defined by\n$$f(x, y) = \\begin{cases} \\dfrac{x^3}{x^2 + y^2}, & (x, y) \\neq (0, 0), \\\\ 0, & (x, y) = (0, 0). \\end{cases}$$\nWhich of the following statements is **FALSE**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f_x(x, y)$ exists and is bounded on all of $\\mathbb{R}^2$."
+        },
+        {
+          "key": "B",
+          "text": "$f_y(x, y)$ exists and is bounded on all of $\\mathbb{R}^2$."
+        },
+        {
+          "key": "C",
+          "text": "$f_x(x, y)$ is continuous at $(0, 0)$."
+        },
+        {
+          "key": "D",
+          "text": "$f$ is NOT differentiable at $(0, 0)$."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "By quotient rule for $(x,y)\\neq (0,0)$: $f_x = \\frac{x^2(x^2+3y^2)}{(x^2+y^2)^2}$ and $f_y = \\frac{-2x^3 y}{(x^2+y^2)^2}$.\nAt $(0,0)$ by definition: $f_x(0,0) = 1$, $f_y(0,0) = 0$.\nBoth are globally bounded (A, B true: $|f_x|\\le 3$, $|f_y|\\le 1$), and $\\frac{\\Delta f - df}{r} = -\\frac{xy^2}{r^3} = -\\cos\\theta\\sin^2\\theta \\implies$ NOT diff. (D true).\n(C) is **FALSE**: $f_x(x,0) = 1$ while $f_x(0,y) = 0$, so $f_x$ is discontinuous at $(0,0)$.",
+      "commonMistake": "Assuming bounded partial derivatives imply continuity of partials or differentiability."
+    },
+    {
+      "id": "DC-Q82",
+      "number": 82,
+      "unitId": "differential-calculus",
+      "patternId": "DC-20",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $p_0$ be the infimum of all real numbers $p > 0$ such that\n$$f(x, y) = \\begin{cases} \\dfrac{|x|^p y}{x^2 + y^2}, & (x, y) \\neq (0, 0), \\\\ 0, & (x, y) = (0, 0), \\end{cases}$$\nis differentiable at $(0, 0)$. Then $p_0$ equals ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "2",
+        "exact": 2.0,
+        "min": 2.0,
+        "max": 2.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "Since $f(h,0) = f(0,k) = 0$, we have $f_x(0,0) = f_y(0,0) = 0$, so $df = 0$.\nDifferentiability at $(0,0)$ requires $\\lim_{(h,k)\\to(0,0)} \\frac{|h|^p k}{(h^2+k^2)^{3/2}} = 0$.\nIn polar: $r^{p+1-3}|\\cos\\theta|^p\\sin\\theta = r^{p-2}K(\\theta) \\to 0 \\iff p - 2 > 0 \\iff p > 2$.\nThus $p_0 = \\inf(2, \\infty) = 2$.",
+      "commonMistake": "Confusing the **continuity** threshold ($p > 1$) with the **differentiability** threshold ($p > 2$)."
+    },
+    {
+      "id": "DC-Q83",
+      "number": 83,
+      "unitId": "differential-calculus",
+      "patternId": "DC-20",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "For a function $f : \\mathbb{R}^2 \\to \\mathbb{R}$ and a point $(a, b) \\in \\mathbb{R}^2$, which of the following implications is/are ALWAYS true?",
+      "options": [
+        {
+          "key": "A",
+          "text": "If $f_x$ and $f_y$ exist in a neighborhood of $(a, b)$ and are continuous at $(a, b)$, then $f$ is differentiable at $(a, b)$."
+        },
+        {
+          "key": "B",
+          "text": "If $f$ is differentiable at $(a, b)$, then $f$ is continuous at $(a, b)$ and both $f_x(a, b), f_y(a, b)$ exist."
+        },
+        {
+          "key": "C",
+          "text": "If $f$ is differentiable at $(a, b)$, then $f_x$ and $f_y$ are continuous at $(a, b)$."
+        },
+        {
+          "key": "D",
+          "text": "If $f$ is continuous at $(a, b)$ and $f_x(a, b), f_y(a, b)$ exist and are bounded in a neighborhood of $(a, b)$, then $f$ is differentiable at $(a, b)$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B"
+        ]
+      },
+      "solution": "Directly from Notes Pt 53:\n(A) True: $C^1$ near $(a,b)$ is a sufficient condition for differentiability.\n(B) True: differentiability implies continuity and existence of both partial derivatives.\n(C) False: counterexample $r^2\\sin(1/r)$ (or Q80).\n(D) False: counterexample $\\frac{x^3}{x^2+y^2}$ (Q81) is continuous with globally bounded partials, yet NOT differentiable at $(0,0)$.",
+      "commonMistake": "Selecting (C) (false converse) or (D) (confusing bounded partials with continuous partials)."
+    },
+    {
+      "id": "DC-Q84",
+      "number": 84,
+      "unitId": "differential-calculus",
+      "patternId": "DC-21",
+      "format": "NAT",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 3.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Define $f : \\mathbb{R}^2 \\to \\mathbb{R}$ by\n$$f(x, y) = \\begin{cases} \\dfrac{xy(3x^2 - 2y^2)}{x^2 + y^2}, & (x, y) \\neq (0, 0), \\\\ 0, & (x, y) = (0, 0). \\end{cases}$$\nUsing the convention $f_{xy} = \\frac{\\partial}{\\partial x}\\!\\left(\\frac{\\partial f}{\\partial y}\\right)$ and $f_{yx} = \\frac{\\partial}{\\partial y}\\!\\left(\\frac{\\partial f}{\\partial x}\\right)$, the value of $f_{xy}(0, 0) - f_{yx}(0, 0)$ equals ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "5",
+        "exact": 5.0,
+        "min": 5.0,
+        "max": 5.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "Using Notes Pt 52 limit definitions (with $f_x(0,0) = f_y(0,0) = 0$):\n- For $x\\neq 0$: $f_y(x, 0) = \\lim_{k\\to 0}\\frac{f(x,k)}{k} = \\frac{x(3x^2)}{x^2} = 3x \\implies f_{xy}(0,0) = \\lim_{h\\to 0}\\frac{f_y(h,0)-0}{h} = 3$.\n- For $y\\neq 0$: $f_x(0, y) = \\lim_{h\\to 0}\\frac{f(h,y)}{h} = \\frac{y(-2y^2)}{y^2} = -2y \\implies f_{yx}(0,0) = \\lim_{k\\to 0}\\frac{f_x(0,k)-0}{k} = -2$.\nHence $f_{xy}(0,0) - f_{yx}(0,0) = 3 - (-2) = 5$.",
+      "commonMistake": "Assuming $f_{xy} = f_{yx}$ (giving $0$) or swapping the differentiation order convention (giving $-5$)."
+    },
+    {
+      "id": "DC-Q85",
+      "number": 85,
+      "unitId": "differential-calculus",
+      "patternId": "DC-21",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Define $f : \\mathbb{R}^2 \\to \\mathbb{R}$ by\n$$f(x, y) = \\begin{cases} x^2 \\tan^{-1}\\!\\left(\\dfrac{y}{x}\\right) - y^2 \\tan^{-1}\\!\\left(\\dfrac{x}{y}\\right), & x \\neq 0 \\text{ and } y \\neq 0, \\\\ 0, & x = 0 \\text{ or } y = 0. \\end{cases}$$\nWith $f_{xy} = \\frac{\\partial}{\\partial x}\\!\\left(\\frac{\\partial f}{\\partial y}\\right)$ and $f_{yx} = \\frac{\\partial}{\\partial y}\\!\\left(\\frac{\\partial f}{\\partial x}\\right)$, the pair $\\bigl(f_{xy}(0, 0),\\, f_{yx}(0, 0)\\bigr)$ equals",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(1, -1)$"
+        },
+        {
+          "key": "B",
+          "text": "$(-1, 1)$"
+        },
+        {
+          "key": "C",
+          "text": "$(1, 1)$"
+        },
+        {
+          "key": "D",
+          "text": "$(0, 0)$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "A"
+      },
+      "solution": "Since $f = 0$ on both coordinate axes, $f_x(0,0) = f_y(0,0) = 0$.\n- For $x\\neq 0$: $f_y(x,0) = \\lim_{k\\to 0}\\frac{x^2\\tan^{-1}(k/x) - k^2\\tan^{-1}(x/k)}{k} = x \\implies f_{xy}(0,0) = 1$.\n- For $y\\neq 0$: $f_x(0,y) = \\lim_{h\\to 0}\\frac{h^2\\tan^{-1}(y/h) - y^2\\tan^{-1}(h/y)}{h} = -y \\implies f_{yx}(0,0) = -1$.\nHence $(f_{xy}(0,0), f_{yx}(0,0)) = (1, -1)$.",
+      "commonMistake": "Reversing the order convention $(f_{xy}, f_{yx})$ and picking $(-1, 1)$."
+    },
+    {
+      "id": "DC-Q86",
+      "number": 86,
+      "unitId": "differential-calculus",
+      "patternId": "DC-21",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f : \\mathbb{R}^2 \\to \\mathbb{R}$ be a function whose first-order partial derivatives $f_x, f_y$ exist everywhere. Which of the following statements is/are necessarily TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "If $f_{xy}$ and $f_{yx}$ both exist at $(0, 0)$, then $f_{xy}(0, 0) = f_{yx}(0, 0)$."
+        },
+        {
+          "key": "B",
+          "text": "If $f_{xy}$ and $f_{yx}$ exist in a neighborhood of $(0, 0)$ and are continuous at $(0, 0)$, then $f_{xy}(0, 0) = f_{yx}(0, 0)$."
+        },
+        {
+          "key": "C",
+          "text": "For $f(x, y) = x^3 y + y^2 e^x$, we have $f_{xy}(1, 2) = f_{yx}(1, 2)$."
+        },
+        {
+          "key": "D",
+          "text": "For any homogeneous function $f$ of degree $2$ defined on $\\mathbb{R}^2$ that is smooth away from $(0,0)$, $f_{xy}(0,0)$ and $f_{yx}(0,0)$ must be equal."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "B",
+          "C"
+        ]
+      },
+      "solution": "(A) False: refuted by Q84 and Q85 (both mixed partials exist at $(0,0)$ yet disagree).\n(B) True: Clairaut/Schwarz's theorem (Notes Pt 52).\n(C) True: $x^3 y + y^2 e^x$ is $C^\\infty$ everywhere.\n(D) False: Q84 IS homogeneous of degree $2$ and smooth on $\\mathbb{R}^2\\setminus\\{(0,0)\\}$, yet $f_{xy}(0,0) \\neq f_{yx}(0,0)$!",
+      "commonMistake": "Thinking existence of $f_{xy}, f_{yx}$ alone guarantees equality without continuity."
+    },
+    {
+      "id": "DC-Q87",
+      "number": 87,
+      "unitId": "differential-calculus",
+      "patternId": "DC-21",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $f(x, y) = \\dfrac{xy(x^2 + \\alpha y^2)}{x^2 + y^2}$ for $(x, y) \\neq (0, 0)$ and $f(0, 0) = 0$. The unique real value of $\\alpha$ for which $f_{xy}(0, 0) = f_{yx}(0, 0)$ is",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-1$"
+        },
+        {
+          "key": "B",
+          "text": "$0$"
+        },
+        {
+          "key": "C",
+          "text": "$1$"
+        },
+        {
+          "key": "D",
+          "text": "$2$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "By the same calculation as Q84:\n- $f_y(x, 0) = x \\implies f_{xy}(0, 0) = 1$.\n- $f_x(0, y) = \\alpha y \\implies f_{yx}(0, 0) = \\alpha$.\nThus $f_{xy}(0, 0) = f_{yx}(0, 0) \\iff \\alpha = 1$.",
+      "commonMistake": "Guessing $\\alpha = -1$ (by misremembering the classic Peano antisymmetric counterexample $\\frac{xy(x^2-y^2)}{x^2+y^2}$)."
+    },
+    {
+      "id": "DC-Q88",
+      "number": 88,
+      "unitId": "differential-calculus",
+      "patternId": "DC-22",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $u(x, y) = \\sin^{-1}\\!\\left(\\dfrac{x^3 + y^3}{\\sqrt{x} + \\sqrt{y}}\\right)$ for $x > 0, y > 0$ (where the argument lies in $(0, 1)$). Then $x u_x + y u_y$ equals",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{5}{2} \\sin u$"
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{5}{2} \\tan u$"
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{5}{2} \\cot u$"
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{3}{2} \\tan u$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "B"
+      },
+      "solution": "Let $f(x, y) = \\sin u = \\frac{x^3 + y^3}{\\sqrt{x} + \\sqrt{y}}$, which is homogeneous of degree $n = 3 - \\frac{1}{2} = \\frac{5}{2}$ (Notes Pt 50, Pt 55).\nBy Euler's theorem on $f$: $x f_x + y f_y = \\frac{5}{2} f$.\nSince $f_x = (\\cos u)u_x$ and $f_y = (\\cos u)u_y$: $\\cos u\\,(x u_x + y u_y) = \\frac{5}{2}\\sin u \\implies x u_x + y u_y = \\frac{5}{2}\\tan u$.",
+      "commonMistake": "Applying Euler directly to $u$, or writing $\\frac{5}{2}\\sin u$ instead of dividing by $\\cos u$."
+    },
+    {
+      "id": "DC-Q89",
+      "number": 89,
+      "unitId": "differential-calculus",
+      "patternId": "DC-22",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $f : \\mathbb{R}^2 \\to \\mathbb{R}$ be a continuous function. Define $h : \\mathbb{R} \\to \\mathbb{R}$ by\n$$h(x) = \\int_0^{x^2} \\int_0^{x} f(u, v)\\,du\\,dv.$$\nThen $h'(1)$ equals",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f(1, 1)$"
+        },
+        {
+          "key": "B",
+          "text": "$\\displaystyle\\int_0^1 \\bigl(f(1, v) + f(v, 1)\\bigr)\\,dv$"
+        },
+        {
+          "key": "C",
+          "text": "$\\displaystyle\\int_0^1 f(1, v)\\,dv + 2\\int_0^1 f(u, 1)\\,du$"
+        },
+        {
+          "key": "D",
+          "text": "$3\\displaystyle\\int_0^1 f(t, t)\\,dt$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "Set $H(a, b) = \\int_0^b \\int_0^a f(u, v)\\,du\\,dv$, so $h(x) = H(x, x^2)$ (Notes Pt 54).\nBy the multivariable chain rule: $h'(x) = H_a(x, x^2)\\cdot 1 + H_b(x, x^2)\\cdot 2x = \\int_0^{x^2} f(x, v)\\,dv + 2x\\int_0^x f(u, x^2)\\,du$.\nEvaluate at $x = 1$: $h'(1) = \\int_0^1 f(1, v)\\,dv + 2\\int_0^1 f(u, 1)\\,du$.",
+      "commonMistake": "Dropping the chain-rule factor $2$ from $\\frac{d}{dx}(x^2)$ (picking B), or applying 1D FTC twice to get $f(1,1)$ (picking A)."
+    },
+    {
+      "id": "DC-Q90",
+      "number": 90,
+      "unitId": "differential-calculus",
+      "patternId": "DC-22",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $u(x, y) = \\dfrac{x^4 + x^2 y^2 + y^4}{x + y}$ for $x + y \\neq 0$. The value of\n$$x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy}$$\nat $(x, y) = (1, 1)$ equals ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "9",
+        "exact": 9.0,
+        "min": 9.0,
+        "max": 9.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "$u(x,y) = \\frac{x^4 + x^2 y^2 + y^4}{x + y}$ is homogeneous of degree $n = 4 - 1 = 3$ (Notes Pt 50).\nBy 2nd-order Euler's theorem (Notes Pt 55): $x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy} = n(n - 1)u = 3(2)u = 6u$.\nAt $(1, 1)$: $u(1, 1) = \\frac{1 + 1 + 1}{1 + 1} = \\frac{3}{2}$, so the answer is $6 \\times \\frac{3}{2} = 9$.",
+      "commonMistake": "Computing all second partials manually (wasting time and risking algebra errors) or using $n^2 u$ instead of $n(n-1)u$."
+    },
+    {
+      "id": "DC-Q91",
+      "number": 91,
+      "unitId": "differential-calculus",
+      "patternId": "DC-22",
+      "format": "MCQ",
+      "difficulty": "Core",
+      "targetTimeMin": 1.5,
+      "isHybridTwist": true,
+      "marks": 1,
+      "negativeMarks": 0.333333,
+      "statement": "Let $y(x)$ be defined implicitly near $(1, 2)$ by $F(x, y) = x^3 + x y^2 - 2y^3 + 11 = 0$. Using implicit differentiation and the total differential $dy \\approx y'(1)\\,dx$, the approximate value of $y(1.02)$ is",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1.993$"
+        },
+        {
+          "key": "B",
+          "text": "$2.007$"
+        },
+        {
+          "key": "C",
+          "text": "$2.014$"
+        },
+        {
+          "key": "D",
+          "text": "$1.986$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "B"
+      },
+      "solution": "Check $F(1, 2) = 1 + 4 - 16 + 11 = 0$.\nBy implicit differentiation (Notes Pt 54): $F_x = 3x^2 + y^2$, $F_y = 2xy - 6y^2$.\nAt $(1, 2)$: $F_x = 3 + 4 = 7$, $F_y = 4 - 24 = -20$, so $y'(1) = -\\frac{F_x}{F_y} = -\\frac{7}{-20} = \\frac{7}{20} = 0.35$.\nLinear approximation: $y(1.02) \\approx 2 + 0.35(0.02) = 2.007$.",
+      "commonMistake": "Dropping the minus sign in $-\\frac{F_x}{F_y}$ (getting $1.993$)."
+    },
+    {
+      "id": "DC-Q92",
+      "number": 92,
+      "unitId": "differential-calculus",
+      "patternId": "DC-23",
+      "format": "MCQ",
+      "difficulty": "Core",
+      "targetTimeMin": 1.5,
+      "isHybridTwist": false,
+      "marks": 1,
+      "negativeMarks": 0.333333,
+      "statement": "For $f(x, y) = x^2 - 2xy + 3y^2 - 4x + 8y + 5$, consider the points $P(1, -1)$ and $Q(1, 0)$. Then",
+      "options": [
+        {
+          "key": "A",
+          "text": "$P$ is a local minimum and $Q$ is a saddle point."
+        },
+        {
+          "key": "B",
+          "text": "$P$ is a local minimum and $Q$ is NOT a critical point."
+        },
+        {
+          "key": "C",
+          "text": "$P$ is a saddle point and $Q$ is a local minimum."
+        },
+        {
+          "key": "D",
+          "text": "Neither $P$ nor $Q$ is a critical point."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "B"
+      },
+      "solution": "Always verify $\\nabla f = (0, 0)$ FIRST (Notes Pt 56–57 warning): $f_x = 2x - 2y - 4$, $f_y = -2x + 6y + 8$.\n- At $P(1, -1)$: $f_x = 0, f_y = 0$ (CP!). Hessian: $r = 2, s = -2, t = 6 \\implies rt - s^2 = 8 > 0, r > 0 \\implies$ **local min**.\n- At $Q(1, 0)$: $f_x = -2 \\neq 0 \\implies$ **NOT a critical point**.",
+      "commonMistake": "Classifying $Q$ from the Hessian without checking $\\nabla f(Q) = (0, 0)$ first."
+    },
+    {
+      "id": "DC-Q93",
+      "number": 93,
+      "unitId": "differential-calculus",
+      "patternId": "DC-23",
+      "format": "MSQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f(x, y) = 3(x^2 - y^2) - \\frac{1}{4}(x^4 - y^4)$ for $(x, y) \\in \\mathbb{R}^2$. Which of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f$ has exactly $9$ critical points in $\\mathbb{R}^2$."
+        },
+        {
+          "key": "B",
+          "text": "$f$ has a local maximum at $(\\sqrt{6}, 0)$."
+        },
+        {
+          "key": "C",
+          "text": "$f$ has a local minimum at $(0, -\\sqrt{6})$."
+        },
+        {
+          "key": "D",
+          "text": "$f$ has a saddle point at $(\\sqrt{6}, \\sqrt{6})$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "solution": "Separable form $f(x,y) = g(x) - g(y)$ with $g(u) = 3u^2 - \\frac{1}{4}u^4$.\n$g'(u) = u(6 - u^2) = 0 \\implies u \\in \\{0, \\sqrt{6}, -\\sqrt{6}\\}$, giving $3 \\times 3 = 9$ critical points (A true).\nHessian is diagonal ($s = 0$): $r = g''(x) = 6 - 3x^2$, $t = -g''(y) = 3y^2 - 6$.\n- $(\\sqrt{6}, 0)$: $r = -12 < 0, t = -6 < 0 \\implies rt > 0, r < 0$ (local max, B true).\n- $(0, -\\sqrt{6})$: $r = 6 > 0, t = 12 > 0 \\implies$ local min (C true).\n- $(\\sqrt{6}, \\sqrt{6})$: $r = -12 < 0, t = 12 > 0 \\implies rt < 0$ (saddle, D true).",
+      "commonMistake": "Undercounting combinations of $(x,y)$ or flipping the sign of $t = -g''(y)$."
+    },
+    {
+      "id": "DC-Q94",
+      "number": 94,
+      "unitId": "differential-calculus",
+      "patternId": "DC-23",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $f(x, y) = x^2(3 - y) - y^3 + 3y^2 + 13y$ for $(x, y) \\in \\mathbb{R}^2$. Which of the following points is a **saddle point** of $f$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(2, 3)$"
+        },
+        {
+          "key": "B",
+          "text": "$(0, 3)$"
+        },
+        {
+          "key": "C",
+          "text": "$(0, -1)$"
+        },
+        {
+          "key": "D",
+          "text": "$(0, 0)$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "A"
+      },
+      "solution": "Solve $f_x = 2x(3 - y) = 0 \\implies x = 0$ or $y = 3$.\n- Branch $y = 3$: $f_y = -x^2 - 3y^2 + 6y + 13 = -x^2 + 4 = 0 \\implies x = \\pm 2$.\nAt $(2, 3)$: $r = 2(3 - 3) = 0$, $s = -2x = -4 \\implies rt - s^2 = -16 < 0 \\implies$ **saddle point** (A true).\nThe other options $(0,3), (0,-1), (0,0)$ have $f_y \\neq 0$ (not even critical points!).",
+      "commonMistake": "Dropping the $s^2 = 4x^2$ term when $r = 0$, or missing the $y = 3$ branch."
+    },
+    {
+      "id": "DC-Q95",
+      "number": 95,
+      "unitId": "differential-calculus",
+      "patternId": "DC-23",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f(x, y) = x^3 - y^3 - 12x + 3y + 5$ for $(x, y) \\in \\mathbb{R}^2$. If $M$ is the local maximum value and $m$ is the local minimum value of $f$, then $M - m$ equals ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "36",
+        "exact": 36.0,
+        "min": 36.0,
+        "max": 36.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "Solve $f_x = 3x^2 - 12 = 0 \\implies x = \\pm 2$ and $f_y = -3y^2 + 3 = 0 \\implies y = \\pm 1$.\nHessian diagonal ($s = 0$): $r = 6x$, $t = -6y$.\n- Local max ($r < 0, t < 0$): $(-2, 1)$, giving $M = (-8) - 1 + 24 + 3 + 5 = 23$.\n- Local min ($r > 0, t > 0$): $(2, -1)$, giving $m = 8 - (-1) - 24 - 3 + 5 = -13$.\nThus $M - m = 23 - (-13) = 36$.",
+      "commonMistake": "Including saddle points $(-2, -1)$ and $(2, 1)$ or dropping the constant $+5$? (Here $+5$ cancels in $M-m$, but sign errors in $y = \\pm 1$ are deadly.)"
+    },
+    {
+      "id": "DC-Q96",
+      "number": 96,
+      "unitId": "differential-calculus",
+      "patternId": "DC-24",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $f(x, y) = (y - x^2)(y - 4x^2)$ for all $(x, y) \\in \\mathbb{R}^2$. Which of the following statements is TRUE about the critical point $(0, 0)$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(0, 0)$ is a local minimum of $f$, because $f$ has a strict local minimum at $0$ along every straight line through $(0, 0)$."
+        },
+        {
+          "key": "B",
+          "text": "$(0, 0)$ is a local maximum of $f$."
+        },
+        {
+          "key": "C",
+          "text": "$(0, 0)$ is a saddle point of $f$ (neither local maximum nor local minimum)."
+        },
+        {
+          "key": "D",
+          "text": "The Hessian determinant at $(0, 0)$ is strictly negative ($rt - s^2 < 0$)."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "Classic **Peano surface** (degenerate Hessian $r = s = 0, t = 2 \\implies rt - s^2 = 0$, Notes Pt 58).\nAlong every straight line $y = mx$ ($m\\neq 0$), $f(x, mx) = m^2 x^2 - 5mx^3 + 4x^4 > 0$ near $0$; along $y = 0$, $f(x, 0) = 4x^4 > 0$ — so $f$ has a strict local min along *every* line!\nYet along the parabola $y = 2x^2$, $f(x, 2x^2) = (x^2)(-2x^2) = -2x^4 < 0$, while $f(0, y) = y^2 > 0$.\nSo $f$ takes both signs in every neighborhood of $(0, 0)$ $\\implies$ **saddle point**.",
+      "commonMistake": "Testing only straight lines $y = mx$ through $(0, 0)$ and picking (A)!"
+    },
+    {
+      "id": "DC-Q97",
+      "number": 97,
+      "unitId": "differential-calculus",
+      "patternId": "DC-24",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $f(x, y) = 2(x - y)^2 + (x^3 + y^3)$ for all $(x, y) \\in \\mathbb{R}^2$. Then at $(0, 0)$, the function $f$ has",
+      "options": [
+        {
+          "key": "A",
+          "text": "a local minimum."
+        },
+        {
+          "key": "B",
+          "text": "a local maximum."
+        },
+        {
+          "key": "C",
+          "text": "a saddle point."
+        },
+        {
+          "key": "D",
+          "text": "neither a local minimum, nor a local maximum, nor a saddle point."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "At $(0, 0)$: $r = 4, s = -4, t = 4 \\implies rt - s^2 = 16 - 16 = 0$ (degenerate, Notes Pt 58).\nMove along the **null direction** $y = x$ where the quadratic term $2(x-y)^2$ vanishes identically:\n$f(x, x) = 2x^3$, which changes sign across $x = 0$!\nHence $(0, 0)$ is a **saddle point**.",
+      "commonMistake": "Concluding \"neither max, min, nor saddle\" (option D) when the Hessian test is inconclusive."
+    },
+    {
+      "id": "DC-Q98",
+      "number": 98,
+      "unitId": "differential-calculus",
+      "patternId": "DC-24",
+      "format": "MSQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "At the critical point $(0, 0)$ (where $rt - s^2 = 0$ in each case), which of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f_1(x, y) = x^4 + y^4 + 4x^2 y^2$ has a local (and global) minimum at $(0, 0)$."
+        },
+        {
+          "key": "B",
+          "text": "$f_2(x, y) = 2x^4 - 5y^2$ has a saddle point at $(0, 0)$."
+        },
+        {
+          "key": "C",
+          "text": "$f_3(x, y) = x^3 - 3xy^2$ has a saddle point at $(0, 0)$."
+        },
+        {
+          "key": "D",
+          "text": "$f_4(x, y) = x^4 + y^4 - 6x^2 y^2$ has a local minimum at $(0, 0)$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "solution": "Check sign of $f(x,y) - f(0,0)$ directly (Notes Pt 58):\n- (A) True: $x^4 + y^4 + 4x^2 y^2 \\ge 0$ everywhere, equality only at $(0,0)$ $\\implies$ local/global min.\n- (B) True: $f_2(x,0) = 2x^4 > 0$ and $f_2(0,y) = -5y^2 < 0$ $\\implies$ saddle.\n- (C) True: monkey saddle $f_3(x,0) = x^3$ changes sign $\\implies$ saddle.\n- (D) False: $f_4(x,0) = x^4 > 0$, while along $y = x$, $f_4(x,x) = -4x^4 < 0$ $\\implies$ saddle, NOT local min!",
+      "commonMistake": "Assuming every even-degree form $x^4 + y^4 + kx^2 y^2$ is positive definite regardless of $k$ (needs $k > -2$)."
+    },
+    {
+      "id": "DC-Q99",
+      "number": 99,
+      "unitId": "differential-calculus",
+      "patternId": "DC-24",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f(x, y) = x^2 + 4xy + 4y^2 - 6x - 12y + 14$ for $(x, y) \\in \\mathbb{R}^2$. Note that $f$ has an entire line of critical points. The global minimum value of $f$ on $\\mathbb{R}^2$ is ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "5",
+        "exact": 5.0,
+        "min": 5.0,
+        "max": 5.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "Complete the square (Notes Pt 56–58):\n$f(x, y) = (x + 2y)^2 - 6(x + 2y) + 14 = (x + 2y - 3)^2 + 5$.\nEvery point on the line $x + 2y = 3$ is a critical point achieving the global minimum value $5$.",
+      "commonMistake": "Stopping with \"no unique critical point\" instead of completing the square to read off the minimum value."
+    },
+    {
+      "id": "DC-Q100",
+      "number": 100,
+      "unitId": "differential-calculus",
+      "patternId": "DC-25",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $R = \\{(x, y) \\in \\mathbb{R}^2 : 0 \\le x \\le y \\le 4\\}$. The global minimum value of\n$$g(x, y) = (x - 3)^2 + 2(y - 1)^2$$\non $R$ equals ______ (round off to 2 decimal places).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "2.67",
+        "exact": 2.67,
+        "min": 2.65,
+        "max": 2.69,
+        "roundingNote": "round off to 2 decimal places"
+      },
+      "solution": "Unconstrained minimum of $g(x,y) = (x-3)^2 + 2(y-1)^2$ is $(3, 1)$, which lies **OUTSIDE** $R = \\{0 \\le x \\le y \\le 4\\}$ since $x > y$ (Notes Pt 60)!\nCheck the 3 boundary edges:\n- Edge $y = x$ ($0 \\le x \\le 4$): $g(x, x) = (x-3)^2 + 2(x-1)^2 = 3x^2 - 10x + 11$, minimized at $x = \\frac{5}{3} \\in [0, 4]$ with value $\\frac{8}{3} \\approx 2.67$.\n- Edge $x = 0$ ($0 \\le y \\le 4$): $g(0, y) = 9 + 2(y-1)^2 \\ge 9$.\n- Edge $y = 4$ ($0 \\le x \\le 4$): $g(x, 4) = (x-3)^2 + 18 \\ge 18$.\nGlobal minimum $= \\frac{8}{3} \\approx 2.67$.",
+      "commonMistake": "Answering $0$ (from the infeasible unconstrained minimum $(3, 1)$)."
+    },
+    {
+      "id": "DC-Q101",
+      "number": 101,
+      "unitId": "differential-calculus",
+      "patternId": "DC-25",
+      "format": "MCQ",
+      "difficulty": "Core",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 1,
+      "negativeMarks": 0.333333,
+      "statement": "Let $D = \\{(x, y) \\in \\mathbb{R}^2 : x + y \\ge 4\\}$. The minimum value of\n$$h(x, y) = (x - 1)^4 + (y - 1)^4$$\non $D$ equals",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$"
+        },
+        {
+          "key": "B",
+          "text": "$1$"
+        },
+        {
+          "key": "C",
+          "text": "$2$"
+        },
+        {
+          "key": "D",
+          "text": "$4$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "The unconstrained minimum $(1, 1)$ gives $x + y = 2 < 4$, so it lies **outside** $D = \\{x + y \\ge 4\\}$.\nHence the minimum lies on the boundary $x + y = 4$ (i.e., $y - 1 = 3 - x$):\n$h(x, 4-x) = (x - 1)^4 + (3 - x)^4$. By convexity/symmetry (or setting derivative $4(x-1)^3 - 4(3-x)^3 = 0$), minimum occurs at $x = y = 2$.\nValue: $h(2, 2) = 1^4 + 1^4 = 2$.",
+      "commonMistake": "Picking $0$ (infeasible point $(1,1)$) or computing $1^4 = 1$ once instead of adding both terms."
+    },
+    {
+      "id": "DC-Q102",
+      "number": 102,
+      "unitId": "differential-calculus",
+      "patternId": "DC-25",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $T = \\{(x, y) \\in \\mathbb{R}^2 : x \\ge 0,\\; y \\ge 0,\\; x + y \\le 2\\}$, and define $f(x, y) = x^2 + y^2 - x$. If $M$ and $m$ are the global maximum and global minimum values of $f$ on $T$, then $M + m$ equals ______ (exact decimal).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "3.75",
+        "exact": 3.75,
+        "min": 3.75,
+        "max": 3.75,
+        "roundingNote": "exact decimal"
+      },
+      "solution": "Check interior CP, 3 boundary segments, and 3 corners (Notes Pt 60):\n- Interior: $f_x = 2x - 1 = 0, f_y = 2y = 0 \\implies (\\frac{1}{2}, 0)$ (on edge $y = 0$), $f = -\\frac{1}{4}$.\n- Edge $y = 0$: $f(x,0) = x^2 - x \\implies$ min $-\\frac{1}{4}$ at $(\\frac{1}{2}, 0)$, endpoints $(0,0)\\mapsto 0$, $(2,0)\\mapsto 2$.\n- Edge $x = 0$: $f(0,y) = y^2 \\in [0, 4]$ (max $4$ at $(0, 2)$).\n- Edge $x + y = 2$: $f(x, 2-x) = 2x^2 - 5x + 4$, min at $x = \\frac{5}{4}$ giving $f = \\frac{7}{8}$.\nGlobal max $M = 4$, global min $m = -\\frac{1}{4} \\implies M + m = 3.75$.",
+      "commonMistake": "Forgetting corner $(0, 2)$ or subtracting $M - m = 4.25$ instead of $M + m = 3.75$."
+    },
+    {
+      "id": "DC-Q103",
+      "number": 103,
+      "unitId": "differential-calculus",
+      "patternId": "DC-25",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $B = \\{(x, y) \\in \\mathbb{R}^2 : x^2 + y^2 \\le 4\\}$ and define $f(x, y) = x^2 + 2y^2 - 2x$. Which of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The unique interior critical point is $(1, 0)$, with $f(1, 0) = -1$."
+        },
+        {
+          "key": "B",
+          "text": "The global minimum value of $f$ on $B$ is $-1$."
+        },
+        {
+          "key": "C",
+          "text": "The global maximum value of $f$ on $B$ is $8$."
+        },
+        {
+          "key": "D",
+          "text": "The global maximum of $f$ on $B$ is attained at two distinct boundary points."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "solution": "- Interior CP: $f_x = 2x - 2 = 0, f_y = 4y = 0 \\implies (1, 0)$ (inside $x^2+y^2 < 4$), with $f(1, 0) = -1$ (A true).\n- Boundary $x^2 + y^2 = 4$: substitute $y^2 = 4 - x^2$ with **domain** $x \\in [-2, 2]$ (Notes Pt 59):\n  $f = x^2 + 2(4 - x^2) - 2x = 8 - x^2 - 2x = 9 - (x + 1)^2$.\n  Max on $[-2, 2]$ is $9$ (NOT $8$! C false) at $x = -1, y = \\pm\\sqrt{3}$ (two distinct points, D true); min on boundary is $0$ (at $x=2$), so global min on $B$ is $-1$ (B true).",
+      "commonMistake": "Stopping at $x = 0$ on the boundary (giving $8$) or forgetting the two signs $y = \\pm\\sqrt{3}$."
+    },
+    {
+      "id": "DC-Q104",
+      "number": 104,
+      "unitId": "differential-calculus",
+      "patternId": "DC-26",
+      "format": "MSQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $S = \\{(x, y) \\in \\mathbb{R}^2 : x^2 + y^2 = 1\\}$ and $f(x, y) = 4x^2 + 6xy - 4y^2$. Which of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The maximum value of $f$ on $S$ is $5$."
+        },
+        {
+          "key": "B",
+          "text": "The minimum value of $f$ on $S$ is $-5$."
+        },
+        {
+          "key": "C",
+          "text": "The maximum value of $f$ on $S$ is $6$."
+        },
+        {
+          "key": "D",
+          "text": "The minimum value of $f$ on $S$ is $-6$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B"
+        ]
+      },
+      "solution": "Write $f(x,y) = \\mathbf{x}^T A \\mathbf{x}$ with symmetric matrix $A = \\begin{pmatrix} 4 & 3 \\\\ 3 & -4 \\end{pmatrix}$ (halve the $6xy$ coefficient!).\nEigenvalues satisfy $\\lambda^2 - \\operatorname{tr}(A)\\lambda + \\det(A) = \\lambda^2 - 25 = 0 \\implies \\lambda = \\pm 5$.\n(Shortcut check via polar double angle: $f = 4\\cos 2\\theta + 3\\sin 2\\theta \\in [-5, 5]$.)\nHence $\\max = 5$, $\\min = -5$.",
+      "commonMistake": "Writing $6$ instead of $3$ for the off-diagonal entry of $A$."
+    },
+    {
+      "id": "DC-Q105",
+      "number": 105,
+      "unitId": "differential-calculus",
+      "patternId": "DC-26",
+      "format": "NAT",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f(x, y) = x^2 - 8y$ on the circle $x^2 + y^2 = 25$. If $M$ and $m$ are the global maximum and global minimum values of $f$ on the circle, then $|M| + |m|$ equals ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "81",
+        "exact": 81.0,
+        "min": 81.0,
+        "max": 81.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "Substitute $x^2 = 25 - y^2$ with restricted domain $|y| \\le 5$ (Notes Pt 59):\n$g(y) = 25 - y^2 - 8y = 41 - (y + 4)^2$ on $[-5, 5]$.\n- Max $M = g(-4) = 41$ (vertex $y = -4 \\in [-5, 5]$).\n- Min $m = g(5) = 25 - 25 - 40 = -40$ (endpoint $y = 5$, where $x = 0$).\nThus $|M| + |m| = 41 + 40 = 81$.",
+      "commonMistake": "Checking only the vertex $y = -4$ (missing endpoint $y = 5$), or computing $M + m = 1$ instead of $|M| + |m|$."
+    },
+    {
+      "id": "DC-Q106",
+      "number": 106,
+      "unitId": "differential-calculus",
+      "patternId": "DC-26",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Consider minimizing $f(x, y) = x^2 - 2x + 2y^2$ subject to the hyperbola constraint $x^2 - y^2 = 1$. Which of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Eliminating $y^2$ produces a quadratic $g(x) = 3x^2 - 2x - 2$ whose unrestricted vertex is $x = \\frac{1}{3}$, which is **infeasible** for the constraint."
+        },
+        {
+          "key": "B",
+          "text": "The global minimum value of $f$ on the hyperbola is $-1$, attained at $(1, 0)$."
+        },
+        {
+          "key": "C",
+          "text": "At the global minimum $(1, 0)$, the Lagrange multiplier condition $\\nabla f = \\lambda \\nabla g$ holds with $\\lambda = 0$."
+        },
+        {
+          "key": "D",
+          "text": "$f$ attains a finite global maximum on the hyperbola."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "solution": "From $x^2 - y^2 = 1$, $y^2 = x^2 - 1 \\ge 0 \\implies |x| \\ge 1$ (Notes Pt 59).\nSubstitute: $g(x) = x^2 - 2x + 2(x^2 - 1) = 3x^2 - 2x - 2$.\n- (A) True: vertex $x = \\frac{1}{3} \\notin (-\\infty,-1]\\cup[1,\\infty)$ is **infeasible**.\n- (B) True: $g(1) = -1 < 3 = g(-1)$ and $g(x)\\to +\\infty$ as $|x|\\to\\infty$, so global min is $-1$ at $(1,0)$.\n- (C) True: $\\nabla f(1,0) = (2(1)-2, 4(0)) = (0,0)$ and $\\nabla g(1,0) = (2,0)$, so $\\nabla f = 0\\cdot\\nabla g$ ($\\lambda = 0$).\n- (D) False: $f$ is unbounded above on the hyperbola.",
+      "commonMistake": "Using the infeasible vertex $x = \\frac{1}{3}$ (getting $-\\frac{7}{3}$) or thinking $\\lambda = 0$ is impossible in Lagrange multipliers."
+    },
+    {
+      "id": "DC-Q107",
+      "number": 107,
+      "unitId": "differential-calculus",
+      "patternId": "DC-26",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Using Lagrange multipliers, the minimum value of\n$$f(x, y, z) = x^2 + 2y^2 + z^2$$\nsubject to the plane constraint $x + 2y + 2z = 14$ is ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "28",
+        "exact": 28.0,
+        "min": 28.0,
+        "max": 28.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "Apply Lagrange multipliers (Notes Pt 61): $\\nabla f = (2x, 4y, 2z) = \\lambda(1, 2, 2)$.\nHence $x = \\frac{\\lambda}{2}$, $y = \\frac{\\lambda}{2}$, $z = \\lambda$.\nPlug into $x + 2y + 2z = 14$: $\\frac{\\lambda}{2} + \\lambda + 2\\lambda = \\frac{7\\lambda}{2} = 14 \\implies \\lambda = 4$, so $(x, y, z) = (2, 2, 4)$.\nMinimum value: $f(2, 2, 4) = 4 + 8 + 16 = 28$.",
+      "commonMistake": "Writing $y = \\lambda$ instead of $y = \\frac{\\lambda}{2}$ from $4y = 2\\lambda$."
+    },
+    {
+      "id": "DC-Q108",
+      "number": 108,
+      "unitId": "differential-calculus",
+      "patternId": "DC-26",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $C = \\{(x, y) \\in \\mathbb{R}^2 : x^2 + y^2 = 20\\}$ be a circle in $\\mathbb{R}^2$, and let $(a, b) \\in C$ be the point that **minimizes** the distance from $(2, 1)$ to $C$. Then $a - b$ equals",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2$"
+        },
+        {
+          "key": "B",
+          "text": "$-2$"
+        },
+        {
+          "key": "C",
+          "text": "$\\sqrt{20}$"
+        },
+        {
+          "key": "D",
+          "text": "$0$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "A"
+      },
+      "solution": "Since $(2, 1)$ lies strictly inside $x^2 + y^2 = 20$ ($2^2 + 1^2 = 5 < 20$), the closest point on the circle lies along the **positive** radial ray from the origin through $(2, 1)$ (equivalently $\\nabla[(x-2)^2+(y-1)^2] = \\lambda\\nabla(x^2+y^2) \\implies (x, y) \\parallel (2, 1)$).\nScale by $\\sqrt{\\frac{20}{5}} = 2$: $(a, b) = (4, 2)$ (minimum distance $= \\sqrt{5}$; antipodal $(-4, -2)$ is the maximizer!).\nThus $a - b = 4 - 2 = 2$.",
+      "commonMistake": "Picking the antipodal maximizer $(-4, -2)$ (giving $a - b = -2$)."
+    }
+  ]
+}
