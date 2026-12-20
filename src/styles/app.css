@@ -396,36 +396,6 @@
   min-inline-size: 0;
 }
 
-.notation-strip {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 0.55rem 0.9rem;
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-}
-
-.notation-strip summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--text-primary);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  list-style: none;
-}
-
-.notation-strip summary::-webkit-details-marker {
-  display: none;
-}
-
-.notation-list {
-  margin: 0.6rem 0 0.2rem;
-  padding-inline-start: 1.2rem;
-  display: grid;
-  gap: 0.25rem;
-}
-
 .question-card {
   padding: 1.4rem;
   display: flex;
@@ -531,13 +501,40 @@
   margin-block-end: 0;
 }
 
-.math-text ul {
-  margin: 0.35rem 0 0.55rem;
-  padding-inline-start: 1.25rem;
+.math-text ul,
+.math-text ol {
+  margin: 0.35rem 0 0.5rem;
+  padding-inline-start: 1.35rem;
+  display: grid;
+  gap: 0.38rem;
 }
 
 .math-text li {
-  margin-block-end: 0.22rem;
+  line-height: 1.62;
+}
+
+.solution-steps {
+  font-size: 0.92rem;
+  line-height: 1.66;
+}
+
+.solution-steps p {
+  margin: 0 0 0.5rem;
+}
+
+.solution-steps p:last-child,
+.solution-steps ul:last-child,
+.solution-steps ol:last-child {
+  margin-block-end: 0;
+}
+
+.alt-approaches {
+  margin: 0.25rem 0 0;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: 0.42rem;
+  font-size: 0.89rem;
+  line-height: 1.58;
 }
 
 .katex-display {
@@ -869,7 +866,7 @@
 }
 
 .Drawer-sheet {
-  inline-size: min(540px, 94dvw);
+  inline-size: min(640px, 95dvw);
   block-size: 100svh;
   background: var(--bg-surface);
   color: var(--text-primary);
@@ -923,16 +920,31 @@
 .drawer-section {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 0.9rem 1rem;
+  padding: 0.95rem 1.08rem;
   background: var(--bg-subtle);
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.52rem;
 }
 
 .drawer-section.is-answer {
   background: var(--success-bg);
   border-color: var(--success);
+}
+
+.drawer-section.is-fast {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+
+.drawer-section.is-standard {
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+}
+
+.drawer-section.is-alt {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
 }
 
 .drawer-section.is-cue {
@@ -943,6 +955,127 @@
 .drawer-section.is-trap {
   background: var(--danger-bg);
   border-color: var(--danger);
+}
+
+.solution-collapsible {
+  padding: 0;
+  overflow: hidden;
+}
+
+.drawer-section-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.85rem 1.08rem;
+  background: var(--bg-elevated);
+}
+
+.drawer-section-summary::-webkit-details-marker {
+  display: none;
+}
+
+.collapsible-body {
+  padding: 0.95rem 1.08rem;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.cue-subblock {
+  margin-block-start: 0.45rem;
+  padding-block-start: 0.55rem;
+  border-block-start: 1px dashed var(--border-strong);
+}
+
+.cue-subtitle {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-block-end: 0.3rem;
+}
+
+/* ============================================================
+   Pattern Audit Guide
+   ============================================================ */
+.audit-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.audit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 540px), 1fr));
+  gap: 1.1rem;
+}
+
+.audit-card {
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.audit-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.audit-card-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.38;
+}
+
+.audit-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.audit-block {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  font-size: 0.88rem;
+}
+
+.audit-block.is-cue {
+  background: var(--info-bg);
+  border-color: var(--info);
+}
+
+.audit-block.is-method {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+
+.audit-block.is-trap {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+}
+
+.audit-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding-block-start: 0.35rem;
+  border-block-start: 1px dashed var(--border-subtle);
 }
 
 .drawer-section-label {
@@ -1211,6 +1344,10 @@
     position: sticky;
     inset-block-start: 0;
     background: var(--bg-elevated);
+  }
+
+  .data-table td {
+    max-inline-size: none !important;
   }
 
   .data-table td::before {

@@ -2,8 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   BookmarkPlus,
+  BookOpenCheck,
   CheckCircle2,
+  ChevronDown,
   Eye,
+  GitBranch,
   NotebookPen,
   X,
   Zap,
@@ -81,11 +84,15 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
     onSaveMistake({
       problem,
       category,
-      note: note.trim() || `Review ${problem.patternId}: ${pattern?.spotItFast ?? ''}`,
+      note: note.trim() || `Review ${problem.patternId} (${problem.id})`,
     });
     setSavedMsg(true);
     window.setTimeout(() => setSavedMsg(false), 2000);
   };
+
+  const fastSol = problem?.fastSolution ?? problem?.solution ?? '';
+  const standardSol = problem?.standardSolution ?? '';
+  const altList = problem?.alternativeApproaches ?? [];
 
   return (
     <dialog
@@ -105,7 +112,7 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
               {problem ? `Q${problem.number} · Solution & Revision Notes` : 'Solution'}
             </h2>
             {pattern && (
-              <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+              <div style={{ fontSize: '0.77rem', color: 'var(--text-muted)' }}>
                 {pattern.id} · {pattern.notesRefs}
                 {pattern.underRepresented ? ' · ★ Under-represented Syllabus Topic' : ''}
               </div>
@@ -129,25 +136,56 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
                 <CheckCircle2 size={14} aria-hidden="true" />
                 Official Answer
               </div>
-              <div style={{ fontSize: '1.08rem', fontWeight: 800 }}>
+              <div style={{ fontSize: '1.1rem', fontWeight: 800 }}>
                 {formatAnswerSummary(problem)}
               </div>
             </section>
 
-            <section className="drawer-section">
-              <div className="drawer-section-label">
+            <section className="drawer-section is-fast">
+              <div className="drawer-section-label" style={{ color: 'var(--brand)' }}>
                 <Zap size={14} aria-hidden="true" />
-                Fast Exam-Hall Micro-Solution
+                Fast Exam-Hall Solution (Readable Steps)
               </div>
-              <MathText text={problem.solution} />
+              <MathText text={fastSol} className="solution-steps" />
             </section>
+
+            {standardSol && (
+              <details open className="drawer-section is-standard solution-collapsible">
+                <summary className="drawer-section-summary">
+                  <span className="drawer-section-label">
+                    <BookOpenCheck size={14} aria-hidden="true" />
+                    Standard Step-by-Step Solution (Full Clarity)
+                  </span>
+                  <ChevronDown size={15} aria-hidden="true" />
+                </summary>
+                <div className="collapsible-body">
+                  <MathText text={standardSol} className="solution-steps" />
+                </div>
+              </details>
+            )}
+
+            {altList.length > 0 && (
+              <section className="drawer-section is-alt">
+                <div className="drawer-section-label">
+                  <GitBranch size={14} aria-hidden="true" />
+                  Other In-Syllabus Approaches (Brief)
+                </div>
+                <ul className="alt-approaches">
+                  {altList.map((item, idx) => (
+                    <li key={idx}>
+                      <MathText text={item} inline />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             <section className="drawer-section is-trap">
               <div className="drawer-section-label" style={{ color: 'var(--danger)' }}>
                 <AlertTriangle size={14} aria-hidden="true" />
                 Common Mistake to Avoid
               </div>
-              <MathText text={problem.commonMistake} />
+              <MathText text={problem.commonMistake} className="solution-steps" />
             </section>
 
             <section className="drawer-section is-cue">
@@ -155,11 +193,11 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
                 <Eye size={14} aria-hidden="true" />
                 Spot It Fast Cue ({pattern.id})
               </div>
-              <MathText text={pattern.spotItFast} />
+              <MathText text={pattern.spotItFast} className="solution-steps" />
               {pattern.notesShortcut && (
-                <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', marginBlockStart: '0.35rem' }}>
-                  <strong>Shortcut ({pattern.notesRefs}):</strong>{' '}
-                  <MathText text={pattern.notesShortcut} inline />
+                <div className="cue-subblock">
+                  <div className="cue-subtitle">Short Notes v2 Technique ({pattern.notesRefs})</div>
+                  <MathText text={pattern.notesShortcut} className="solution-steps" />
                 </div>
               )}
             </section>
@@ -169,8 +207,8 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
                 <AlertTriangle size={14} aria-hidden="true" />
                 Pattern-Level Traps ({pattern.id})
               </div>
-              <MathText text={pattern.primaryTraps} />
-              <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+              <MathText text={pattern.primaryTraps} className="solution-steps" />
+              <div style={{ fontSize: '0.77rem', color: 'var(--text-muted)', marginBlockStart: '0.3rem' }}>
                 Mapped PYQs: {pattern.pyqRefs} · Status: {pattern.syllabusStatus}
               </div>
             </section>
@@ -202,7 +240,7 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
                 <textarea
                   id="mistake-note"
                   className="mistake-textarea"
-                  placeholder="Write why you missed it or the 1-line trigger you'll remember in the exam hall..."
+                  placeholder="Write why you missed it or the trigger you'll remember in the exam hall..."
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                 />

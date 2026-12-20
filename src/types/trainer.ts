@@ -55,6 +55,9 @@ export interface Problem {
   options: QuestionOption[];
   answer: AnswerSpec;
   solution: string;
+  fastSolution?: string;
+  standardSolution?: string;
+  alternativeApproaches?: string[];
   commonMistake: string;
 }
 
@@ -142,7 +145,7 @@ export interface AppSettings {
   theme: ThemePreference;
 }
 
-export type AppView = 'practice' | 'mock' | 'analytics' | 'mistakes';
+export type AppView = 'practice' | 'mock' | 'audit' | 'analytics' | 'mistakes';
 
 export interface FilterState {
   patternId: string;

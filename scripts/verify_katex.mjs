@@ -50,6 +50,11 @@ for (const file of jsonFiles) {
       checkText(o.text, `${file}:${q.id}:option-${o.key}`);
     }
     checkText(q.solution, `${file}:${q.id}:solution`);
+    checkText(q.fastSolution, `${file}:${q.id}:fastSolution`);
+    checkText(q.standardSolution, `${file}:${q.id}:standardSolution`);
+    for (const alt of q.alternativeApproaches || []) {
+      checkText(alt, `${file}:${q.id}:altApproach`);
+    }
     checkText(q.commonMistake, `${file}:${q.id}:commonMistake`);
   }
 }

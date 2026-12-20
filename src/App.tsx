@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, SearchX } from 'lucide-react';
+import { SearchX } from 'lucide-react';
 import { getUnitById, UNITS } from './data/units';
 import type {
   AppSettings,
@@ -31,9 +31,9 @@ import {
 import { AnalyticsView } from './components/AnalyticsView';
 import { FilterSidebar } from './components/FilterSidebar';
 import { HeaderBar } from './components/HeaderBar';
-import { MathText } from './components/MathText';
 import { MistakeLogView } from './components/MistakeLogView';
 import { MockMode } from './components/MockMode';
+import { PatternAuditView } from './components/PatternAuditView';
 import { QuestionCard } from './components/QuestionCard';
 import { SolutionDrawer } from './components/SolutionDrawer';
 
@@ -349,20 +349,6 @@ export function App() {
                 </div>
               )}
 
-              <details className="notation-strip">
-                <summary>
-                  <span>Notation &amp; Short Notes v2 Conventions ({activeUnit.code})</span>
-                  <ChevronDown size={15} aria-hidden="true" />
-                </summary>
-                <ul className="notation-list">
-                  {activeUnit.notationNotes.map((note, idx) => (
-                    <li key={idx}>
-                      <MathText text={note} inline />
-                    </li>
-                  ))}
-                </ul>
-              </details>
-
               {currentProblem ? (
                 <QuestionCard
                   problem={currentProblem}
@@ -424,6 +410,14 @@ export function App() {
             mockHistory={mockHistory}
             onCompleteMock={handleCompleteMock}
             onOpenSolution={(pid) => setDrawerProblemId(pid)}
+          />
+        )}
+
+        {activeView === 'audit' && (
+          <PatternAuditView
+            unit={activeUnit}
+            attempts={attempts}
+            onPracticePattern={handlePracticePattern}
           />
         )}
 

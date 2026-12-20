@@ -20,10 +20,8 @@ function renderLatex(expr: string, displayMode: boolean): string {
 }
 
 function renderInlineMarkdown(segment: string, keyPrefix: string): React.ReactNode[] {
-  // Split out inline math ($...$), bold (**...**), italic (*...*), inline code (`...`)
   const nodes: React.ReactNode[] = [];
-  const tokenRegex = /\\\$/g;
-  const protectedStr = segment.replace(tokenRegex, '\uE000');
+  const protectedStr = segment.replace(/\\\$/g, '\uE000');
   const pat = /(\$([^$]+)\$|\*\*([^*]+)\*\*|`([^`]+)`|\*([^*]+)\*)/g;
 
   let lastIndex = 0;
@@ -74,7 +72,6 @@ export const MathText: React.FC<MathTextProps> = React.memo(({ text, className, 
       return renderInlineMarkdown(text, 'in');
     }
 
-    // Split display math blocks $$...$$ first
     const parts = text.split(/(\$\$[\s\S]*?\$\$)/g);
     const blocks: React.ReactNode[] = [];
 
@@ -91,15 +88,20 @@ export const MathText: React.FC<MathTextProps> = React.memo(({ text, className, 
         return;
       }
 
-      // Split into lines and group bullet lists
       const lines = part.split('\n');
+      let listType: 'ul' | 'ol' | null = null;
       let listItems: React.ReactNode[] = [];
       let listKey = 0;
 
       const flushList = () => {
-        if (listItems.length > 0) {
-          blocks.push(<ul key={`ul-${pIdx}-${listKey++}`}>{listItems}</ul>);
+        if (listItems.length > 0 && listType) {
+          if (listType === 'ol') {
+            blocks.push(<ol key={`ol-${pIdx}-${listKey++}`}>{listItems}</ol>);
+          } else {
+            blocks.push(<ul key={`ul-${pIdx}-${listKey++}`}>{listItems}</ul>);
+          }
           listItems = [];
+          listType = null;
         }
       };
 
@@ -109,10 +111,21 @@ export const MathText: React.FC<MathTextProps> = React.memo(({ text, className, 
           flushList();
           return;
         }
-        if (line.startsWith('- ')) {
+        const orderedMatch = line.match(/^\d+\.\s+(.*)$/);
+        if (orderedMatch) {
+          if (listType !== 'ol') flushList();
+          listType = 'ol';
           listItems.push(
             <li key={`li-${pIdx}-${lIdx}`}>
-              {renderInlineMarkdown(line.slice(2), `l-${pIdx}-${lIdx}`)}
+              {renderInlineMarkdown(orderedMatch[1], `ol-${pIdx}-${lIdx}`)}
+            </li>
+          );
+        } else if (line.startsWith('- ')) {
+          if (listType !== 'ul') flushList();
+          listType = 'ul';
+          listItems.push(
+            <li key={`li-${pIdx}-${lIdx}`}>
+              {renderInlineMarkdown(line.slice(2), `ul-${pIdx}-${lIdx}`)}
             </li>
           );
         } else {

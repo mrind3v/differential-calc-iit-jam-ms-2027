@@ -3,6 +3,7 @@ import {
   BarChart3,
   BookOpen,
   Clock,
+  Compass,
   Monitor,
   Moon,
   NotebookPen,
@@ -96,6 +97,14 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
           >
             <Clock size={15} aria-hidden="true" />
             Timed Mock
+          </button>
+          <button
+            type="button"
+            className={`nav-tab ${activeView === 'audit' ? 'is-active' : ''}`}
+            onClick={() => onChangeView('audit')}
+          >
+            <Compass size={15} aria-hidden="true" />
+            Pattern Audit
           </button>
           <button
             type="button"
