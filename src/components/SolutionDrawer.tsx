@@ -146,7 +146,7 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
                 <Zap size={14} aria-hidden="true" />
                 Fast Exam-Hall Solution (Readable Steps)
               </div>
-              <MathText text={fastSol} className="solution-steps" />
+              <MathText text={fastSol} className="solution-steps" breakLongEquations />
             </section>
 
             {standardSol && (
@@ -159,7 +159,7 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
                   <ChevronDown size={15} aria-hidden="true" />
                 </summary>
                 <div className="collapsible-body">
-                  <MathText text={standardSol} className="solution-steps" />
+                  <MathText text={standardSol} className="solution-steps" breakLongEquations />
                 </div>
               </details>
             )}
@@ -170,10 +170,12 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
                   <GitBranch size={14} aria-hidden="true" />
                   Other In-Syllabus Approaches (Brief)
                 </div>
-                <ul className="alt-approaches">
+                <ul className="readable-list alt-approaches">
                   {altList.map((item, idx) => (
-                    <li key={idx}>
-                      <MathText text={item} inline />
+                    <li key={idx} className="readable-item">
+                      <div className="list-item-body">
+                        <MathText text={item} inline />
+                      </div>
                     </li>
                   ))}
                 </ul>

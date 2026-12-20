@@ -504,13 +504,125 @@
 .math-text ul,
 .math-text ol {
   margin: 0.35rem 0 0.5rem;
-  padding-inline-start: 1.35rem;
-  display: grid;
-  gap: 0.38rem;
+  padding-inline-start: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 
 .math-text li {
   line-height: 1.62;
+}
+
+.step-list {
+  list-style: none;
+  margin: 0.35rem 0 0.5rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.step-num {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+  background: var(--brand-soft);
+  color: var(--brand);
+  border: 1px solid var(--brand);
+  margin-block-start: 0.12rem;
+}
+
+.step-body {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  line-height: 1.64;
+}
+
+.step-body > p:last-child,
+.step-body > .readable-list:last-child,
+.step-body > .math-block-line:last-child {
+  margin-block-end: 0;
+}
+
+.readable-list {
+  list-style: none;
+  margin: 0.35rem 0 0.5rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.readable-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.readable-item::before {
+  content: '';
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+  margin-block-start: 0.58rem;
+}
+
+.list-item-body {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  line-height: 1.62;
+}
+
+.math-block-line {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 0.4rem 0;
+  padding: 0.38rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  line-height: 1.5;
+}
+
+.math-block-line.is-display .katex-display {
+  margin-block: 0.1rem !important;
+  padding-block: 0.1rem;
+}
+
+.math-block-punct {
+  margin-inline-start: 0.08rem;
 }
 
 .solution-steps {
@@ -530,9 +642,6 @@
 
 .alt-approaches {
   margin: 0.25rem 0 0;
-  padding-inline-start: 1.25rem;
-  display: grid;
-  gap: 0.42rem;
   font-size: 0.89rem;
   line-height: 1.58;
 }
