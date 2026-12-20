@@ -201,7 +201,7 @@ export function App() {
               currentProblem.difficulty === 'Trap-Heavy'
                 ? 'Trap / Edge Case'
                 : 'Concept Gap',
-            note: `Auto-logged after missed attempt. Check: ${currentProblem.commonMistake.replace(/\$/g, '')}`,
+            note: `Auto-logged after missed attempt.\n${currentProblem.commonMistake}`,
             resolved: false,
             updatedAt: new Date().toISOString(),
           },

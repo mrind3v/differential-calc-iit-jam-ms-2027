@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "parse:dc": "python3 scripts/parse_problem_set.py",
+    "parse:dc": "python3 scripts/parse_problem_set.py && python3 scripts/apply_enrichment.py",
+    "enrich:dc": "python3 scripts/apply_enrichment.py",
     "verify:katex": "node scripts/verify_katex.mjs"
   },
   "dependencies": {

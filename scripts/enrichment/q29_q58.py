@@ -11,7 +11,7 @@ PROBLEMS = {
 2. Check $t_2(x) = |x + 3|$: differentiable everywhere except at $x = -3$, where $\text{LHD} = -1 \neq +1 = \text{RHD}$.
 3. Factor $t_3(x) = (x - 2)|x^2 - 4| = (x - 2)|x - 2|\cdot |x + 2|$:
    - At $x = 2$: $\frac{t_3(2+h) - 0}{h} = |h|\cdot |4 + h| \to 0$, so $t_3'(2) = 0$ exists!
-   - At $x = -2$: $\text{LHD} = (-4)|-4|(-1) = -16$? Check sign: for $x < -2$, $x^2 - 4 > 0$, so $t_3(x) = (x-2)(x^2-4)$ gives $t_3'(-2^-) = (-4)(-4) = +16$. For $x > -2$, $t_3(x) = -(x-2)(x^2-4)$ gives $t_3'(-2^+) = -16$. Since $16 \neq -16$, $t_3$ is NOT differentiable at $x = -2$.
+   - At $x = -2$: for $x < -2$, $x^2 - 4 > 0$, so $t_3(x) = (x-2)(x^2-4)$ gives $t_3'(-2^-) = (-4)(-4) = +16$. For $x > -2$, $x^2 - 4 < 0$, so $t_3(x) = -(x-2)(x^2-4)$ gives $t_3'(-2^+) = -16$. Since $16 \neq -16$, $t_3$ is NOT differentiable at $x = -2$.
 4. At any point where two terms are differentiable and one is not, the sum is **not** differentiable (otherwise subtracting the two smooth terms would make the third differentiable).
 5. Therefore $f$ fails to be differentiable **only** at $\{-3, -2\}$.""",
         "alt": [
@@ -94,7 +94,7 @@ PROBLEMS = {
    - $\text{RHD of } G$ at $2$: $\lim_{t\to 2^+}(t^2 + 3) = 7$.
    Since $5 \neq 7$, $G$ is NOT differentiable at $x = 2$. (**B** is false.)
 3. **Analyze twice-differentiable $h$:**
-   - **(C):** Take $h(x) = x^3\sin(1/x)$ (with $h(0) = 0$) — wait, check $h''$: $h(x) = \int_0^x t^2\sin(1/t)\,dt$ (or $h(x) = x^3\sin(1/x)$? Better: any antiderivative of $x^2\sin(1/x)$ has $h'$ differentiable everywhere with $h''$ discontinuous at $0$!). So $h''$ need not be continuous. (**C** is false.)
+   - **(C):** Take $h(x) = \int_0^x t^2\sin(1/t)\,dt$ (with the integrand defined as $0$ at $t = 0$). Then $h'(x) = x^2\sin(1/x)$ is differentiable everywhere, yet $h''(x) = 2x\sin(1/x) - \cos(1/x)$ ($x \neq 0$) with $h''(0) = 0$ is discontinuous at $0$. Hence $h''$ need not be continuous. (**C** is false.)
    - **(D):** Because $h''$ exists everywhere, $h'$ is differentiable everywhere, hence **continuous** everywhere. By EVT, a continuous function on the closed bounded interval $[-5, 5]$ is bounded. (**D** is true.)""",
         "alt": [
             r"**Direct integration check on $G$:** Integrate $g$ piecewise to get $G(x) = x^2$ ($[0,1)$), $\frac{x^3}{3} + x - \frac{1}{3}$ ($[1,2)$), and $\frac{x^3}{3} + 3x - \frac{13}{3}$ ($[2,3]$), then compare left/right slopes at $1$ and $2$ directly.",
@@ -193,7 +193,7 @@ PROBLEMS = {
 3. **(C):** $f(x) = 3x^2 - 12x + 7$ is a polynomial (continuous & diff. everywhere) with $f(0) = 7 = f(4)$. Setting $f'(c) = 6c - 12 = 0$ gives the unique solution $c = 2 \in (0, 4)$. (**C** is true.)
 4. **(D):** If $f$ had $5$ or more distinct real roots, Rolle's theorem would guarantee at least $4$ distinct real roots of $f'$, contradicting that $f'$ has only $3$. Thus $f$ has at most $4$ distinct real roots. (**D** is true.)""",
         "alt": [
-            r"**For (A), Taylor check:** Non-constant functions like $f(x) = 5 + (x-2)^4\sin\!\left(\frac{\pi}{x-2}\right)$ (Wait: that's $C^1$ but not $D^3$ — use $(x-2)^7\sin(\pi/(x-2))$) satisfy the hypothesis while remaining non-constant!",
+            r"**For (A), Taylor check:** Non-constant functions like $f(x) = 5 + (x-2)^7\sin\!\left(\frac{\pi}{x-2}\right)$ (with $f(2) = 5$) are $3$-times differentiable with $f(2 + 1/n) = 5$ for all $n$, yet remain non-constant!",
         ],
         "mistake": r"""- **What goes wrong:** Skipping the differentiability check in (B) just because $f(0) = f(2)$, or being tricked by the word "non-constant" in (A).
 - **How to avoid it:** Always check Rolle's 3 hypotheses in strict order: continuity on $[a,b]$ $\to$ differentiability on $(a,b)$ $\to$ $f(a) = f(b)$.""",
@@ -527,7 +527,7 @@ PROBLEMS = {
 4. Add the two $x^6$ coefficients: $\frac{2}{3} - \frac{1}{2} = \frac{4 - 3}{6} = \frac{1}{6}$.
 5. Multiply by $6! = 720$: $f^{(6)}(0) = 720 \times \frac{1}{6} = 120$.""",
         "alt": [
-            r"**Leibniz on $x^2\cos(2x)$:** Only $r=2$ contributes at $x=0$, giving $\binom{6}{2}(2)(-2^4) = 480$? Wait: $\frac{d^4}{dx^4}\cos(2x)|_0 = +2^4 = 16$, so $\binom{6}{2}(2)(16) = 480$; subtract $6!\cdot\frac{1}{2} = 360$ from $\log(1+x^3)$ to get $480 - 360 = 120$!""",
+            r"**Leibniz on $x^2\cos(2x)$:** Only $r=2$ contributes at $x=0$; since $\frac{d^4}{dx^4}\cos(2x)\big|_0 = +2^4 = 16$, this gives $\binom{6}{2}(2)(16) = 480$; subtract $6!\cdot\frac{1}{2} = 360$ from $\log(1+x^3)$ to get $480 - 360 = 120$.",
         ],
         "mistake": r"""- **What goes wrong:** Sign error on $\log(1+x^3)$ (adding $+\frac{1}{2}$ instead of subtracting $-\frac{1}{2}$), or forgetting to multiply by $6! = 720$.
 - **How to avoid it:** Write $f^{(6)}(0) = 720 \times [x^6]$ on the very first line before computing any coefficients.""",

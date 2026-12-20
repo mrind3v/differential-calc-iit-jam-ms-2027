@@ -9,7 +9,7 @@ PROBLEMS = {
    $$f(x) - f(2) = \frac{f^{(5)}(c)}{5!}(x - 2)^5$$
    for some $c$ strictly between $2$ and $x$.
 2. Because $f^{(5)}$ exists at $2$ — or by the definition of $f^{(5)}(2)$ as $\lim_{x\to 2}\frac{f^{(4)}(x)}{x-2}$ (iterate monotonicity/LMVT if $f^{(5)}$ is not assumed continuous) — $f^{(5)}(2) = -12 < 0$ implies $f^{(4)}(x) > 0$ for $x < 2$ and $f^{(4)}(x) < 0$ for $x > 2$.
-3. Working back up via signs: $f'''(x) < 0$ on both sides (so $f'''$ is decreasing through $0$? Wait: since $f^{(4)} > 0$ left and $< 0$ right, $f'''$ has a local max of $0$ at $2$, so $f''' < 0$ on both sides!).
+3. Working back up via signs: since $f^{(4)} > 0$ to the left of $2$ and $f^{(4)} < 0$ to the right of $2$, $f'''$ attains a strict local maximum of $0$ at $x = 2$, so $f'''(x) < 0$ on both sides of $2$.
 4. Therefore $f''$ is strictly decreasing through $0$ ($+$ left, $-$ right), so $f'$ has a local max of $0$ at $2$ ($f' < 0$ on both sides!).
 5. Thus $f$ is strictly decreasing through $x = 2$: $f(x) > f(2)$ for $x < 2$ and $f(x) < f(2)$ for $x > 2$ — **neither** local max nor local min (**C**).""",
         "alt": [

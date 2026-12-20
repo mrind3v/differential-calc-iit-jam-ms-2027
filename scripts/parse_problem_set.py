@@ -13,19 +13,7 @@ OUT_JSON = ROOT / "src" / "data" / "units" / "differential-calculus.json"
 text = SRC_MD.read_text(encoding="utf-8")
 
 # ---------------------------------------------------------------------------
-# 1. Extract notation conventions from the header
-# ---------------------------------------------------------------------------
-notation_notes = [
-    r"$\log x$ denotes the natural logarithm $\ln x$ (Notes Pt 10).",
-    r"$\lfloor x \rfloor$ is the greatest integer $\le x$, $\{x\} = x - \lfloor x \rfloor$ is the fractional part, and $\operatorname{sgn}(x)$ is the sign function (Notes Pt 17).",
-    r"Mixed partials follow Notes Pt 52: $f_{xy} = \frac{\partial}{\partial x}\!\left(\frac{\partial f}{\partial y}\right)$ and $f_{yx} = \frac{\partial}{\partial y}\!\left(\frac{\partial f}{\partial x}\right)$.",
-    r"Hessian notation at a critical point $(a,b)$ follows Notes Pt 57: $r = f_{xx}$, $s = f_{xy}$, $t = f_{yy}$, $\det H = rt - s^2$.",
-    r"Gradient & Lagrange multiplier notation follow Notes Pt 61: $\nabla f = \lambda \nabla g$.",
-    r"Polar test for 2D limits follows Notes Pt 48: $f(x,y) = r^n K(\theta)$.",
-]
-
-# ---------------------------------------------------------------------------
-# 2. Parse Step 1.2 Master 26-Pattern Table
+# 1. Parse Step 1.2 Master 26-Pattern Table
 # ---------------------------------------------------------------------------
 s12_start = text.index("## 1.2 Master 26-Pattern Archetype")
 s13_start = text.index("## 1.3 Under-Represented")
@@ -273,7 +261,6 @@ dataset = {
     "section": "Section 2 — Differential Calculus of One and Two Real Variables",
     "description": "108 newly authored [PYQ-Style] problems synthesizing the JAM 2027 MS syllabus, Short Notes v2 (Points 1–61), and 2005–2025 PYQs across 26 patterns.",
     "sourceNote": "98 in-scope PYQs mapped (15 removed ODEs and 3 pure Integral Calculus items separated). PDF Erratum noted on Q114 (mathematically B, printed A).",
-    "notationNotes": notation_notes,
     "patterns": patterns,
     "problems": problems,
 }

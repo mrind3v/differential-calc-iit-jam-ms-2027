@@ -37,9 +37,9 @@ function checkText(text, context) {
 
 for (const file of jsonFiles) {
   const data = JSON.parse(fs.readFileSync(path.join(unitsDir, file), 'utf-8'));
-  for (const n of data.notationNotes || []) checkText(n, `${file}:notation`);
   for (const p of data.patterns || []) {
     checkText(p.title, `${file}:${p.id}:title`);
+    checkText(p.pyqRefs, `${file}:${p.id}:pyqRefs`);
     checkText(p.spotItFast, `${file}:${p.id}:spotItFast`);
     checkText(p.primaryTraps, `${file}:${p.id}:primaryTraps`);
     checkText(p.notesShortcut, `${file}:${p.id}:notesShortcut`);

@@ -7,16 +7,17 @@ An interactive, multi-unit-ready practice & timed CBT mock web app built around 
 
 ## Features
 
-- **Offline-bundled KaTeX rendering** across all 108 problem statements, options, micro-solutions, `"Spot It Fast"` cues, and trap notes (2,426 expressions verified with 0 parse errors).
+- **Offline-bundled KaTeX rendering** across all 108 problem statements, options, multiline solutions, `"Spot It Fast"` cues, and trap notes (7,115 expressions verified with 0 parse errors).
 - **All three JAM MS formats:**
   - **MCQ** (single-select radios, toggleable JAM negative marking: `-1/3` on 1M, `-2/3` on 2M)
   - **MSQ** (multi-select checkboxes, exact-set grading, no negative marking)
   - **NAT** (numeric input with exact or JAM-style rounding tolerance + built-in scientific **Virtual Calculator**)
 - **Smart Filters & Palette:** Filter by Pattern (`DC-01`–`DC-26`), Format, Difficulty (`Core`, `Exam-Standard`, `Trap-Heavy`), Status (`Unattempted`, `Correct`, `Incorrect`, `Flagged`), `[Hybrid/Twist]`, `★ Under-represented Syllabus Gaps`, or keyword search.
 - **Timed CBT Mock Simulator:** Mini Drill (15Q/30m), Unit Mock (30Q/60m), Trap-Heavy Gauntlet (20Q/45m), Syllabus Gaps Mock (20Q/40m), Weak-Pattern Queue (up to 15Q/30m), and Full Marathon (60Q/120m).
-- **Solution & Revision Drawer (`<dialog>`):** Official answer/tolerance, fast exam-hall micro-solution, common mistake, `"Spot It Fast"` cue, pattern traps, mapped PYQs, and quick-add to the Mistake Log.
+- **3-Tier Solution & Revision Drawer (`<dialog>`):** Official answer/tolerance, readable multiline **Fast Exam-Hall Solution**, expandable **Standard Step-by-Step Solution**, brief **Other In-Syllabus Approaches**, multiline **Common Mistake** & **Pattern Traps**, `"Spot It Fast"` cue, mapped PYQs, and quick-add to the Mistake Log.
+- **Pattern Audit Tab:** All 26 archetypes (`DC-01`–`DC-26`) with expanded multiline exam-hall triggers, Short Notes v2 shortcuts, trap checklists, syllabus-gap filters (`★ Syllabus Gaps (7)`), keyword search, live accuracy pills, and one-click practice links.
 - **Analytics & Weak-Pattern Queue:** Overall JAM marks, format breakdown, sortable responsive pattern-accuracy table, and one-click Weak-Pattern Drill.
-- **Persistent Mistake Log:** Auto-logs missed attempts in `localStorage`, supports category tags, notes, resolve toggles, **CSV & JSON export**, and **JSON import**.
+- **Persistent Mistake Log:** Auto-logs missed attempts in `localStorage` with KaTeX/Markdown-rendered notes, supports category tags, notes, resolve toggles, **CSV & JSON export**, and **JSON import**.
 - **Light / Dark / System Theme:** Follows OS preference by default with FOUC-free manual override.
 
 ## Local Development
@@ -34,10 +35,16 @@ npm run build
 npm run preview
 ```
 
-Regenerate the Differential Calculus JSON from the parent Markdown file (never alters mathematical content):
+Regenerate the Differential Calculus JSON from the parent Markdown file and re-apply enrichment (never alters mathematical content):
 
 ```bash
 npm run parse:dc
+```
+
+To re-apply only the enrichment modules (`scripts/enrichment/`) without re-parsing the base Markdown:
+
+```bash
+npm run enrich:dc
 ```
 
 ## Adding a New Unit (Multi-Unit Schema)

@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import type { MistakeCategory, MistakeEntry, UnitDataset } from '../types/trainer';
 import { exportMistakesCsv, exportMistakesJson } from '../utils/storage';
+import { MathText } from './MathText';
 
 interface MistakeLogViewProps {
   unit: UnitDataset;
@@ -194,8 +195,8 @@ export const MistakeLogView: React.FC<MistakeLogViewProps> = ({
                     <span className="badge badge-pattern">{m.patternId}</span>
                   </td>
                   <td data-label="Category">{m.category}</td>
-                  <td data-label="Note" style={{ maxInlineSize: '360px' }}>
-                    {m.note}
+                  <td data-label="Note" style={{ maxInlineSize: '400px' }}>
+                    <MathText text={m.note} />
                   </td>
                   <td data-label="Status">
                     <span

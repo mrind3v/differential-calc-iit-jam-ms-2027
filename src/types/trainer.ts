@@ -69,7 +69,6 @@ export interface UnitDataset {
   section: string;
   description: string;
   sourceNote: string;
-  notationNotes: string[];
   patterns: PatternMeta[];
   problems: Problem[];
 }
