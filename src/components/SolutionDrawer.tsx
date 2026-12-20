@@ -209,7 +209,7 @@ export const SolutionDrawer: React.FC<SolutionDrawerProps> = ({
               </div>
               <MathText text={pattern.primaryTraps} className="solution-steps" />
               <div style={{ fontSize: '0.77rem', color: 'var(--text-muted)', marginBlockStart: '0.3rem' }}>
-                Mapped PYQs: {pattern.pyqRefs} · Status: {pattern.syllabusStatus}
+                Mapped PYQs: <MathText text={pattern.pyqRefs} inline /> · Status: {pattern.syllabusStatus}
               </div>
             </section>
 

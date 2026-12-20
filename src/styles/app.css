@@ -918,6 +918,7 @@
 }
 
 .drawer-section {
+  flex-shrink: 0;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   padding: 0.95rem 1.08rem;

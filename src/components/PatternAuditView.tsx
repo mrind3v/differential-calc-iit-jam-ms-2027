@@ -183,7 +183,10 @@ export const PatternAuditView: React.FC<PatternAuditViewProps> = ({
               <footer className="audit-card-footer">
                 <BookMarked size={13} aria-hidden="true" />
                 <span>
-                  Mapped PYQs (2005–2025 PDF): <strong>{pat.pyqRefs}</strong>
+                  Mapped PYQs (2005–2025 PDF):{' '}
+                  <strong>
+                    <MathText text={pat.pyqRefs} inline />
+                  </strong>
                 </span>
               </footer>
             </article>

@@ -20,46 +20,73 @@ function renderLatex(expr: string, displayMode: boolean): string {
 }
 
 function renderInlineMarkdown(segment: string, keyPrefix: string): React.ReactNode[] {
-  const nodes: React.ReactNode[] = [];
-  const protectedStr = segment.replace(/\\\$/g, '\uE000');
-  const pat = /(\$([^$]+)\$|\*\*([^*]+)\*\*|`([^`]+)`|\*([^*]+)\*)/g;
+  // Mask escaped \$ and ALL inline $...$ math FIRST so '*' inside math (like $x^*$)
+  // can never collide with Markdown **bold** or *italic* markers.
+  const mathTokens: string[] = [];
+  const escaped = segment.replace(/\\\$/g, '\uE000');
+  const masked = escaped.replace(/\$([^$]+)\$/g, (_, expr: string) => {
+    const idx = mathTokens.length;
+    mathTokens.push(expr.replace(/\uE000/g, '\\$'));
+    return `\uE001${idx}\uE002`;
+  });
 
+  const renderAtom = (s: string, kp: string): React.ReactNode[] => {
+    const out: React.ReactNode[] = [];
+    const atomPat = /\uE001(\d+)\uE002|`([^`]+)`/g;
+    let last = 0;
+    let m: RegExpExecArray | null;
+    let c = 0;
+    while ((m = atomPat.exec(s)) !== null) {
+      if (m.index > last) {
+        out.push(s.slice(last, m.index).replace(/\uE000/g, '$'));
+      }
+      if (m[1] !== undefined) {
+        const expr = mathTokens[Number(m[1])];
+        out.push(
+          <span
+            key={`${kp}-m-${c++}`}
+            dangerouslySetInnerHTML={{ __html: renderLatex(expr, false) }}
+          />
+        );
+      } else if (m[2] !== undefined) {
+        out.push(<code key={`${kp}-c-${c++}`}>{m[2]}</code>);
+      }
+      last = atomPat.lastIndex;
+    }
+    if (last < s.length) {
+      out.push(s.slice(last).replace(/\uE000/g, '$'));
+    }
+    return out;
+  };
+
+  const nodes: React.ReactNode[] = [];
+  const mdPat = /(\*\*([\s\S]+?)\*\*|\*([^*\n]+?)\*)/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
   let idx = 0;
 
-  while ((match = pat.exec(protectedStr)) !== null) {
+  while ((match = mdPat.exec(masked)) !== null) {
     if (match.index > lastIndex) {
-      nodes.push(protectedStr.slice(lastIndex, match.index).replace(/\uE000/g, '$'));
+      nodes.push(...renderAtom(masked.slice(lastIndex, match.index), `${keyPrefix}-t-${idx++}`));
     }
     if (match[2] !== undefined) {
-      const expr = match[2].replace(/\uE000/g, '\\$');
       nodes.push(
-        <span
-          key={`${keyPrefix}-m-${idx++}`}
-          dangerouslySetInnerHTML={{ __html: renderLatex(expr, false) }}
-        />
+        <strong key={`${keyPrefix}-b-${idx++}`}>
+          {renderAtom(match[2], `${keyPrefix}-bi-${idx}`)}
+        </strong>
       );
     } else if (match[3] !== undefined) {
       nodes.push(
-        <strong key={`${keyPrefix}-b-${idx++}`}>
-          {renderInlineMarkdown(match[3].replace(/\uE000/g, '\\$'), `${keyPrefix}-bi-${idx}`)}
-        </strong>
-      );
-    } else if (match[4] !== undefined) {
-      nodes.push(<code key={`${keyPrefix}-c-${idx++}`}>{match[4]}</code>);
-    } else if (match[5] !== undefined) {
-      nodes.push(
         <em key={`${keyPrefix}-i-${idx++}`}>
-          {renderInlineMarkdown(match[5].replace(/\uE000/g, '\\$'), `${keyPrefix}-ii-${idx}`)}
+          {renderAtom(match[3], `${keyPrefix}-ii-${idx}`)}
         </em>
       );
     }
-    lastIndex = pat.lastIndex;
+    lastIndex = mdPat.lastIndex;
   }
 
-  if (lastIndex < protectedStr.length) {
-    nodes.push(protectedStr.slice(lastIndex).replace(/\uE000/g, '$'));
+  if (lastIndex < masked.length) {
+    nodes.push(...renderAtom(masked.slice(lastIndex), `${keyPrefix}-end-${idx++}`));
   }
 
   return nodes;
@@ -90,18 +117,24 @@ export const MathText: React.FC<MathTextProps> = React.memo(({ text, className, 
 
       const lines = part.split('\n');
       let listType: 'ul' | 'ol' | null = null;
+      let listStart = 1;
       let listItems: React.ReactNode[] = [];
       let listKey = 0;
 
       const flushList = () => {
         if (listItems.length > 0 && listType) {
           if (listType === 'ol') {
-            blocks.push(<ol key={`ol-${pIdx}-${listKey++}`}>{listItems}</ol>);
+            blocks.push(
+              <ol key={`ol-${pIdx}-${listKey++}`} start={listStart}>
+                {listItems}
+              </ol>
+            );
           } else {
             blocks.push(<ul key={`ul-${pIdx}-${listKey++}`}>{listItems}</ul>);
           }
           listItems = [];
           listType = null;
+          listStart = 1;
         }
       };
 
@@ -111,18 +144,24 @@ export const MathText: React.FC<MathTextProps> = React.memo(({ text, className, 
           flushList();
           return;
         }
-        const orderedMatch = line.match(/^\d+\.\s+(.*)$/);
+        const orderedMatch = line.match(/^(\d+)\.\s+(.*)$/);
         if (orderedMatch) {
-          if (listType !== 'ol') flushList();
-          listType = 'ol';
+          const itemNum = Number(orderedMatch[1]);
+          if (listType !== 'ol') {
+            flushList();
+            listType = 'ol';
+            listStart = itemNum;
+          }
           listItems.push(
             <li key={`li-${pIdx}-${lIdx}`}>
-              {renderInlineMarkdown(orderedMatch[1], `ol-${pIdx}-${lIdx}`)}
+              {renderInlineMarkdown(orderedMatch[2], `ol-${pIdx}-${lIdx}`)}
             </li>
           );
         } else if (line.startsWith('- ')) {
-          if (listType !== 'ul') flushList();
-          listType = 'ul';
+          if (listType !== 'ul') {
+            flushList();
+            listType = 'ul';
+          }
           listItems.push(
             <li key={`li-${pIdx}-${lIdx}`}>
               {renderInlineMarkdown(line.slice(2), `ul-${pIdx}-${lIdx}`)}
