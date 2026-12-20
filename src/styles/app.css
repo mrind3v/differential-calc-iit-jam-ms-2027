@@ -607,6 +607,9 @@
   flex: 1;
   min-inline-size: 0;
   overflow-x: auto;
+  overflow-y: hidden;
+  line-height: 1.75;
+  padding-block: 0.1rem;
 }
 
 /* NAT Input */
@@ -1183,7 +1186,7 @@
   border-radius: 999px;
 }
 
-@container (width < 600px) {
+@container (width < 760px) {
   .data-table,
   .data-table thead,
   .data-table tbody,

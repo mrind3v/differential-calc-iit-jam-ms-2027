@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowUpDown, Download, RotateCcw, Target } from 'lucide-react';
 import type { AttemptRecord, QuestionFormat, UnitDataset } from '../types/trainer';
 import { formatScore } from '../utils/grading';
+import { MathText } from './MathText';
 
 interface AnalyticsViewProps {
   unit: UnitDataset;
@@ -280,8 +281,8 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
                       {row.pattern.id}
                       {row.pattern.underRepresented ? ' ★' : ''}
                     </th>
-                    <td data-label="Archetype" style={{ maxInlineSize: '340px' }}>
-                      {row.pattern.title}
+                    <td data-label="Archetype" style={{ maxInlineSize: '300px' }}>
+                      <MathText text={row.pattern.title} inline />
                     </td>
                     <td data-label="Attempted" style={{ fontVariantNumeric: 'tabular-nums' }}>
                       {row.attempted} / {row.total}

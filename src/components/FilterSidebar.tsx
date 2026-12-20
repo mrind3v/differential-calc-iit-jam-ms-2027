@@ -20,6 +20,25 @@ interface FilterSidebarProps {
   flaggedSet: Set<string>;
 }
 
+function plainPatternTitle(raw: string): string {
+  return raw
+    .replace(/\\mathbb\{R\}/g, 'ℝ')
+    .replace(/\\mathbb\{Q\}\^c/g, 'ℚᶜ')
+    .replace(/\\mathbb\{Q\}/g, 'ℚ')
+    .replace(/\\infty/g, '∞')
+    .replace(/\\times/g, '×')
+    .replace(/\\neq/g, '≠')
+    .replace(/\\ne/g, '≠')
+    .replace(/\\theta/g, 'θ')
+    .replace(/\\Delta/g, 'Δ')
+    .replace(/\\sqrt\{([^}]+)\}/g, '√($1)')
+    .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1)/($2)')
+    .replace(/\\to/g, '→')
+    .replace(/\$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export const FilterSidebar: React.FC<FilterSidebarProps> = ({
   unit,
   filters,
@@ -83,13 +102,16 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
           onChange={(e) => update('patternId', e.target.value)}
         >
           <option value="ALL">All Patterns</option>
-          {unit.patterns.map((pat) => (
-            <option key={pat.id} value={pat.id}>
-              {pat.id}: {pat.title.slice(0, 38)}
-              {pat.title.length > 38 ? '…' : ''}
-              {pat.underRepresented ? ' ★' : ''}
-            </option>
-          ))}
+          {unit.patterns.map((pat) => {
+            const label = plainPatternTitle(pat.title);
+            return (
+              <option key={pat.id} value={pat.id}>
+                {pat.id}: {label.slice(0, 38)}
+                {label.length > 38 ? '…' : ''}
+                {pat.underRepresented ? ' ★' : ''}
+              </option>
+            );
+          })}
         </select>
       </div>
 
