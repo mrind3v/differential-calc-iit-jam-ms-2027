@@ -23,7 +23,13 @@ import {
   gradeProblem,
   isResponseAnswered,
 } from '../utils/grading';
-import { MOCK_PRESETS, pickMockProblems } from '../utils/mockGenerator';
+import { isTypingTarget, mapOptionKey } from '../utils/keyboard';
+import {
+  buildFullSetPreset,
+  computeFullSetDurationMin,
+  MOCK_PRESETS,
+  pickMockProblems,
+} from '../utils/mockGenerator';
 import { QuestionCard } from './QuestionCard';
 
 interface MockModeProps {
@@ -33,6 +39,13 @@ interface MockModeProps {
   mockHistory: MockResult[];
   onCompleteMock: (result: MockResult) => void;
   onOpenSolution: (problemId: string) => void;
+  shortcutsDisabled?: boolean;
+}
+
+function formatDurationLabel(mins: number): string {
+  const hrs = Math.floor(mins / 60);
+  const rem = mins % 60;
+  return hrs > 0 ? `${hrs}h ${String(rem).padStart(2, '0')}m` : `${mins}m`;
 }
 
 function formatTimer(sec: number): string {
@@ -51,6 +64,7 @@ export const MockMode: React.FC<MockModeProps> = ({
   mockHistory,
   onCompleteMock,
   onOpenSolution,
+  shortcutsDisabled = false,
 }) => {
   const [phase, setPhase] = useState<'setup' | 'active' | 'review'>('setup');
   const [activeLabel, setActiveLabel] = useState('');
@@ -62,7 +76,15 @@ export const MockMode: React.FC<MockModeProps> = ({
   const [remainingSec, setRemainingSec] = useState(0);
   const [startedAt, setStartedAt] = useState('');
   const [lastResult, setLastResult] = useState<MockResult | null>(null);
+  const [mockCalcSignal, setMockCalcSignal] = useState(0);
+  const recommendedFullMin = useMemo(() => computeFullSetDurationMin(unit), [unit]);
+  const [fullSetDurationMin, setFullSetDurationMin] = useState<number>(recommendedFullMin);
+  const [fullSetOrder, setFullSetOrder] = useState<'cbt' | 'sequential'>('cbt');
   const submittedRef = useRef(false);
+
+  useEffect(() => {
+    setFullSetDurationMin(recommendedFullMin);
+  }, [recommendedFullMin]);
 
   const patternMap = useMemo(
     () => new Map(unit.patterns.map((p) => [p.id, p])),
@@ -156,15 +178,182 @@ export const MockMode: React.FC<MockModeProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remainingSec, phase]);
 
+  // Keyboard shortcuts during active mock
+  useEffect(() => {
+    if (phase !== 'active' || shortcutsDisabled) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || isTypingTarget(e.target)) return;
+      const prob = mockProblems[currentIdx];
+      if (!prob) return;
+      const key = e.key.toLowerCase();
+
+      if (key === 'n' || e.key === 'ArrowRight') {
+        if (currentIdx < mockProblems.length - 1) {
+          e.preventDefault();
+          setCurrentIdx((i) => Math.min(mockProblems.length - 1, i + 1));
+        }
+        return;
+      }
+      if (key === 'p' || e.key === 'ArrowLeft') {
+        if (currentIdx > 0) {
+          e.preventDefault();
+          setCurrentIdx((i) => Math.max(0, i - 1));
+        }
+        return;
+      }
+      if (key === 'f') {
+        e.preventDefault();
+        setFlagged((prev) => {
+          const next = new Set(prev);
+          if (next.has(prob.id)) next.delete(prob.id);
+          else next.add(prob.id);
+          return next;
+        });
+        return;
+      }
+      if (key === 'x') {
+        if (isResponseAnswered(responses[prob.id])) {
+          e.preventDefault();
+          setResponses((prev) => ({ ...prev, [prob.id]: emptyResponseFor(prob) }));
+        }
+        return;
+      }
+      if (key === 'v') {
+        if (prob.format === 'NAT') {
+          e.preventDefault();
+          setMockCalcSignal((c) => c + 1);
+        }
+        return;
+      }
+
+      const opt = mapOptionKey(e.key);
+      if (opt && (prob.format === 'MCQ' || prob.format === 'MSQ')) {
+        e.preventDefault();
+        if (prob.format === 'MCQ') {
+          setResponses((prev) => ({ ...prev, [prob.id]: { type: 'MCQ', value: opt } }));
+        } else {
+          setResponses((prev) => {
+            const cur = prev[prob.id];
+            const prevVals = cur?.type === 'MSQ' ? cur.value : [];
+            const nextVals = prevVals.includes(opt)
+              ? prevVals.filter((k) => k !== opt)
+              : [...prevVals, opt].sort();
+            return { ...prev, [prob.id]: { type: 'MSQ', value: nextVals } };
+          });
+        }
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
+
+  const handleManualSubmit = () => {
+    if (remainingSec > 0) {
+      const answeredCount = mockProblems.filter((p) => isResponseAnswered(responses[p.id])).length;
+      const unanswered = mockProblems.length - answeredCount;
+      const ok = window.confirm(
+        `Submit "${activeLabel}" now?\nAnswered: ${answeredCount} · Unanswered: ${unanswered}\nTime remaining: ${formatTimer(remainingSec)}`
+      );
+      if (!ok) return;
+    }
+    submitMock();
+  };
+
   if (phase === 'setup') {
     const unitHistory = mockHistory.filter((m) => m.unitId === unit.id);
+    const totalCount = unit.problems.length;
+    const mcqCount = unit.problems.filter((p) => p.format === 'MCQ').length;
+    const msqCount = unit.problems.filter((p) => p.format === 'MSQ').length;
+    const natCount = unit.problems.filter((p) => p.format === 'NAT').length;
+    const totalMarks = unit.problems.reduce((acc, p) => acc + p.marks, 0);
+    const fastMin = Math.max(30, Math.round((totalCount * 2) / 5) * 5);
+    const relaxedMin = recommendedFullMin + 30;
+    const jamPaceMin = Math.max(30, Math.round((totalCount * 3) / 5) * 5);
+    const durationOptions = [
+      { value: recommendedFullMin, label: `${recommendedFullMin} min (${formatDurationLabel(recommendedFullMin)}) — Recommended target pace` },
+      { value: fastMin, label: `${fastMin} min (${formatDurationLabel(fastMin)}) — Fast pace (2m/Q)` },
+      { value: relaxedMin, label: `${relaxedMin} min (${formatDurationLabel(relaxedMin)}) — Relaxed (+30m)` },
+      { value: jamPaceMin, label: `${jamPaceMin} min (${formatDurationLabel(jamPaceMin)}) — JAM pace (3m/Q)` },
+    ].filter((opt, idx, arr) => arr.findIndex((o) => o.value === opt.value) === idx);
+
     return (
       <div className="stack-lg">
+        <div className="card full-mock-hero">
+          <div className="section-header" style={{ marginBlockEnd: '0.35rem' }}>
+            <div>
+              <span className="badge badge-pattern" style={{ marginBlockEnd: '0.4rem' }}>
+                Complete Problem Set
+              </span>
+              <h2 style={{ margin: '0.2rem 0 0' }}>
+                Full-Length {unit.title} Test ({totalCount} Q)
+              </h2>
+            </div>
+            <span className="badge badge-format">
+              {negativeMarking ? 'JAM Neg. Marking ON' : 'Neg. Marking OFF'}
+            </span>
+          </div>
+          <p style={{ margin: '0 0 0.9rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+            Attempt every single question in the {unit.title} bank under one continuous countdown timer. Use keyboard shortcuts (<kbd className="kbd-key">N</kbd>/<kbd className="kbd-key">P</kbd>, <kbd className="kbd-key">A–D</kbd>, <kbd className="kbd-key">F</kbd>) to move fast.
+          </p>
+
+          <div className="full-mock-stats">
+            <span><strong>{totalCount}</strong> Questions</span>
+            <span><strong>{mcqCount}</strong> MCQ · <strong>{msqCount}</strong> MSQ · <strong>{natCount}</strong> NAT</span>
+            <span><strong>{totalMarks}</strong> Total Marks</span>
+            <span><strong>{unit.patterns.length}</strong> Patterns</span>
+            <span>Default: <strong>{recommendedFullMin} min</strong> ({formatDurationLabel(recommendedFullMin)})</span>
+          </div>
+
+          <div className="full-mock-controls">
+            <label className="filter-group" style={{ minInlineSize: '240px', flex: '1 1 240px' }}>
+              <span className="filter-label">Time Limit</span>
+              <select
+                aria-label="Full-length test time limit"
+                className="filter-select"
+                value={fullSetDurationMin}
+                onChange={(e) => setFullSetDurationMin(Number(e.target.value))}
+              >
+                {durationOptions.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="filter-group" style={{ minInlineSize: '220px', flex: '1 1 220px' }}>
+              <span className="filter-label">Question Order</span>
+              <select
+                aria-label="Full-length test question order"
+                className="filter-select"
+                value={fullSetOrder}
+                onChange={(e) => setFullSetOrder(e.target.value as 'cbt' | 'sequential')}
+              >
+                <option value="cbt">JAM CBT (MCQ → MSQ → NAT)</option>
+                <option value="sequential">Sequential (Q1 → Q{totalCount})</option>
+              </select>
+            </label>
+
+            <button
+              type="button"
+              className="btn btn-primary"
+              style={{ alignSelf: 'flex-end' }}
+              onClick={() =>
+                startMock(buildFullSetPreset(unit, fullSetDurationMin, fullSetOrder))
+              }
+            >
+              <Play size={15} aria-hidden="true" />
+              Start Full-Length Test
+            </button>
+          </div>
+        </div>
+
         <div className="card" style={{ padding: '1.35rem' }}>
           <div className="section-header" style={{ marginBlockEnd: '0.25rem' }}>
             <h2>Timed CBT Mock Simulator</h2>
             <span className="badge badge-format">
-              {negativeMarking ? 'JAM Neg. Marking ON' : 'Neg. Marking OFF'}
+              Focused Drills
             </span>
           </div>
           <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
@@ -239,7 +428,7 @@ export const MockMode: React.FC<MockModeProps> = ({
           <div>
             <strong>{activeLabel}</strong>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-              Answered {answeredCount} / {mockProblems.length} · Flagged {flagged.size}
+              Q {currentIdx + 1} / {mockProblems.length} · {currentProblem.format} · Answered {answeredCount} / {mockProblems.length} · Flagged {flagged.size}
             </div>
           </div>
 
@@ -252,7 +441,7 @@ export const MockMode: React.FC<MockModeProps> = ({
               <Clock size={15} aria-hidden="true" />
               {formatTimer(remainingSec)}
             </div>
-            <button type="button" className="btn btn-danger" onClick={submitMock}>
+            <button type="button" className="btn btn-danger" onClick={handleManualSubmit}>
               <Send size={14} aria-hidden="true" />
               Submit Test
             </button>
@@ -261,26 +450,28 @@ export const MockMode: React.FC<MockModeProps> = ({
 
         <div className="practice-layout">
           <aside className="card sidebar" aria-label="Mock question palette">
-            <h2 className="sidebar-title">Exam Palette</h2>
-            <div className="palette-grid">
-              {mockProblems.map((p, idx) => {
-                const answered = isResponseAnswered(responses[p.id]);
-                const isFlagged = flagged.has(p.id);
-                const classes = ['palette-btn'];
-                if (idx === currentIdx) classes.push('is-current');
-                if (answered) classes.push('is-answered');
-                if (isFlagged) classes.push('is-flagged');
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    className={classes.join(' ')}
-                    onClick={() => setCurrentIdx(idx)}
-                  >
-                    {idx + 1}
-                  </button>
-                );
-              })}
+            <h2 className="sidebar-title">Exam Palette ({mockProblems.length})</h2>
+            <div className="mock-palette-scroll">
+              <div className="palette-grid">
+                {mockProblems.map((p, idx) => {
+                  const answered = isResponseAnswered(responses[p.id]);
+                  const isFlagged = flagged.has(p.id);
+                  const classes = ['palette-btn'];
+                  if (idx === currentIdx) classes.push('is-current');
+                  if (answered) classes.push('is-answered');
+                  if (isFlagged) classes.push('is-flagged');
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      className={classes.join(' ')}
+                      onClick={() => setCurrentIdx(idx)}
+                    >
+                      {idx + 1}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
             <div className="legend-row">
               <span><span className="legend-dot" style={{ background: 'var(--info)' }} />Answered</span>
@@ -317,6 +508,7 @@ export const MockMode: React.FC<MockModeProps> = ({
             hasNext={currentIdx < mockProblems.length - 1}
             examMode
             displayNumber={currentIdx + 1}
+            calcToggleSignal={mockCalcSignal}
           />
         </div>
       </div>

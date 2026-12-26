@@ -81,12 +81,46 @@ export function getWeakPatternIds(
     .map(([id]) => id);
 }
 
+export function computeFullSetDurationMin(unit: UnitDataset): number {
+  const sum = unit.problems.reduce((acc, p) => acc + p.targetTimeMin, 0);
+  return Math.max(30, Math.round(sum / 5) * 5);
+}
+
+export function buildFullSetPreset(
+  unit: UnitDataset,
+  durationMin?: number,
+  order: 'cbt' | 'sequential' = 'cbt'
+): MockPreset {
+  const count = unit.problems.length;
+  const mins = durationMin ?? computeFullSetDurationMin(unit);
+  const hrs = Math.floor(mins / 60);
+  const rem = mins % 60;
+  const durLabel = hrs > 0 ? `${hrs}h ${String(rem).padStart(2, '0')}m` : `${mins}m`;
+  return {
+    id: 'full-set-all',
+    label: `Full Problem Set (${count} Q)`,
+    subtitle: `Every question in ${unit.title} · ${durLabel} · ${order === 'cbt' ? 'MCQ → MSQ → NAT' : 'Q1 → Q' + count}`,
+    questionCount: count,
+    durationMin: mins,
+    mode: 'full-set',
+    order,
+  };
+}
+
 export function pickMockProblems(
   unit: UnitDataset,
   preset: MockPreset,
   attempts: Record<string, AttemptRecord>
 ): Problem[] {
   const all = unit.problems;
+
+  if (preset.mode === 'full-set') {
+    const fmtOrder: Record<Problem['format'], number> = { MCQ: 0, MSQ: 1, NAT: 2 };
+    if (preset.order === 'sequential') {
+      return [...all].sort((a, b) => a.number - b.number);
+    }
+    return [...all].sort((a, b) => fmtOrder[a.format] - fmtOrder[b.format] || a.number - b.number);
+  }
 
   if (preset.mode === 'trap-heavy') {
     const pool = shuffle(all.filter((p) => p.difficulty === 'Trap-Heavy'));

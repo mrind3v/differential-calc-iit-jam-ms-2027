@@ -13,7 +13,8 @@ import type {
   ThemePreference,
   UserResponse,
 } from './types/trainer';
-import { emptyResponseFor, gradeProblem } from './utils/grading';
+import { emptyResponseFor, gradeProblem, isResponseAnswered } from './utils/grading';
+import { isButtonLike, isTypingTarget, mapOptionKey } from './utils/keyboard';
 import { getWeakPatternIds } from './utils/mockGenerator';
 import {
   exportFullBackup,
@@ -35,6 +36,7 @@ import { MistakeLogView } from './components/MistakeLogView';
 import { MockMode } from './components/MockMode';
 import { PatternAuditView } from './components/PatternAuditView';
 import { QuestionCard } from './components/QuestionCard';
+import { ShortcutsModal } from './components/ShortcutsModal';
 import { SolutionDrawer } from './components/SolutionDrawer';
 
 const DEFAULT_FILTERS: FilterState = {
@@ -62,6 +64,8 @@ export function App() {
   const [draftResponses, setDraftResponses] = useState<Record<string, UserResponse>>({});
   const [currentProblemId, setCurrentProblemId] = useState<string>(UNITS[0].problems[0].id);
   const [drawerProblemId, setDrawerProblemId] = useState<string | null>(null);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [practiceCalcSignal, setPracticeCalcSignal] = useState(0);
   const [weakOnlyIds, setWeakOnlyIds] = useState<Set<string> | null>(null);
   const questionStartRef = useRef<number>(Date.now());
 
@@ -285,6 +289,115 @@ export function App() {
     ? mistakes.find((m) => m.problemId === drawerProblem.id)
     : undefined;
 
+  // Global keyboard shortcuts (Practice + Help modal + Drawer S-toggle)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const typing = isTypingTarget(e.target);
+
+      if (e.key === '?' && !typing) {
+        e.preventDefault();
+        setShortcutsOpen((open) => !open);
+        return;
+      }
+
+      if (shortcutsOpen) return;
+
+      if (drawerProblem !== null) {
+        if (e.key.toLowerCase() === 's' && !typing) {
+          e.preventDefault();
+          setDrawerProblemId(null);
+        }
+        return;
+      }
+
+      if (activeView !== 'practice' || !currentProblem || typing) return;
+
+      const key = e.key.toLowerCase();
+      if (key === 'n' || e.key === 'ArrowRight') {
+        if (currentIdx >= 0 && currentIdx < filteredProblems.length - 1) {
+          e.preventDefault();
+          setCurrentProblemId(filteredProblems[currentIdx + 1].id);
+        }
+        return;
+      }
+      if (key === 'p' || e.key === 'ArrowLeft') {
+        if (currentIdx > 0) {
+          e.preventDefault();
+          setCurrentProblemId(filteredProblems[currentIdx - 1].id);
+        }
+        return;
+      }
+      if (key === 'f') {
+        e.preventDefault();
+        handleToggleFlag(currentProblem.id);
+        return;
+      }
+      if (key === 's') {
+        e.preventDefault();
+        setDrawerProblemId(currentProblem.id);
+        return;
+      }
+      if (key === 'x') {
+        const resp =
+          draftResponses[currentProblem.id] ??
+          attempts[currentProblem.id]?.response ??
+          emptyResponseFor(currentProblem);
+        if (isResponseAnswered(resp)) {
+          e.preventDefault();
+          handleClearCurrent();
+        }
+        return;
+      }
+      if (key === 'v') {
+        if (currentProblem.format === 'NAT') {
+          e.preventDefault();
+          setPracticeCalcSignal((c) => c + 1);
+        }
+        return;
+      }
+
+      const opt = mapOptionKey(e.key);
+      if (opt && (currentProblem.format === 'MCQ' || currentProblem.format === 'MSQ')) {
+        e.preventDefault();
+        if (currentProblem.format === 'MCQ') {
+          setDraftResponses((prev) => ({
+            ...prev,
+            [currentProblem.id]: { type: 'MCQ', value: opt },
+          }));
+        } else {
+          const curResp =
+            draftResponses[currentProblem.id] ??
+            attempts[currentProblem.id]?.response ??
+            emptyResponseFor(currentProblem);
+          const prevVals = curResp.type === 'MSQ' ? curResp.value : [];
+          const nextVals = prevVals.includes(opt)
+            ? prevVals.filter((k) => k !== opt)
+            : [...prevVals, opt].sort();
+          setDraftResponses((prev) => ({
+            ...prev,
+            [currentProblem.id]: { type: 'MSQ', value: nextVals },
+          }));
+        }
+        return;
+      }
+
+      if (e.key === 'Enter' && !isButtonLike(e.target)) {
+        const resp =
+          draftResponses[currentProblem.id] ??
+          attempts[currentProblem.id]?.response ??
+          emptyResponseFor(currentProblem);
+        if (isResponseAnswered(resp)) {
+          e.preventDefault();
+          handleCheckAnswer();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
+
   return (
     <div className="app-shell">
       <HeaderBar
@@ -308,6 +421,7 @@ export function App() {
             return { ...prev, theme: THEME_ORDER[(idx + 1) % THEME_ORDER.length] };
           })
         }
+        onOpenShortcuts={() => setShortcutsOpen(true)}
         unresolvedMistakeCount={unresolvedMistakeCount}
       />
 
@@ -381,6 +495,7 @@ export function App() {
                   }
                   hasPrev={currentIdx > 0}
                   hasNext={currentIdx >= 0 && currentIdx < filteredProblems.length - 1}
+                  calcToggleSignal={practiceCalcSignal}
                 />
               ) : (
                 <div className="card empty-state">
@@ -410,6 +525,7 @@ export function App() {
             mockHistory={mockHistory}
             onCompleteMock={handleCompleteMock}
             onOpenSolution={(pid) => setDrawerProblemId(pid)}
+            shortcutsDisabled={shortcutsOpen || drawerProblem !== null}
           />
         )}
 
@@ -464,6 +580,8 @@ export function App() {
           />
         )}
       </main>
+
+      <ShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
 
       <SolutionDrawer
         open={drawerProblem !== null}

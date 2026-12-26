@@ -4,6 +4,7 @@ import {
   BookOpen,
   Clock,
   Compass,
+  Keyboard,
   Monitor,
   Moon,
   NotebookPen,
@@ -20,6 +21,7 @@ interface HeaderBarProps {
   settings: AppSettings;
   onToggleNegativeMarking: () => void;
   onCycleTheme: () => void;
+  onOpenShortcuts: () => void;
   unresolvedMistakeCount: number;
 }
 
@@ -38,6 +40,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
   settings,
   onToggleNegativeMarking,
   onCycleTheme,
+  onOpenShortcuts,
   unresolvedMistakeCount,
 }) => {
   const themeIcon =
@@ -138,6 +141,15 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
             />
             <span>Neg. Marking</span>
           </label>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onOpenShortcuts}
+            aria-label="Keyboard shortcuts"
+            title="Keyboard shortcuts (?)"
+          >
+            <Keyboard size={15} aria-hidden="true" />
+          </button>
           <button
             type="button"
             className="icon-btn theme-toggle"

@@ -116,7 +116,8 @@ export interface MockPreset {
   subtitle: string;
   questionCount: number;
   durationMin: number;
-  mode: 'balanced' | 'weak' | 'trap-heavy' | 'under-represented' | 'custom';
+  mode: 'balanced' | 'weak' | 'trap-heavy' | 'under-represented' | 'full-set' | 'custom';
+  order?: 'cbt' | 'sequential';
 }
 
 export interface MockResult {

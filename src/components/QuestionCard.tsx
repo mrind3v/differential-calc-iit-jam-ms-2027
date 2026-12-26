@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Calculator,
   CheckCircle2,
@@ -44,6 +44,8 @@ interface QuestionCardProps {
   /** When true (during active Timed Mock), hides instant feedback & solution button */
   examMode?: boolean;
   displayNumber?: number;
+  /** Increment to toggle the NAT virtual calculator via keyboard shortcut */
+  calcToggleSignal?: number;
 }
 
 export const QuestionCard: React.FC<QuestionCardProps> = ({
@@ -64,8 +66,18 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   hasNext = false,
   examMode = false,
   displayNumber,
+  calcToggleSignal,
 }) => {
   const [showCalc, setShowCalc] = useState(false);
+  const lastCalcSignalRef = useRef(calcToggleSignal);
+
+  useEffect(() => {
+    if (calcToggleSignal === lastCalcSignalRef.current) return;
+    lastCalcSignalRef.current = calcToggleSignal;
+    if (problem.format === 'NAT') {
+      setShowCalc((s) => !s);
+    }
+  }, [calcToggleSignal, problem.format]);
 
   const revealed = !examMode && Boolean(attempt);
   const diffClass =
@@ -234,9 +246,11 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               className="btn btn-secondary"
               onClick={() => setShowCalc((s) => !s)}
               aria-expanded={showCalc}
+              title="Toggle Virtual Calculator (V)"
             >
               <Calculator size={15} aria-hidden="true" />
               {showCalc ? 'Hide Calc' : 'Virtual Calc'}
+              <kbd className="kbd-hint">V</kbd>
             </button>
           </div>
           <span className="nat-hint">
@@ -295,12 +309,19 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               className="btn btn-primary"
               disabled={!isResponseAnswered(response)}
               onClick={onCheckAnswer}
+              title="Check Answer (Enter)"
             >
               Check Answer
+              <kbd className="kbd-hint is-primary">↵</kbd>
             </button>
           )}
           {onClearResponse && isResponseAnswered(response) && (
-            <button type="button" className="btn btn-ghost" onClick={onClearResponse}>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={onClearResponse}
+              title="Clear response (X)"
+            >
               <RotateCcw size={15} aria-hidden="true" />
               Clear
             </button>
@@ -309,14 +330,22 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             type="button"
             className={`btn btn-secondary btn-flag ${isFlagged ? 'is-flagged' : ''}`}
             onClick={onToggleFlag}
+            title="Flag / unflag question (F)"
           >
             <Flag size={14} aria-hidden="true" />
             {isFlagged ? 'Flagged' : 'Flag'}
+            <kbd className="kbd-hint">F</kbd>
           </button>
           {!examMode && onOpenSolution && (
-            <button type="button" className="btn btn-secondary" onClick={onOpenSolution}>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={onOpenSolution}
+              title="Open / close Solution Drawer (S)"
+            >
               <Lightbulb size={15} aria-hidden="true" />
               Solution Drawer
+              <kbd className="kbd-hint">S</kbd>
             </button>
           )}
         </div>
@@ -328,9 +357,11 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               className="btn btn-secondary"
               disabled={!hasPrev}
               onClick={onPrev}
+              title="Previous question (P or ←)"
             >
               <ChevronLeft size={16} aria-hidden="true" />
               Prev
+              <kbd className="kbd-hint">P</kbd>
             </button>
           )}
           {onNext && (
@@ -339,8 +370,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               className="btn btn-secondary"
               disabled={!hasNext}
               onClick={onNext}
+              title="Next question (N or →)"
             >
               Next
+              <kbd className="kbd-hint">N</kbd>
               <ChevronRight size={16} aria-hidden="true" />
             </button>
           )}
