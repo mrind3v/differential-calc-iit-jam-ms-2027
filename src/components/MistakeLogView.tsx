@@ -34,9 +34,14 @@ export const MistakeLogView: React.FC<MistakeLogViewProps> = ({
   const [importStatus, setImportStatus] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
 
+  const problemNumberById = useMemo(
+    () => new Map(unit.problems.map((p) => [p.id, p.number])),
+    [unit.problems]
+  );
+
   const unitMistakes = useMemo(
-    () => mistakes.filter((m) => m.unitId === unit.id),
-    [mistakes, unit.id]
+    () => mistakes.filter((m) => m.unitId === unit.id && problemNumberById.has(m.problemId)),
+    [mistakes, unit.id, problemNumberById]
   );
 
   const filtered = useMemo(
@@ -190,7 +195,7 @@ export const MistakeLogView: React.FC<MistakeLogViewProps> = ({
             <tbody>
               {filtered.map((m) => (
                 <tr key={m.id}>
-                  <th>Q{m.problemNumber}</th>
+                  <th>Q{problemNumberById.get(m.problemId) ?? m.problemNumber}</th>
                   <td data-label="Pattern">
                     <span className="badge badge-pattern">{m.patternId}</span>
                   </td>

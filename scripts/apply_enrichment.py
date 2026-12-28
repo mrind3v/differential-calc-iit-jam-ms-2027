@@ -50,8 +50,8 @@ def math_fingerprint(problems):
 
 before_hash = math_fingerprint(dataset["problems"])
 
-# Verify and merge all 26 patterns
-assert len(dataset["patterns"]) == 26
+# Verify and merge all active patterns
+assert len(dataset["patterns"]) > 0
 for pat in dataset["patterns"]:
     pid = pat["id"]
     assert pid in PATTERNS, f"Missing pattern enrichment for {pid}"
@@ -61,21 +61,21 @@ for pat in dataset["patterns"]:
         assert "\n" in val, f"Pattern {pid}.{field} must be multiline"
         pat[field] = val
 
-# Verify and merge all 108 problems
-assert len(dataset["problems"]) == 108
+# Verify and merge all active problems (keyed by original Q number from stable id)
+assert len(dataset["problems"]) > 0
 for prob in dataset["problems"]:
-    num = prob["number"]
-    assert num in q_data, f"Missing enrichment for Q{num}"
-    en = q_data[num]
+    orig_num = int(prob["id"].removeprefix("DC-Q"))
+    assert orig_num in q_data, f"Missing enrichment for {prob['id']} (Q{prob['number']})"
+    en = q_data[orig_num]
     fast = en["fast"].strip()
     std = en["standard"].strip()
     alt = [a.strip() for a in en["alt"]]
     mistake = en["mistake"].strip()
 
-    assert len(fast.splitlines()) >= 3, f"Q{num} fast solution needs >= 3 lines"
-    assert len(std.splitlines()) >= 4, f"Q{num} standard solution needs >= 4 lines"
-    assert 1 <= len(alt) <= 3 and all(alt), f"Q{num} needs 1-3 alternative approaches"
-    assert len(mistake.splitlines()) >= 2, f"Q{num} commonMistake needs >= 2 lines"
+    assert len(fast.splitlines()) >= 3, f"{prob['id']} fast solution needs >= 3 lines"
+    assert len(std.splitlines()) >= 4, f"{prob['id']} standard solution needs >= 4 lines"
+    assert 1 <= len(alt) <= 3 and all(alt), f"{prob['id']} needs 1-3 alternative approaches"
+    assert len(mistake.splitlines()) >= 2, f"{prob['id']} commonMistake needs >= 2 lines"
 
     prob["fastSolution"] = fast
     prob["solution"] = fast  # backward-compatible fallback
@@ -87,6 +87,6 @@ after_hash = math_fingerprint(dataset["problems"])
 assert before_hash == after_hash, "CRITICAL: Immutable math fields changed!"
 
 DATA_PATH.write_text(json.dumps(dataset, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(f"SUCCESS: Enriched 26 patterns and 108 problems in {DATA_PATH}")
+print(f"SUCCESS: Enriched {len(dataset['patterns'])} patterns and {len(dataset['problems'])} problems in {DATA_PATH}")
 print(f"  Math SHA-256 invariance check PASSED: {after_hash[:16]}...")
 print(f"  Total alternative approaches added: {sum(len(p['alternativeApproaches']) for p in dataset['problems'])}")

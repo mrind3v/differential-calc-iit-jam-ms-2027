@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC_MD = ROOT.parent / "Differential_Calculus_JAM_MS_2027_Problem_Set.md"
 OUT_JSON = ROOT / "src" / "data" / "units" / "differential-calculus.json"
 
+# 15 rare / non-PYQ items excluded by user request (removes empty pattern DC-22).
+EXCLUDED_ORIGINAL_NUMBERS = {36, 40, 43, 45, 53, 54, 57, 58, 62, 69, 87, 88, 89, 90, 91}
+
 text = SRC_MD.read_text(encoding="utf-8")
 
 # ---------------------------------------------------------------------------
@@ -247,11 +250,23 @@ for chunk in q_splits:
         "commonMistake": common_mistake,
     })
 
-assert len(problems) == 108, f"Expected 108 problems, got {len(problems)}"
-assert [p["number"] for p in problems] == list(range(1, 109)), "Non-contiguous question numbers"
+assert len(problems) == 108, f"Expected 108 raw problems, got {len(problems)}"
+assert [p["number"] for p in problems] == list(range(1, 109)), "Non-contiguous raw question numbers"
+
+# Filter excluded questions while keeping stable DC-Q<orig> IDs for localStorage compatibility
+problems = [p for p in problems if p["number"] not in EXCLUDED_ORIGINAL_NUMBERS]
+for idx, p in enumerate(problems, 1):
+    p["number"] = idx
+
+active_pids = {p["patternId"] for p in problems}
+patterns = [pat for pat in patterns if pat["id"] in active_pids]
+
+assert len(problems) == 93, f"Expected 93 filtered problems, got {len(problems)}"
+assert [p["number"] for p in problems] == list(range(1, 94)), "Non-contiguous filtered question numbers"
+assert len(patterns) == 25, f"Expected 25 active patterns, got {len(patterns)}"
 
 fmt_counts = {f: sum(1 for p in problems if p["format"] == f) for f in ("MCQ", "MSQ", "NAT")}
-assert fmt_counts == {"MCQ": 46, "MSQ": 28, "NAT": 34}, f"Unexpected format counts: {fmt_counts}"
+assert fmt_counts == {"MCQ": 38, "MSQ": 23, "NAT": 32}, f"Unexpected format counts: {fmt_counts}"
 
 dataset = {
     "id": "differential-calculus",
@@ -259,7 +274,7 @@ dataset = {
     "title": "Differential Calculus",
     "exam": "IIT JAM MS 2027",
     "section": "Section 2 — Differential Calculus of One and Two Real Variables",
-    "description": "108 newly authored [PYQ-Style] problems synthesizing the JAM 2027 MS syllabus, Short Notes v2 (Points 1–61), and 2005–2025 PYQs across 26 patterns.",
+    "description": "93 newly authored [PYQ-Style] problems synthesizing the JAM 2027 MS syllabus, Short Notes v2 (Points 1–61), and 2005–2025 PYQs across 25 patterns.",
     "sourceNote": "98 in-scope PYQs mapped (15 removed ODEs and 3 pure Integral Calculus items separated). PDF Erratum noted on Q114 (mathematically B, printed A).",
     "patterns": patterns,
     "problems": problems,

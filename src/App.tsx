@@ -139,8 +139,8 @@ export function App() {
   }, [currentProblem?.id]);
 
   const unresolvedMistakeCount = useMemo(
-    () => mistakes.filter((m) => m.unitId === activeUnit.id && !m.resolved).length,
-    [mistakes, activeUnit.id]
+    () => mistakes.filter((m) => m.unitId === activeUnit.id && problemMap.has(m.problemId) && !m.resolved).length,
+    [mistakes, activeUnit.id, problemMap]
   );
 
   const upsertMistake = ({
