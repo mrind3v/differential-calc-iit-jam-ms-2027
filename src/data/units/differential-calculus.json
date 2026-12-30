@@ -4,7 +4,7 @@
   "title": "Differential Calculus",
   "exam": "IIT JAM MS 2027",
   "section": "Section 2 — Differential Calculus of One and Two Real Variables",
-  "description": "93 newly authored [PYQ-Style] problems synthesizing the JAM 2027 MS syllabus, Short Notes v2 (Points 1–61), and 2005–2025 PYQs across 25 patterns.",
+  "description": "91 newly authored [PYQ-Style] problems synthesizing the JAM 2027 MS syllabus, Short Notes v2 (Points 1–61), and 2005–2025 PYQs across 25 patterns.",
   "sourceNote": "98 in-scope PYQs mapped (15 removed ODEs and 3 pure Integral Calculus items separated). PDF Erratum noted on Q114 (mathematically B, printed A).",
   "patterns": [
     {
@@ -878,53 +878,8 @@
       ]
     },
     {
-      "id": "DC-Q17",
-      "number": 17,
-      "unitId": "differential-calculus",
-      "patternId": "DC-05",
-      "format": "MSQ",
-      "difficulty": "Exam-Standard",
-      "targetTimeMin": 2.0,
-      "isHybridTwist": false,
-      "marks": 2,
-      "negativeMarks": 0,
-      "statement": "Let $f(x) = \\cos(\\pi x) + \\lfloor x^2 \\rfloor$ and $g(x) = \\sin\\!\\left(\\frac{\\pi x}{3}\\right)$ for $x \\in \\mathbb{R}$. At $x = 3$, which of the following statements is/are TRUE?",
-      "options": [
-        {
-          "key": "A",
-          "text": "$f$ is continuous at $x = 3$."
-        },
-        {
-          "key": "B",
-          "text": "$g$ is continuous at $x = 3$."
-        },
-        {
-          "key": "C",
-          "text": "$f + g$ is continuous at $x = 3$."
-        },
-        {
-          "key": "D",
-          "text": "$f \\cdot g$ is continuous at $x = 3$."
-        }
-      ],
-      "answer": {
-        "type": "MSQ",
-        "correct": [
-          "B",
-          "D"
-        ]
-      },
-      "solution": "- At $x = 3$: $\\cos(\\pi x) \\to -1$, while $\\lfloor x^2 \\rfloor$ jumps from $8$ (LHL) to $9$ (RHL).\n- So $f$ has LHL $= 7$, RHL $= 8$ (**A** false; **C** false since $g$ is continuous).\n- $g(x) = \\sin(\\pi x/3)$ is continuous with $g(3) = 0$ (**B** true), killing the finite jump of $f$ in $f\\cdot g$ (**D** true).\n- Answer: **B, D**.",
-      "commonMistake": "- **What goes wrong:** Assuming the product of a discontinuous function and a continuous function must be discontinuous (skipping **D**).\n- **How to avoid it:** Always compute LHL, RHL, and value for a product — a continuous factor that hits $0$ can kill any finite jump.",
-      "fastSolution": "- At $x = 3$: $\\cos(\\pi x) \\to -1$, while $\\lfloor x^2 \\rfloor$ jumps from $8$ (LHL) to $9$ (RHL).\n- So $f$ has LHL $= 7$, RHL $= 8$ (**A** false; **C** false since $g$ is continuous).\n- $g(x) = \\sin(\\pi x/3)$ is continuous with $g(3) = 0$ (**B** true), killing the finite jump of $f$ in $f\\cdot g$ (**D** true).\n- Answer: **B, D**.",
-      "standardSolution": "1. Evaluate one-sided limits of $f(x) = \\cos(\\pi x) + \\lfloor x^2 \\rfloor$ at $x = 3$:\n   - As $x \\to 3^-$, $x^2 \\to 9^-$, so $\\lfloor x^2 \\rfloor = 8$, giving $\\text{LHL}_f = \\cos(3\\pi) + 8 = -1 + 8 = 7$.\n   - As $x \\to 3^+$, $x^2 \\to 9^+$, so $\\lfloor x^2 \\rfloor = 9$, giving $\\text{RHL}_f = \\cos(3\\pi) + 9 = -1 + 9 = 8$.\n   Since $7 \\neq 8$, $f$ has a jump discontinuity at $x = 3$. (**A** is false.)\n2. $g(x) = \\sin(\\pi x/3)$ is continuous on all of $\\mathbb{R}$, with $g(3) = \\sin\\pi = 0$. (**B** is true.)\n3. For $f + g$: $\\text{LHL} = 7 + 0 = 7 \\neq 8 = 8 + 0 = \\text{RHL}$, so $f + g$ is discontinuous at $3$. (**C** is false.)\n4. For $f \\cdot g$: $\\text{LHL} = 7 \\cdot 0 = 0$, $\\text{RHL} = 8 \\cdot 0 = 0$, and $f(3)g(3) = 8 \\cdot 0 = 0$. All three match, so $f \\cdot g$ is continuous at $3$. (**D** is true.)",
-      "alternativeApproaches": [
-        "**Squeeze check on (D):** Near $x = 3$, $|f(x)| \\le 10$ is bounded while $|g(x)| \\to 0$, so $|f(x)g(x)| \\le 10|g(x)| \\to 0 = f(3)g(3)$."
-      ]
-    },
-    {
       "id": "DC-Q18",
-      "number": 18,
+      "number": 17,
       "unitId": "differential-calculus",
       "patternId": "DC-05",
       "format": "MCQ",
@@ -966,7 +921,7 @@
     },
     {
       "id": "DC-Q19",
-      "number": 19,
+      "number": 18,
       "unitId": "differential-calculus",
       "patternId": "DC-05",
       "format": "MSQ",
@@ -1011,7 +966,7 @@
     },
     {
       "id": "DC-Q20",
-      "number": 20,
+      "number": 19,
       "unitId": "differential-calculus",
       "patternId": "DC-05",
       "format": "NAT",
@@ -1040,7 +995,7 @@
     },
     {
       "id": "DC-Q21",
-      "number": 21,
+      "number": 20,
       "unitId": "differential-calculus",
       "patternId": "DC-06",
       "format": "NAT",
@@ -1069,7 +1024,7 @@
     },
     {
       "id": "DC-Q22",
-      "number": 22,
+      "number": 21,
       "unitId": "differential-calculus",
       "patternId": "DC-06",
       "format": "MCQ",
@@ -1111,7 +1066,7 @@
     },
     {
       "id": "DC-Q23",
-      "number": 23,
+      "number": 22,
       "unitId": "differential-calculus",
       "patternId": "DC-06",
       "format": "MCQ",
@@ -1153,7 +1108,7 @@
     },
     {
       "id": "DC-Q24",
-      "number": 24,
+      "number": 23,
       "unitId": "differential-calculus",
       "patternId": "DC-06",
       "format": "MSQ",
@@ -1199,7 +1154,7 @@
     },
     {
       "id": "DC-Q25",
-      "number": 25,
+      "number": 24,
       "unitId": "differential-calculus",
       "patternId": "DC-07",
       "format": "MSQ",
@@ -1245,7 +1200,7 @@
     },
     {
       "id": "DC-Q26",
-      "number": 26,
+      "number": 25,
       "unitId": "differential-calculus",
       "patternId": "DC-07",
       "format": "MSQ",
@@ -1291,7 +1246,7 @@
     },
     {
       "id": "DC-Q27",
-      "number": 27,
+      "number": 26,
       "unitId": "differential-calculus",
       "patternId": "DC-07",
       "format": "MCQ",
@@ -1333,7 +1288,7 @@
     },
     {
       "id": "DC-Q28",
-      "number": 28,
+      "number": 27,
       "unitId": "differential-calculus",
       "patternId": "DC-07",
       "format": "MCQ",
@@ -1375,7 +1330,7 @@
     },
     {
       "id": "DC-Q29",
-      "number": 29,
+      "number": 28,
       "unitId": "differential-calculus",
       "patternId": "DC-08",
       "format": "MCQ",
@@ -1417,7 +1372,7 @@
     },
     {
       "id": "DC-Q30",
-      "number": 30,
+      "number": 29,
       "unitId": "differential-calculus",
       "patternId": "DC-08",
       "format": "NAT",
@@ -1446,7 +1401,7 @@
     },
     {
       "id": "DC-Q31",
-      "number": 31,
+      "number": 30,
       "unitId": "differential-calculus",
       "patternId": "DC-08",
       "format": "MCQ",
@@ -1488,7 +1443,7 @@
     },
     {
       "id": "DC-Q32",
-      "number": 32,
+      "number": 31,
       "unitId": "differential-calculus",
       "patternId": "DC-08",
       "format": "MSQ",
@@ -1534,7 +1489,7 @@
     },
     {
       "id": "DC-Q33",
-      "number": 33,
+      "number": 32,
       "unitId": "differential-calculus",
       "patternId": "DC-08",
       "format": "MSQ",
@@ -1579,7 +1534,7 @@
     },
     {
       "id": "DC-Q34",
-      "number": 34,
+      "number": 33,
       "unitId": "differential-calculus",
       "patternId": "DC-09",
       "format": "NAT",
@@ -1608,7 +1563,7 @@
     },
     {
       "id": "DC-Q35",
-      "number": 35,
+      "number": 34,
       "unitId": "differential-calculus",
       "patternId": "DC-09",
       "format": "MCQ",
@@ -1650,7 +1605,7 @@
     },
     {
       "id": "DC-Q37",
-      "number": 36,
+      "number": 35,
       "unitId": "differential-calculus",
       "patternId": "DC-09",
       "format": "NAT",
@@ -1679,7 +1634,7 @@
     },
     {
       "id": "DC-Q38",
-      "number": 37,
+      "number": 36,
       "unitId": "differential-calculus",
       "patternId": "DC-09",
       "format": "MSQ",
@@ -1725,7 +1680,7 @@
     },
     {
       "id": "DC-Q39",
-      "number": 38,
+      "number": 37,
       "unitId": "differential-calculus",
       "patternId": "DC-10",
       "format": "MSQ",
@@ -1771,7 +1726,7 @@
     },
     {
       "id": "DC-Q41",
-      "number": 39,
+      "number": 38,
       "unitId": "differential-calculus",
       "patternId": "DC-10",
       "format": "MCQ",
@@ -1813,7 +1768,7 @@
     },
     {
       "id": "DC-Q42",
-      "number": 40,
+      "number": 39,
       "unitId": "differential-calculus",
       "patternId": "DC-10",
       "format": "NAT",
@@ -1842,7 +1797,7 @@
     },
     {
       "id": "DC-Q44",
-      "number": 41,
+      "number": 40,
       "unitId": "differential-calculus",
       "patternId": "DC-11",
       "format": "NAT",
@@ -1871,7 +1826,7 @@
     },
     {
       "id": "DC-Q46",
-      "number": 42,
+      "number": 41,
       "unitId": "differential-calculus",
       "patternId": "DC-11",
       "format": "MCQ",
@@ -1913,7 +1868,7 @@
     },
     {
       "id": "DC-Q47",
-      "number": 43,
+      "number": 42,
       "unitId": "differential-calculus",
       "patternId": "DC-12",
       "format": "NAT",
@@ -1942,7 +1897,7 @@
     },
     {
       "id": "DC-Q48",
-      "number": 44,
+      "number": 43,
       "unitId": "differential-calculus",
       "patternId": "DC-12",
       "format": "MCQ",
@@ -1984,7 +1939,7 @@
     },
     {
       "id": "DC-Q49",
-      "number": 45,
+      "number": 44,
       "unitId": "differential-calculus",
       "patternId": "DC-12",
       "format": "MSQ",
@@ -2030,7 +1985,7 @@
     },
     {
       "id": "DC-Q50",
-      "number": 46,
+      "number": 45,
       "unitId": "differential-calculus",
       "patternId": "DC-12",
       "format": "MCQ",
@@ -2072,7 +2027,7 @@
     },
     {
       "id": "DC-Q51",
-      "number": 47,
+      "number": 46,
       "unitId": "differential-calculus",
       "patternId": "DC-13",
       "format": "NAT",
@@ -2101,7 +2056,7 @@
     },
     {
       "id": "DC-Q52",
-      "number": 48,
+      "number": 47,
       "unitId": "differential-calculus",
       "patternId": "DC-13",
       "format": "MCQ",
@@ -2143,7 +2098,7 @@
     },
     {
       "id": "DC-Q55",
-      "number": 49,
+      "number": 48,
       "unitId": "differential-calculus",
       "patternId": "DC-14",
       "format": "NAT",
@@ -2172,7 +2127,7 @@
     },
     {
       "id": "DC-Q56",
-      "number": 50,
+      "number": 49,
       "unitId": "differential-calculus",
       "patternId": "DC-14",
       "format": "NAT",
@@ -2201,7 +2156,7 @@
     },
     {
       "id": "DC-Q59",
-      "number": 51,
+      "number": 50,
       "unitId": "differential-calculus",
       "patternId": "DC-15",
       "format": "MCQ",
@@ -2243,7 +2198,7 @@
     },
     {
       "id": "DC-Q60",
-      "number": 52,
+      "number": 51,
       "unitId": "differential-calculus",
       "patternId": "DC-15",
       "format": "MSQ",
@@ -2288,7 +2243,7 @@
     },
     {
       "id": "DC-Q61",
-      "number": 53,
+      "number": 52,
       "unitId": "differential-calculus",
       "patternId": "DC-15",
       "format": "NAT",
@@ -2317,7 +2272,7 @@
     },
     {
       "id": "DC-Q63",
-      "number": 54,
+      "number": 53,
       "unitId": "differential-calculus",
       "patternId": "DC-16",
       "format": "NAT",
@@ -2346,7 +2301,7 @@
     },
     {
       "id": "DC-Q64",
-      "number": 55,
+      "number": 54,
       "unitId": "differential-calculus",
       "patternId": "DC-16",
       "format": "NAT",
@@ -2375,7 +2330,7 @@
     },
     {
       "id": "DC-Q65",
-      "number": 56,
+      "number": 55,
       "unitId": "differential-calculus",
       "patternId": "DC-16",
       "format": "MCQ",
@@ -2417,7 +2372,7 @@
     },
     {
       "id": "DC-Q66",
-      "number": 57,
+      "number": 56,
       "unitId": "differential-calculus",
       "patternId": "DC-16",
       "format": "MCQ",
@@ -2459,7 +2414,7 @@
     },
     {
       "id": "DC-Q67",
-      "number": 58,
+      "number": 57,
       "unitId": "differential-calculus",
       "patternId": "DC-17",
       "format": "NAT",
@@ -2488,7 +2443,7 @@
     },
     {
       "id": "DC-Q68",
-      "number": 59,
+      "number": 58,
       "unitId": "differential-calculus",
       "patternId": "DC-17",
       "format": "MCQ",
@@ -2530,7 +2485,7 @@
     },
     {
       "id": "DC-Q70",
-      "number": 60,
+      "number": 59,
       "unitId": "differential-calculus",
       "patternId": "DC-17",
       "format": "MCQ",
@@ -2572,7 +2527,7 @@
     },
     {
       "id": "DC-Q71",
-      "number": 61,
+      "number": 60,
       "unitId": "differential-calculus",
       "patternId": "DC-18",
       "format": "MCQ",
@@ -2614,7 +2569,7 @@
     },
     {
       "id": "DC-Q72",
-      "number": 62,
+      "number": 61,
       "unitId": "differential-calculus",
       "patternId": "DC-18",
       "format": "NAT",
@@ -2643,7 +2598,7 @@
     },
     {
       "id": "DC-Q73",
-      "number": 63,
+      "number": 62,
       "unitId": "differential-calculus",
       "patternId": "DC-18",
       "format": "MSQ",
@@ -2689,7 +2644,7 @@
     },
     {
       "id": "DC-Q74",
-      "number": 64,
+      "number": 63,
       "unitId": "differential-calculus",
       "patternId": "DC-18",
       "format": "MCQ",
@@ -2731,7 +2686,7 @@
     },
     {
       "id": "DC-Q75",
-      "number": 65,
+      "number": 64,
       "unitId": "differential-calculus",
       "patternId": "DC-19",
       "format": "MCQ",
@@ -2773,7 +2728,7 @@
     },
     {
       "id": "DC-Q76",
-      "number": 66,
+      "number": 65,
       "unitId": "differential-calculus",
       "patternId": "DC-19",
       "format": "MCQ",
@@ -2815,7 +2770,7 @@
     },
     {
       "id": "DC-Q77",
-      "number": 67,
+      "number": 66,
       "unitId": "differential-calculus",
       "patternId": "DC-19",
       "format": "MSQ",
@@ -2861,7 +2816,7 @@
     },
     {
       "id": "DC-Q78",
-      "number": 68,
+      "number": 67,
       "unitId": "differential-calculus",
       "patternId": "DC-19",
       "format": "NAT",
@@ -2890,7 +2845,7 @@
     },
     {
       "id": "DC-Q79",
-      "number": 69,
+      "number": 68,
       "unitId": "differential-calculus",
       "patternId": "DC-20",
       "format": "MSQ",
@@ -2936,7 +2891,7 @@
     },
     {
       "id": "DC-Q80",
-      "number": 70,
+      "number": 69,
       "unitId": "differential-calculus",
       "patternId": "DC-20",
       "format": "MCQ",
@@ -2978,7 +2933,7 @@
     },
     {
       "id": "DC-Q81",
-      "number": 71,
+      "number": 70,
       "unitId": "differential-calculus",
       "patternId": "DC-20",
       "format": "MCQ",
@@ -3020,7 +2975,7 @@
     },
     {
       "id": "DC-Q82",
-      "number": 72,
+      "number": 71,
       "unitId": "differential-calculus",
       "patternId": "DC-20",
       "format": "NAT",
@@ -3049,7 +3004,7 @@
     },
     {
       "id": "DC-Q83",
-      "number": 73,
+      "number": 72,
       "unitId": "differential-calculus",
       "patternId": "DC-20",
       "format": "MSQ",
@@ -3094,7 +3049,7 @@
     },
     {
       "id": "DC-Q84",
-      "number": 74,
+      "number": 73,
       "unitId": "differential-calculus",
       "patternId": "DC-21",
       "format": "NAT",
@@ -3123,7 +3078,7 @@
     },
     {
       "id": "DC-Q85",
-      "number": 75,
+      "number": 74,
       "unitId": "differential-calculus",
       "patternId": "DC-21",
       "format": "MCQ",
@@ -3165,7 +3120,7 @@
     },
     {
       "id": "DC-Q86",
-      "number": 76,
+      "number": 75,
       "unitId": "differential-calculus",
       "patternId": "DC-21",
       "format": "MSQ",
@@ -3210,7 +3165,7 @@
     },
     {
       "id": "DC-Q92",
-      "number": 77,
+      "number": 76,
       "unitId": "differential-calculus",
       "patternId": "DC-23",
       "format": "MCQ",
@@ -3252,7 +3207,7 @@
     },
     {
       "id": "DC-Q93",
-      "number": 78,
+      "number": 77,
       "unitId": "differential-calculus",
       "patternId": "DC-23",
       "format": "MSQ",
@@ -3299,7 +3254,7 @@
     },
     {
       "id": "DC-Q94",
-      "number": 79,
+      "number": 78,
       "unitId": "differential-calculus",
       "patternId": "DC-23",
       "format": "MCQ",
@@ -3341,7 +3296,7 @@
     },
     {
       "id": "DC-Q95",
-      "number": 80,
+      "number": 79,
       "unitId": "differential-calculus",
       "patternId": "DC-23",
       "format": "NAT",
@@ -3370,7 +3325,7 @@
     },
     {
       "id": "DC-Q96",
-      "number": 81,
+      "number": 80,
       "unitId": "differential-calculus",
       "patternId": "DC-24",
       "format": "MCQ",
@@ -3412,7 +3367,7 @@
     },
     {
       "id": "DC-Q97",
-      "number": 82,
+      "number": 81,
       "unitId": "differential-calculus",
       "patternId": "DC-24",
       "format": "MCQ",
@@ -3454,7 +3409,7 @@
     },
     {
       "id": "DC-Q98",
-      "number": 83,
+      "number": 82,
       "unitId": "differential-calculus",
       "patternId": "DC-24",
       "format": "MSQ",
@@ -3499,37 +3454,8 @@
       ]
     },
     {
-      "id": "DC-Q99",
-      "number": 84,
-      "unitId": "differential-calculus",
-      "patternId": "DC-24",
-      "format": "NAT",
-      "difficulty": "Exam-Standard",
-      "targetTimeMin": 2.0,
-      "isHybridTwist": false,
-      "marks": 2,
-      "negativeMarks": 0,
-      "statement": "Let $f(x, y) = x^2 + 4xy + 4y^2 - 6x - 12y + 14$ for $(x, y) \\in \\mathbb{R}^2$. Note that $f$ has an entire line of critical points. The global minimum value of $f$ on $\\mathbb{R}^2$ is ______ (exact integer).",
-      "options": [],
-      "answer": {
-        "type": "NAT",
-        "display": "5",
-        "exact": 5.0,
-        "min": 5.0,
-        "max": 5.0,
-        "roundingNote": "exact integer"
-      },
-      "solution": "1. Group the quadratic terms as a perfect square: $x^2 + 4xy + 4y^2 = (x + 2y)^2$.\n2. Complete the square in $u = x + 2y$:\n   $$f(x, y) = u^2 - 6u + 14 = (u - 3)^2 + 5 = (x + 2y - 3)^2 + 5.$$\n3. Minimum occurs along the entire line $x + 2y = 3$, with global min value $\\mathbf{5}$.",
-      "commonMistake": "- **What goes wrong:** Arithmetic error when completing the square (writing $14 - 3 = 11$ instead of $14 - 9 = 5$).\n- **How to avoid it:** Always pick a concrete point on the line (like $(3, 0)$) and substitute it directly into the original $f(x, y)$ to cross-check!",
-      "fastSolution": "1. Group the quadratic terms as a perfect square: $x^2 + 4xy + 4y^2 = (x + 2y)^2$.\n2. Complete the square in $u = x + 2y$:\n   $$f(x, y) = u^2 - 6u + 14 = (u - 3)^2 + 5 = (x + 2y - 3)^2 + 5.$$\n3. Minimum occurs along the entire line $x + 2y = 3$, with global min value $\\mathbf{5}$.",
-      "standardSolution": "1. Compute the critical-point equations:\n   $$f_x = 2x + 4y - 6 = 0, \\qquad f_y = 4x + 8y - 12 = 0.$$\n   Notice the second equation is exact twice the first, so every point on the line $x + 2y = 3$ is a critical point (and $rt - s^2 = 2(8) - 4^2 = 0$).\n2. Set $u = x + 2y$. Then $x^2 + 4xy + 4y^2 = u^2$ and $-6x - 12y = -6u$.\n3. Substitute and complete the square in $u$:\n   $$f(x, y) = u^2 - 6u + 14 = (u - 3)^2 - 9 + 14 = (x + 2y - 3)^2 + 5.$$\n4. Since $(x + 2y - 3)^2 \\ge 0$ everywhere with equality on $x + 2y = 3$, the global minimum value is $5$.",
-      "alternativeApproaches": [
-        "**Substitute any point on the CP line:** Plug $(x, y) = (3, 0)$ into $f$: $9 + 0 + 0 - 18 - 0 + 14 = 5$! (Just verify $f_{xx} = 2 > 0$ so it's a min, not a max.)"
-      ]
-    },
-    {
       "id": "DC-Q100",
-      "number": 85,
+      "number": 83,
       "unitId": "differential-calculus",
       "patternId": "DC-25",
       "format": "NAT",
@@ -3558,7 +3484,7 @@
     },
     {
       "id": "DC-Q101",
-      "number": 86,
+      "number": 84,
       "unitId": "differential-calculus",
       "patternId": "DC-25",
       "format": "MCQ",
@@ -3600,7 +3526,7 @@
     },
     {
       "id": "DC-Q102",
-      "number": 87,
+      "number": 85,
       "unitId": "differential-calculus",
       "patternId": "DC-25",
       "format": "NAT",
@@ -3629,7 +3555,7 @@
     },
     {
       "id": "DC-Q103",
-      "number": 88,
+      "number": 86,
       "unitId": "differential-calculus",
       "patternId": "DC-25",
       "format": "MSQ",
@@ -3675,7 +3601,7 @@
     },
     {
       "id": "DC-Q104",
-      "number": 89,
+      "number": 87,
       "unitId": "differential-calculus",
       "patternId": "DC-26",
       "format": "MSQ",
@@ -3720,7 +3646,7 @@
     },
     {
       "id": "DC-Q105",
-      "number": 90,
+      "number": 88,
       "unitId": "differential-calculus",
       "patternId": "DC-26",
       "format": "NAT",
@@ -3749,7 +3675,7 @@
     },
     {
       "id": "DC-Q106",
-      "number": 91,
+      "number": 89,
       "unitId": "differential-calculus",
       "patternId": "DC-26",
       "format": "MSQ",
@@ -3795,7 +3721,7 @@
     },
     {
       "id": "DC-Q107",
-      "number": 92,
+      "number": 90,
       "unitId": "differential-calculus",
       "patternId": "DC-26",
       "format": "NAT",
@@ -3824,7 +3750,7 @@
     },
     {
       "id": "DC-Q108",
-      "number": 93,
+      "number": 91,
       "unitId": "differential-calculus",
       "patternId": "DC-26",
       "format": "MCQ",
