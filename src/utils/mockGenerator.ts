@@ -44,7 +44,7 @@ export const MOCK_PRESETS: MockPreset[] = [
   {
     id: 'full-60',
     label: 'Full Marathon (60 Q)',
-    subtitle: 'Full JAM length simulation across all unit patterns · 120 min',
+    subtitle: 'Full JAM length simulation across all 26 patterns · 120 min',
     questionCount: 60,
     durationMin: 120,
     mode: 'balanced',

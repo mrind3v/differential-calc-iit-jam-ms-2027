@@ -1,22 +1,22 @@
 # IIT JAM MS 2027 — Differential Calculus Interactive Trainer
 
-An interactive, multi-unit-ready practice & timed CBT mock web app built around the **93-question Differential Calculus problem set** (`38 MCQ · 23 MSQ · 32 NAT`) synthesized from the official JAM 2027 Mathematical Statistics syllabus, Short Notes v2 (Points 1–61), and 2005–2025 PYQs.
+An interactive, multi-unit-ready practice & timed CBT mock web app built around the **108-question Differential Calculus problem set** (`46 MCQ · 28 MSQ · 34 NAT`) synthesized from the official JAM 2027 Mathematical Statistics syllabus, Short Notes v2 (Points 1–61), and 2005–2025 PYQs.
 
 - **Live App:** https://mrind3v.github.io/differential-calc-iit-jam-ms-2027/
 - **Repository:** https://github.com/mrind3v/differential-calc-iit-jam-ms-2027
 
 ## Features
 
-- **Offline-bundled KaTeX rendering** across all 93 problem statements, options, multiline solutions, `"Spot It Fast"` cues, and trap notes (6,216 expressions verified with 0 parse errors).
+- **Offline-bundled KaTeX rendering** across all 108 problem statements, options, multiline solutions, `"Spot It Fast"` cues, and trap notes (7,115 expressions verified with 0 parse errors).
 - **All three JAM MS formats:**
   - **MCQ** (single-select radios, toggleable JAM negative marking: `-1/3` on 1M, `-2/3` on 2M)
   - **MSQ** (multi-select checkboxes, exact-set grading, no negative marking)
   - **NAT** (numeric input with exact or JAM-style rounding tolerance + built-in scientific **Virtual Calculator**)
-- **Smart Filters & Palette:** Filter by Pattern (`DC-01`–`DC-26`, excluding `DC-22`), Format, Difficulty (`Core`, `Exam-Standard`, `Trap-Heavy`), Status (`Unattempted`, `Correct`, `Incorrect`, `Flagged`), `[Hybrid/Twist]`, `★ Under-represented Syllabus Gaps`, or keyword search.
-- **Timed CBT Mock Simulator:** Featured **Full Problem Set Test (93 Q · 205 min default, configurable pace & JAM CBT vs sequential order)** covering the entire bank, plus Mini Drill (15Q/30m), Unit Mock (30Q/60m), Trap-Heavy Gauntlet (20Q/45m), Syllabus Gaps Mock (20Q/40m), Weak-Pattern Queue (up to 15Q/30m), and Full Marathon (60Q/120m).
+- **Smart Filters & Palette:** Filter by Pattern (`DC-01`–`DC-26`), Format, Difficulty (`Core`, `Exam-Standard`, `Trap-Heavy`), Status (`Unattempted`, `Correct`, `Incorrect`, `Flagged`), `[Hybrid/Twist]`, `★ Under-represented Syllabus Gaps`, or keyword search.
+- **Timed CBT Mock Simulator:** Featured **Full Problem Set Test (108 Q · 240 min default, configurable pace & JAM CBT vs sequential order)** covering the entire bank, plus Mini Drill (15Q/30m), Unit Mock (30Q/60m), Trap-Heavy Gauntlet (20Q/45m), Syllabus Gaps Mock (20Q/40m), Weak-Pattern Queue (up to 15Q/30m), and Full Marathon (60Q/120m).
 - **Keyboard Shortcuts (`?` modal):** Fast hands-on-keyboard navigation and answering — `N`/`→` (next), `P`/`←` (prev), `A`–`D` or `1`–`4` (select MCQ / toggle MSQ), `Enter` (submit in Practice), `S` (toggle Solution Drawer), `F` (flag), `X` (clear), `V` (Virtual Calc on NAT), `Esc` (close dialog). Automatically paused while typing in text/NAT inputs.
 - **3-Tier Solution & Revision Drawer (`<dialog>`):** Official answer/tolerance, readable multiline **Fast Exam-Hall Solution**, expandable **Standard Step-by-Step Solution**, brief **Other In-Syllabus Approaches**, multiline **Common Mistake** & **Pattern Traps**, `"Spot It Fast"` cue, mapped PYQs, and quick-add to the Mistake Log.
-- **Pattern Audit Tab:** All 25 active archetypes (`DC-01`–`DC-26`, excluding `DC-22`) with expanded multiline exam-hall triggers, Short Notes v2 shortcuts, trap checklists, syllabus-gap filters (`★ Syllabus Gaps (6)`), keyword search, live accuracy pills, and one-click practice links.
+- **Pattern Audit Tab:** All 26 archetypes (`DC-01`–`DC-26`) with expanded multiline exam-hall triggers, Short Notes v2 shortcuts, trap checklists, syllabus-gap filters (`★ Syllabus Gaps (7)`), keyword search, live accuracy pills, and one-click practice links.
 - **Analytics & Weak-Pattern Queue:** Overall JAM marks, format breakdown, sortable responsive pattern-accuracy table, and one-click Weak-Pattern Drill.
 - **Persistent Mistake Log:** Auto-logs missed attempts in `localStorage` with KaTeX/Markdown-rendered notes, supports category tags, notes, resolve toggles, **CSV & JSON export**, and **JSON import**.
 - **Light / Dark / System Theme:** Follows OS preference by default with FOUC-free manual override.
