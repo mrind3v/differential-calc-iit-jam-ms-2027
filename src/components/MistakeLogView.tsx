@@ -34,9 +34,14 @@ export const MistakeLogView: React.FC<MistakeLogViewProps> = ({
   const [importStatus, setImportStatus] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
 
+  const activeProblemIds = useMemo(
+    () => new Set(unit.problems.map((p) => p.id)),
+    [unit.problems]
+  );
+
   const unitMistakes = useMemo(
-    () => mistakes.filter((m) => m.unitId === unit.id),
-    [mistakes, unit.id]
+    () => mistakes.filter((m) => m.unitId === unit.id && activeProblemIds.has(m.problemId)),
+    [mistakes, unit.id, activeProblemIds]
   );
 
   const filtered = useMemo(

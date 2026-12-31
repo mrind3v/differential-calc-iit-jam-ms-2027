@@ -44,7 +44,7 @@ export const MOCK_PRESETS: MockPreset[] = [
   {
     id: 'full-60',
     label: 'Full Marathon (60 Q)',
-    subtitle: 'Full JAM length simulation across all 26 patterns · 120 min',
+    subtitle: 'Full JAM length simulation across all active patterns · 120 min',
     questionCount: 60,
     durationMin: 120,
     mode: 'balanced',
@@ -96,10 +96,12 @@ export function buildFullSetPreset(
   const hrs = Math.floor(mins / 60);
   const rem = mins % 60;
   const durLabel = hrs > 0 ? `${hrs}h ${String(rem).padStart(2, '0')}m` : `${mins}m`;
+  const firstNum = unit.problems[0]?.number ?? 1;
+  const lastNum = unit.problems[unit.problems.length - 1]?.number ?? count;
   return {
     id: 'full-set-all',
     label: `Full Problem Set (${count} Q)`,
-    subtitle: `Every question in ${unit.title} · ${durLabel} · ${order === 'cbt' ? 'MCQ → MSQ → NAT' : 'Q1 → Q' + count}`,
+    subtitle: `Every question in ${unit.title} · ${durLabel} · ${order === 'cbt' ? 'MCQ → MSQ → NAT' : `Q${firstNum} → Q${lastNum}`}`,
     questionCount: count,
     durationMin: mins,
     mode: 'full-set',

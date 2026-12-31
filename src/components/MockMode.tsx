@@ -331,7 +331,9 @@ export const MockMode: React.FC<MockModeProps> = ({
                 onChange={(e) => setFullSetOrder(e.target.value as 'cbt' | 'sequential')}
               >
                 <option value="cbt">JAM CBT (MCQ → MSQ → NAT)</option>
-                <option value="sequential">Sequential (Q1 → Q{totalCount})</option>
+                <option value="sequential">
+                  Sequential (Q{unit.problems[0]?.number ?? 1} → Q{unit.problems[unit.problems.length - 1]?.number ?? totalCount})
+                </option>
               </select>
             </label>
 
