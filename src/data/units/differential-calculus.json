@@ -4,7 +4,7 @@
   "title": "Differential Calculus",
   "exam": "IIT JAM MS 2027",
   "section": "Section 2 — Differential Calculus of One and Two Real Variables",
-  "description": "91 newly authored [PYQ-Style] problems synthesizing the JAM 2027 MS syllabus, Short Notes v2 (Points 1–61), and 2005–2025 PYQs across 25 patterns.",
+  "description": "108 newly authored [PYQ-Style] problems synthesizing the JAM 2027 MS syllabus, Short Notes v2 (Points 1–61), and 2005–2025 PYQs across 26 patterns.",
   "sourceNote": "98 in-scope PYQs mapped (15 removed ODEs and 3 pure Integral Calculus items separated). PDF Erratum noted on Q114 (mathematically B, printed A).",
   "patterns": [
     {
@@ -237,6 +237,17 @@
       "notesShortcut": "- **Notes Pt 52 (Explicit limit definitions):**\n  - $f_{xy}(0,0) = \\frac{\\partial}{\\partial x}\\!\\left(\\frac{\\partial f}{\\partial y}\\right)\\Big|_{(0,0)} = \\lim_{h\\to 0} \\frac{f_y(h,0) - f_y(0,0)}{h}$.\n  - $f_{yx}(0,0) = \\frac{\\partial}{\\partial y}\\!\\left(\\frac{\\partial f}{\\partial x}\\right)\\Big|_{(0,0)} = \\lim_{k\\to 0} \\frac{f_x(0,k) - f_x(0,0)}{k}$.\n- **Quick check for $\\frac{xy(ax^2+by^2)}{x^2+y^2}$:** $f_y(x,0) = ax \\implies f_{xy}(0,0) = a$; $f_x(0,y) = by \\implies f_{yx}(0,0) = b$. They agree iff $a = b$.",
       "spotItFast": "- Piecewise rational $\\frac{xy(ax^2 - by^2)}{x^2 + y^2}$ or $x^2\\tan^{-1}(y/x) - y^2\\tan^{-1}(x/y)$ asking for $f_{xy}(0,0)$ and $f_{yx}(0,0)$.\n- MSQs asking when Clairaut / Schwarz's theorem ($f_{xy} = f_{yx}$) applies.\n- *Syllabus Gap ★ (0 PYQs in 2005–2025 PDF; covered in Notes Pt 52).*",
       "primaryTraps": "- **Blindly assuming $f_{xy} = f_{yx}$:** Equality requires **continuity** of the mixed partials in a neighborhood (Schwarz/Clairaut), not merely existence at $(0,0)$ or degree-2 homogeneity.\n- **Swapping differentiation order:** Using the wrong order flips the sign of $f_{xy}(0,0) - f_{yx}(0,0)$ (e.g., $-5$ instead of $5$).\n- **Differentiating before setting the other variable to $0$:** Always simplify the slice $f_y(x, 0) = \\lim_{k\\to 0} f(x,k)/k$ for fixed $x \\neq 0$ first."
+    },
+    {
+      "id": "DC-22",
+      "title": "Total Differential, Multivariable Chain Rule, Implicit Diff. & Euler's Theorem",
+      "pyqRefs": "Q49",
+      "syllabusStatus": "UNDER-REPRESENTED GAP",
+      "underRepresented": true,
+      "notesRefs": "Pts 50, 54, 55",
+      "notesShortcut": "- **Notes Pt 55 (Euler's theorem):** If $f$ is homogeneous of degree $n$:\n  - $xf_x + yf_y = nf$\n  - $x^2 f_{xx} + 2xy f_{xy} + y^2 f_{yy} = n(n-1)f$.\n- **Composite Euler:** For $u = g^{-1}(f)$, apply Euler to $f = g(u)$ and use $f_x = g'(u)u_x \\implies xu_x + yu_y = \\frac{n g(u)}{g'(u)}$.\n- **Notes Pt 54 (2D integral chain rule):** Define $H(a,b) = \\int_0^b\\int_0^a f$, then $h'(x) = H_a u'(x) + H_b v'(x)$.\n- **Implicit diff.:** $\\frac{dy}{dx} = -\\frac{F_x}{F_y}$ ($F_y \\neq 0$), then $y(x_0 + dx) \\approx y_0 + y'(x_0)\\,dx$.",
+      "spotItFast": "- Expressions asking directly for $xf_x + yf_y$ or $x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy}$ (especially with $u = \\sin^{-1}(\\cdot)$ or $\\log(\\cdot)$).\n- Double integrals with variable functions of $x$ in **both** upper limits: $h(x) = \\int_0^{v(x)}\\int_0^{u(x)} f(s,t)\\,ds\\,dt$.\n- Implicit curve $F(x,y) = 0$ asking for linear approximation $y(x_0 + \\Delta x)$.\n- *Syllabus Gap ★ (0 direct Euler PYQs in 2005–2025 PDF).*",
+      "primaryTraps": "- **Applying Euler directly to $u = \\sin^{-1}(f)$:** $u$ itself is not homogeneous — apply Euler to $\\sin u = f$ instead!\n- **Forgetting $n(n-1)$ vs $n^2$:** Second-order Euler uses $n(n-1)u$, not $n^2 u$.\n- **Missing chain factor or minus sign:** Dropping $v'(x) = 2x$ in $\\int_0^{x^2}$ or dropping the minus sign in $-F_x/F_y$."
     },
     {
       "id": "DC-23",
@@ -878,8 +889,53 @@
       ]
     },
     {
-      "id": "DC-Q18",
+      "id": "DC-Q17",
       "number": 17,
+      "unitId": "differential-calculus",
+      "patternId": "DC-05",
+      "format": "MSQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f(x) = \\cos(\\pi x) + \\lfloor x^2 \\rfloor$ and $g(x) = \\sin\\!\\left(\\frac{\\pi x}{3}\\right)$ for $x \\in \\mathbb{R}$. At $x = 3$, which of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f$ is continuous at $x = 3$."
+        },
+        {
+          "key": "B",
+          "text": "$g$ is continuous at $x = 3$."
+        },
+        {
+          "key": "C",
+          "text": "$f + g$ is continuous at $x = 3$."
+        },
+        {
+          "key": "D",
+          "text": "$f \\cdot g$ is continuous at $x = 3$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "B",
+          "D"
+        ]
+      },
+      "solution": "- At $x = 3$: $\\cos(\\pi x) \\to -1$, while $\\lfloor x^2 \\rfloor$ jumps from $8$ (LHL) to $9$ (RHL).\n- So $f$ has LHL $= 7$, RHL $= 8$ (**A** false; **C** false since $g$ is continuous).\n- $g(x) = \\sin(\\pi x/3)$ is continuous with $g(3) = 0$ (**B** true), killing the finite jump of $f$ in $f\\cdot g$ (**D** true).\n- Answer: **B, D**.",
+      "commonMistake": "- **What goes wrong:** Assuming the product of a discontinuous function and a continuous function must be discontinuous (skipping **D**).\n- **How to avoid it:** Always compute LHL, RHL, and value for a product — a continuous factor that hits $0$ can kill any finite jump.",
+      "fastSolution": "- At $x = 3$: $\\cos(\\pi x) \\to -1$, while $\\lfloor x^2 \\rfloor$ jumps from $8$ (LHL) to $9$ (RHL).\n- So $f$ has LHL $= 7$, RHL $= 8$ (**A** false; **C** false since $g$ is continuous).\n- $g(x) = \\sin(\\pi x/3)$ is continuous with $g(3) = 0$ (**B** true), killing the finite jump of $f$ in $f\\cdot g$ (**D** true).\n- Answer: **B, D**.",
+      "standardSolution": "1. Evaluate one-sided limits of $f(x) = \\cos(\\pi x) + \\lfloor x^2 \\rfloor$ at $x = 3$:\n   - As $x \\to 3^-$, $x^2 \\to 9^-$, so $\\lfloor x^2 \\rfloor = 8$, giving $\\text{LHL}_f = \\cos(3\\pi) + 8 = -1 + 8 = 7$.\n   - As $x \\to 3^+$, $x^2 \\to 9^+$, so $\\lfloor x^2 \\rfloor = 9$, giving $\\text{RHL}_f = \\cos(3\\pi) + 9 = -1 + 9 = 8$.\n   Since $7 \\neq 8$, $f$ has a jump discontinuity at $x = 3$. (**A** is false.)\n2. $g(x) = \\sin(\\pi x/3)$ is continuous on all of $\\mathbb{R}$, with $g(3) = \\sin\\pi = 0$. (**B** is true.)\n3. For $f + g$: $\\text{LHL} = 7 + 0 = 7 \\neq 8 = 8 + 0 = \\text{RHL}$, so $f + g$ is discontinuous at $3$. (**C** is false.)\n4. For $f \\cdot g$: $\\text{LHL} = 7 \\cdot 0 = 0$, $\\text{RHL} = 8 \\cdot 0 = 0$, and $f(3)g(3) = 8 \\cdot 0 = 0$. All three match, so $f \\cdot g$ is continuous at $3$. (**D** is true.)",
+      "alternativeApproaches": [
+        "**Squeeze check on (D):** Near $x = 3$, $|f(x)| \\le 10$ is bounded while $|g(x)| \\to 0$, so $|f(x)g(x)| \\le 10|g(x)| \\to 0 = f(3)g(3)$."
+      ]
+    },
+    {
+      "id": "DC-Q18",
+      "number": 18,
       "unitId": "differential-calculus",
       "patternId": "DC-05",
       "format": "MCQ",
@@ -921,7 +977,7 @@
     },
     {
       "id": "DC-Q19",
-      "number": 18,
+      "number": 19,
       "unitId": "differential-calculus",
       "patternId": "DC-05",
       "format": "MSQ",
@@ -966,7 +1022,7 @@
     },
     {
       "id": "DC-Q20",
-      "number": 19,
+      "number": 20,
       "unitId": "differential-calculus",
       "patternId": "DC-05",
       "format": "NAT",
@@ -995,7 +1051,7 @@
     },
     {
       "id": "DC-Q21",
-      "number": 20,
+      "number": 21,
       "unitId": "differential-calculus",
       "patternId": "DC-06",
       "format": "NAT",
@@ -1024,7 +1080,7 @@
     },
     {
       "id": "DC-Q22",
-      "number": 21,
+      "number": 22,
       "unitId": "differential-calculus",
       "patternId": "DC-06",
       "format": "MCQ",
@@ -1066,7 +1122,7 @@
     },
     {
       "id": "DC-Q23",
-      "number": 22,
+      "number": 23,
       "unitId": "differential-calculus",
       "patternId": "DC-06",
       "format": "MCQ",
@@ -1108,7 +1164,7 @@
     },
     {
       "id": "DC-Q24",
-      "number": 23,
+      "number": 24,
       "unitId": "differential-calculus",
       "patternId": "DC-06",
       "format": "MSQ",
@@ -1154,7 +1210,7 @@
     },
     {
       "id": "DC-Q25",
-      "number": 24,
+      "number": 25,
       "unitId": "differential-calculus",
       "patternId": "DC-07",
       "format": "MSQ",
@@ -1200,7 +1256,7 @@
     },
     {
       "id": "DC-Q26",
-      "number": 25,
+      "number": 26,
       "unitId": "differential-calculus",
       "patternId": "DC-07",
       "format": "MSQ",
@@ -1246,7 +1302,7 @@
     },
     {
       "id": "DC-Q27",
-      "number": 26,
+      "number": 27,
       "unitId": "differential-calculus",
       "patternId": "DC-07",
       "format": "MCQ",
@@ -1288,7 +1344,7 @@
     },
     {
       "id": "DC-Q28",
-      "number": 27,
+      "number": 28,
       "unitId": "differential-calculus",
       "patternId": "DC-07",
       "format": "MCQ",
@@ -1330,7 +1386,7 @@
     },
     {
       "id": "DC-Q29",
-      "number": 28,
+      "number": 29,
       "unitId": "differential-calculus",
       "patternId": "DC-08",
       "format": "MCQ",
@@ -1372,7 +1428,7 @@
     },
     {
       "id": "DC-Q30",
-      "number": 29,
+      "number": 30,
       "unitId": "differential-calculus",
       "patternId": "DC-08",
       "format": "NAT",
@@ -1401,7 +1457,7 @@
     },
     {
       "id": "DC-Q31",
-      "number": 30,
+      "number": 31,
       "unitId": "differential-calculus",
       "patternId": "DC-08",
       "format": "MCQ",
@@ -1443,7 +1499,7 @@
     },
     {
       "id": "DC-Q32",
-      "number": 31,
+      "number": 32,
       "unitId": "differential-calculus",
       "patternId": "DC-08",
       "format": "MSQ",
@@ -1489,7 +1545,7 @@
     },
     {
       "id": "DC-Q33",
-      "number": 32,
+      "number": 33,
       "unitId": "differential-calculus",
       "patternId": "DC-08",
       "format": "MSQ",
@@ -1534,7 +1590,7 @@
     },
     {
       "id": "DC-Q34",
-      "number": 33,
+      "number": 34,
       "unitId": "differential-calculus",
       "patternId": "DC-09",
       "format": "NAT",
@@ -1563,7 +1619,7 @@
     },
     {
       "id": "DC-Q35",
-      "number": 34,
+      "number": 35,
       "unitId": "differential-calculus",
       "patternId": "DC-09",
       "format": "MCQ",
@@ -1604,8 +1660,50 @@
       ]
     },
     {
+      "id": "DC-Q36",
+      "number": 36,
+      "unitId": "differential-calculus",
+      "patternId": "DC-09",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $p(x) = (x - 1)(x - 2)(x - 4) = x^3 - 7x^2 + 14x - 8$. Consider the equation\n$$3x^2 - 14x + 14 + \\frac{1}{3}(x^3 - 7x^2 + 14x - 8) = 0.$$\nWhich of the following statements is TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It has no real root in $(1, 2)$."
+        },
+        {
+          "key": "B",
+          "text": "It has exactly one real root in $(1, 2)$ and exactly one real root in $(2, 4)$."
+        },
+        {
+          "key": "C",
+          "text": "It has exactly two distinct real roots in $(2, 4)$."
+        },
+        {
+          "key": "D",
+          "text": "It has all three real roots in $(1, 4)$."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "B"
+      },
+      "solution": "1. Recognize the integrating factor: $p'(x) + \\frac{1}{3}p(x) = 0 \\iff \\frac{d}{dx}\\bigl(e^{x/3}p(x)\\bigr) = 0$.\n2. Let $H(x) = e^{x/3}(x - 1)(x - 2)(x - 4)$: it vanishes at $1, 2, 4$, so Rolle gives $\\ge 1$ root in $(1, 2)$ and $\\ge 1$ root in $(2, 4)$.\n3. As $x \\to -\\infty$, $H(x) \\to 0$ (exponential beats cubic), and $H(1) = 0$, giving a **3rd root** in $(-\\infty, 1)$.\n4. Since the equation is a **cubic** (at most 3 real roots), there is **exactly 1** root in $(1,2)$ and **exactly 1** in $(2,4)$ (Option **B**).",
+      "commonMistake": "- **What goes wrong:** Claiming Rolle gives \"all three roots in $(1, 4)$\" (Option **D**), or failing to locate the third root in $(-\\infty, 1)$ to rule out a second root in $(1, 2)$ or $(2, 4)$.\n- **How to avoid it:** Whenever an equation is $p'(x) + kp(x) = 0$, check the sign of $p'(x)$ at the roots of $p$ — IVT + degree count is bulletproof!",
+      "fastSolution": "1. Recognize the integrating factor: $p'(x) + \\frac{1}{3}p(x) = 0 \\iff \\frac{d}{dx}\\bigl(e^{x/3}p(x)\\bigr) = 0$.\n2. Let $H(x) = e^{x/3}(x - 1)(x - 2)(x - 4)$: it vanishes at $1, 2, 4$, so Rolle gives $\\ge 1$ root in $(1, 2)$ and $\\ge 1$ root in $(2, 4)$.\n3. As $x \\to -\\infty$, $H(x) \\to 0$ (exponential beats cubic), and $H(1) = 0$, giving a **3rd root** in $(-\\infty, 1)$.\n4. Since the equation is a **cubic** (at most 3 real roots), there is **exactly 1** root in $(1,2)$ and **exactly 1** in $(2,4)$ (Option **B**).",
+      "standardSolution": "1. Compute $p'(x) = \\frac{d}{dx}(x^3 - 7x^2 + 14x - 8) = 3x^2 - 14x + 14$.\n2. Notice the given equation is literally $p'(x) + \\frac{1}{3}p(x) = 0$. Multiply by $e^{x/3} > 0$:\n   $$\\frac{d}{dx}\\bigl[e^{x/3}p(x)\\bigr] = e^{x/3}\\left(p'(x) + \\frac{1}{3}p(x)\\right) = 0.$$\n3. Let $H(x) = e^{x/3}p(x) = e^{x/3}(x-1)(x-2)(x-4)$. Then $H(1) = H(2) = H(4) = 0$.\n4. Apply Rolle's theorem on $[1, 2]$ and $[2, 4]$: $H'(x) = 0$ has **at least one** root in $(1, 2)$ and **at least one** root in $(2, 4)$.\n5. Locate the 3rd root outside $(1, 4)$: for $x < 1$, all three linear factors are negative, so $H(x) < 0$. Moreover $\\lim_{x\\to -\\infty} H(x) = 0$ (since $e^{x/3} \\to 0$ faster than $|x|^3$). Because $H(1) = 0$ and $H$ is continuous and negative on $(-\\infty, 1)$, $H$ attains a negative global minimum at some $c_0 \\in (-\\infty, 1)$ where $H'(c_0) = 0$.\n6. Since $p'(x) + \\frac{1}{3}p(x)$ is a polynomial of **degree 3**, it has at most $3$ real roots. Therefore we have **exact** counts: $1$ in $(-\\infty, 1)$, $1$ in $(1, 2)$, and $1$ in $(2, 4)$. (**B** is true.)",
+      "alternativeApproaches": [
+        "**Direct sign check on $q(x) = 3p'(x) + p(x)$:** Evaluate $q(1) = 3p'(1) = 9 > 0$, $q(2) = 3p'(2) = -6 < 0$, $q(4) = 3p'(4) = 18 > 0$, and $q(-\\infty) = -\\infty$ — IVT puts one root in each of $(-\\infty, 1), (1, 2), (2, 4)$!"
+      ]
+    },
+    {
       "id": "DC-Q37",
-      "number": 35,
+      "number": 37,
       "unitId": "differential-calculus",
       "patternId": "DC-09",
       "format": "NAT",
@@ -1634,7 +1732,7 @@
     },
     {
       "id": "DC-Q38",
-      "number": 36,
+      "number": 38,
       "unitId": "differential-calculus",
       "patternId": "DC-09",
       "format": "MSQ",
@@ -1680,7 +1778,7 @@
     },
     {
       "id": "DC-Q39",
-      "number": 37,
+      "number": 39,
       "unitId": "differential-calculus",
       "patternId": "DC-10",
       "format": "MSQ",
@@ -1725,8 +1823,52 @@
       ]
     },
     {
+      "id": "DC-Q40",
+      "number": 40,
+      "unitId": "differential-calculus",
+      "patternId": "DC-10",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Suppose $f : (0, \\infty) \\to (0, \\infty)$ is continuously differentiable and $\\lim_{x \\to \\infty} f(x) = 4$. Which of the following statements is/are necessarily TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\lim_{x \\to \\infty} f'(x) = 0$."
+        },
+        {
+          "key": "B",
+          "text": "$\\limsup_{x \\to \\infty} f'(x) = 0$."
+        },
+        {
+          "key": "C",
+          "text": "$\\liminf_{x \\to \\infty} f'(x) = 0$."
+        },
+        {
+          "key": "D",
+          "text": "$\\liminf_{x \\to \\infty} |f'(x)| = 0$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "D"
+        ]
+      },
+      "solution": "1. Apply LMVT to $f$ on $[n, n+1]$: $\\exists c_n \\in (n, n+1)$ with $f'(c_n) = f(n+1) - f(n) \\to 4 - 4 = 0$.\n2. Hence $|f'(c_n)| \\to 0$ as $c_n \\to \\infty$, forcing $\\liminf_{x\\to\\infty} |f'(x)| = 0$ (**D** true).\n3. Counterexample for (A), (B), (C): $f(x) = 4 + \\frac{\\sin(x^3)}{x+2} > 0$ is $C^1$ with $f(x) \\to 4$, yet $\\limsup f' = +\\infty$ and $\\liminf f' = -\\infty$.\n4. Answer: **D** only.",
+      "commonMistake": "- **What goes wrong:** Assuming $\\lim_{x\\to\\infty} f(x) = L$ implies $\\lim f'(x) = 0$, or confusing $\\liminf f'(x) = 0$ (**C**) with $\\liminf |f'(x)| = 0$ (**D**).\n- **How to avoid it:** Always remember this MSQ can have **only 1 correct option** — test the fast-oscillating decaying function $L + \\frac{\\sin(x^3)}{x+2}$ immediately.",
+      "fastSolution": "1. Apply LMVT to $f$ on $[n, n+1]$: $\\exists c_n \\in (n, n+1)$ with $f'(c_n) = f(n+1) - f(n) \\to 4 - 4 = 0$.\n2. Hence $|f'(c_n)| \\to 0$ as $c_n \\to \\infty$, forcing $\\liminf_{x\\to\\infty} |f'(x)| = 0$ (**D** true).\n3. Counterexample for (A), (B), (C): $f(x) = 4 + \\frac{\\sin(x^3)}{x+2} > 0$ is $C^1$ with $f(x) \\to 4$, yet $\\limsup f' = +\\infty$ and $\\liminf f' = -\\infty$.\n4. Answer: **D** only.",
+      "standardSolution": "1. **Prove (D):** For each positive integer $n$, $f$ is continuous on $[n, n+1]$ and differentiable on $(n, n+1)$. By LMVT, $\\exists c_n \\in (n, n+1)$ such that:\n   $$f'(c_n) = \\frac{f(n+1) - f(n)}{(n+1) - n} = f(n+1) - f(n).$$\n   Since $\\lim_{x\\to\\infty} f(x) = 4$, we have $f(n+1) - f(n) \\to 4 - 4 = 0$. Therefore $|f'(c_n)| \\to 0$ along a sequence $c_n \\to \\infty$. Because $|f'(x)| \\ge 0$ everywhere, this forces $\\liminf_{x\\to\\infty} |f'(x)| = 0$. (**D** is true.)\n2. **Disprove (A), (B), (C) with one counterexample:** Set\n   $$f(x) = 4 + \\frac{\\sin(x^3)}{x + 2} \\qquad (x > 0).$$\n   - Positivity: $\\left|\\frac{\\sin(x^3)}{x+2}\\right| < \\frac{1}{2}$, so $f(x) > 3.5 > 0$ for all $x > 0$.\n   - Smoothness: clearly $C^1$ on $(0, \\infty)$.\n   - Limit: $|f(x) - 4| \\le \\frac{1}{x+2} \\to 0 \\implies \\lim_{x\\to\\infty} f(x) = 4$.\n   - Derivative: $f'(x) = \\frac{3x^2\\cos(x^3)}{x+2} - \\frac{\\sin(x^3)}{(x+2)^2}$. Choosing $x_n = (2n\\pi)^{1/3} \\to \\infty$ gives $f'(x_n) = \\frac{3x_n^2}{x_n+2} \\to +\\infty$ ($\\limsup f' = +\\infty$); choosing $y_n = ((2n+1)\\pi)^{1/3} \\to \\infty$ gives $f'(y_n) \\to -\\infty$ ($\\liminf f' = -\\infty$).\n   Thus (A), (B), and (C) are all false!",
+      "alternativeApproaches": [
+        "**Intuition check:** A curve approaching a horizontal asymptote $y = 4$ can wiggle faster and faster with shrinking amplitude, creating arbitrarily steep positive AND negative slopes while still having flat peaks ($f' = 0$)!"
+      ]
+    },
+    {
       "id": "DC-Q41",
-      "number": 38,
+      "number": 41,
       "unitId": "differential-calculus",
       "patternId": "DC-10",
       "format": "MCQ",
@@ -1768,7 +1910,7 @@
     },
     {
       "id": "DC-Q42",
-      "number": 39,
+      "number": 42,
       "unitId": "differential-calculus",
       "patternId": "DC-10",
       "format": "NAT",
@@ -1796,8 +1938,37 @@
       ]
     },
     {
+      "id": "DC-Q43",
+      "number": 43,
+      "unitId": "differential-calculus",
+      "patternId": "DC-11",
+      "format": "NAT",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $\\alpha_1$ be the infimum of all $\\alpha > 0$ such that any function $f : \\mathbb{R} \\to \\mathbb{R}$ satisfying $|f(x) - f(y)| \\le 5\\,|1 - \\cos(x - y)|^\\alpha$ ($\\forall x, y \\in \\mathbb{R}$) must be constant. Let $\\alpha_2$ be the infimum of all $\\alpha > 0$ such that any $g : \\mathbb{R} \\to \\mathbb{R}$ satisfying $|g(x) - g(y)| \\le 3\\,|x - y|^{\\alpha/2}$ ($\\forall x, y \\in \\mathbb{R}$) must be constant. Then $\\alpha_1 + \\alpha_2$ equals ______ (exact decimal).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "2.5",
+        "exact": 2.5,
+        "min": 2.5,
+        "max": 2.5,
+        "roundingNote": "exact decimal"
+      },
+      "solution": "Use the effective-power rule ($p > 1 \\implies$ constant, Notes Pt 28):\n1. $|1 - \\cos t|^\\alpha \\sim \\left(\\frac{t^2}{2}\\right)^\\alpha \\propto |t|^{2\\alpha}$, so $p = 2\\alpha > 1 \\implies \\alpha > \\frac{1}{2}$, hence $\\alpha_1 = 0.5$.\n2. $|t|^{\\alpha/2}$ has $p = \\frac{\\alpha}{2} > 1 \\implies \\alpha > 2$, hence $\\alpha_2 = 2$.\n3. Sum: $\\alpha_1 + \\alpha_2 = 0.5 + 2 = \\mathbf{2.5}$.",
+      "commonMistake": "- **What goes wrong:** Answering $\\alpha_1 = 1, \\alpha_2 = 1$ (sum $2$) by reflex instead of computing the effective power $p$ of $|t|$ first.\n- **How to avoid it:** Always substitute $t = x - y$ and expand as $t \\to 0$ until you see $C|t|^p$, then solve $p > 1$.",
+      "fastSolution": "Use the effective-power rule ($p > 1 \\implies$ constant, Notes Pt 28):\n1. $|1 - \\cos t|^\\alpha \\sim \\left(\\frac{t^2}{2}\\right)^\\alpha \\propto |t|^{2\\alpha}$, so $p = 2\\alpha > 1 \\implies \\alpha > \\frac{1}{2}$, hence $\\alpha_1 = 0.5$.\n2. $|t|^{\\alpha/2}$ has $p = \\frac{\\alpha}{2} > 1 \\implies \\alpha > 2$, hence $\\alpha_2 = 2$.\n3. Sum: $\\alpha_1 + \\alpha_2 = 0.5 + 2 = \\mathbf{2.5}$.",
+      "standardSolution": "1. Recall: if $|f(x) - f(y)| \\le C|x - y|^p$ for all $x, y \\in \\mathbb{R}$ with $p > 1$, then dividing by $|x - y|$ gives $\\left|\\frac{f(x) - f(y)}{x - y}\\right| \\le C|x - y|^{p-1} \\to 0$ as $x \\to y$. Thus $f'(y) = 0$ for all $y \\in \\mathbb{R}$, forcing $f$ to be constant.\n2. When $p = 1$, $f(x) = x$ satisfies $|f(x) - f(y)| = |x - y|$ and is **not** constant. So the exact threshold is $p > 1$.\n3. **Find $\\alpha_1$:** Put $t = x - y$. As $t \\to 0$, $1 - \\cos t = 2\\sin^2(t/2) \\sim \\frac{t^2}{2}$. Therefore:\n   $$5|1 - \\cos t|^\\alpha \\sim \\frac{5}{2^\\alpha}|t|^{2\\alpha}.$$\n   The effective power is $p = 2\\alpha$, so $p > 1 \\iff \\alpha > \\frac{1}{2}$. Hence $\\alpha_1 = \\inf(\\frac{1}{2}, \\infty) = 0.5$.\n4. **Find $\\alpha_2$:** Here the effective power is directly $p = \\frac{\\alpha}{2}$, so $p > 1 \\iff \\alpha > 2$. Hence $\\alpha_2 = \\inf(2, \\infty) = 2$.\n5. Add: $\\alpha_1 + \\alpha_2 = 0.5 + 2 = 2.5$.",
+      "alternativeApproaches": [
+        "**Sanity check with $g(x) = x$:** For $|x - y| \\le C|x - y|^{\\alpha/2}$ near $0$, you need $\\frac{\\alpha}{2} \\le 1 \\implies \\alpha \\le 2$; thus $\\alpha > 2$ rules out $g(x) = x$!"
+      ]
+    },
+    {
       "id": "DC-Q44",
-      "number": 40,
+      "number": 44,
       "unitId": "differential-calculus",
       "patternId": "DC-11",
       "format": "NAT",
@@ -1825,8 +1996,54 @@
       ]
     },
     {
+      "id": "DC-Q45",
+      "number": 45,
+      "unitId": "differential-calculus",
+      "patternId": "DC-11",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f : [0, 4] \\to [0, \\infty)$ be continuous on $[0, 4]$ and differentiable on $(0, 4)$, with $f(0) = f(4) = 0$ and $|f'(x)| \\le 3$ for all $x \\in (0, 4)$. Which of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f(x) \\le \\min\\{3x,\\, 3(4 - x)\\}$ for all $x \\in [0, 4]$."
+        },
+        {
+          "key": "B",
+          "text": "If instead $g$ is differentiable on $[-1, 3]$ with $|g'(x)| \\le 2$, $g(-1) = 1$, and $g(3) = 9$, then $g(2) = 7$."
+        },
+        {
+          "key": "C",
+          "text": "$\\int_0^4 f(x)\\,dx < 12$."
+        },
+        {
+          "key": "D",
+          "text": "$f(2)$ can be equal to $6$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "solution": "- **(A) True:** LMVT from $0$ and $4$ bounds $f$ below the tent $\\min\\{3x, 3(4-x)\\}$ (peak height $6$, area $12$).\n- **(B) True:** Average slope $\\frac{9 - 1}{3 - (-1)} = 2$ saturates $|g'| \\le 2$, forcing $g(x) = 2x + 3 \\implies g(2) = 7$.\n- **(C) True & (D) False:** Reaching $f(2) = 6$ forces $f$ to match the tent with a sharp corner at $x = 2$, violating differentiability! Hence $\\int_0^4 f(x)\\,dx < 12$.\n- Answer: **A, B, C**.",
+      "commonMistake": "- **What goes wrong:** Thinking $f(2) = 6$ is attainable by the tent function and therefore selecting **D** instead of **C**.\n- **How to avoid it:** Always check differentiability at the apex whenever a Lipschitz tent bound touches equality.",
+      "fastSolution": "- **(A) True:** LMVT from $0$ and $4$ bounds $f$ below the tent $\\min\\{3x, 3(4-x)\\}$ (peak height $6$, area $12$).\n- **(B) True:** Average slope $\\frac{9 - 1}{3 - (-1)} = 2$ saturates $|g'| \\le 2$, forcing $g(x) = 2x + 3 \\implies g(2) = 7$.\n- **(C) True & (D) False:** Reaching $f(2) = 6$ forces $f$ to match the tent with a sharp corner at $x = 2$, violating differentiability! Hence $\\int_0^4 f(x)\\,dx < 12$.\n- Answer: **A, B, C**.",
+      "standardSolution": "1. **(A):** For any $x \\in (0, 4]$, LMVT on $[0, x]$ gives $f(x) - f(0) = f'(c_1)x \\le 3x$. Similarly, LMVT on $[x, 4]$ gives $f(4) - f(x) = f'(c_2)(4-x) \\ge -3(4-x) \\implies f(x) \\le 3(4-x)$. Combining gives $f(x) \\le \\min\\{3x, 3(4-x)\\}$. (**A** is true.)\n2. **(B):** For any $x \\in (-1, 3)$, if $g(x) - g(-1) < 2(x+1)$, then LMVT on $[x, 3]$ would force average slope $> 2$, contradicting $|g'| \\le 2$. Similarly $g(x) - g(-1)$ cannot exceed $2(x+1)$. Thus $g(x) = 1 + 2(x + 1) = 2x + 3$, giving $g(2) = 7$. (**B** is true.)\n3. **(D):** Suppose $f(2) = 6$. By the same saturation argument as (B), $f$ must equal $3x$ on $[0, 2]$ (slope $+3$) and $3(4-x)$ on $[2, 4]$ (slope $-3$). Then $\\text{LHD}(2) = +3 \\neq -3 = \\text{RHD}(2)$, contradicting differentiability at $x = 2$! (**D** is false.)\n4. **(C):** The tent $T(x) = \\min\\{3x, 3(4-x)\\}$ is a triangle of base $4$ and height $6$, so $\\int_0^4 T(x)\\,dx = \\frac{1}{2}(4)(6) = 12$. Since $f$ is continuous, $f \\le T$ everywhere, and $f(2) < 6 = T(2)$ (strictly below on a neighborhood of $2$), we get $\\int_0^4 f(x)\\,dx < 12$. (**C** is true.)",
+      "alternativeApproaches": [
+        "**For (B), quick visual:** To climb $8$ units in $4$ horizontal steps with max slope $2$, you must walk at slope $+2$ the entire way — zero wiggle room!"
+      ]
+    },
+    {
       "id": "DC-Q46",
-      "number": 41,
+      "number": 46,
       "unitId": "differential-calculus",
       "patternId": "DC-11",
       "format": "MCQ",
@@ -1868,7 +2085,7 @@
     },
     {
       "id": "DC-Q47",
-      "number": 42,
+      "number": 47,
       "unitId": "differential-calculus",
       "patternId": "DC-12",
       "format": "NAT",
@@ -1897,7 +2114,7 @@
     },
     {
       "id": "DC-Q48",
-      "number": 43,
+      "number": 48,
       "unitId": "differential-calculus",
       "patternId": "DC-12",
       "format": "MCQ",
@@ -1939,7 +2156,7 @@
     },
     {
       "id": "DC-Q49",
-      "number": 44,
+      "number": 49,
       "unitId": "differential-calculus",
       "patternId": "DC-12",
       "format": "MSQ",
@@ -1985,7 +2202,7 @@
     },
     {
       "id": "DC-Q50",
-      "number": 45,
+      "number": 50,
       "unitId": "differential-calculus",
       "patternId": "DC-12",
       "format": "MCQ",
@@ -2027,7 +2244,7 @@
     },
     {
       "id": "DC-Q51",
-      "number": 46,
+      "number": 51,
       "unitId": "differential-calculus",
       "patternId": "DC-13",
       "format": "NAT",
@@ -2056,7 +2273,7 @@
     },
     {
       "id": "DC-Q52",
-      "number": 47,
+      "number": 52,
       "unitId": "differential-calculus",
       "patternId": "DC-13",
       "format": "MCQ",
@@ -2097,8 +2314,92 @@
       ]
     },
     {
+      "id": "DC-Q53",
+      "number": 53,
+      "unitId": "differential-calculus",
+      "patternId": "DC-13",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $y(x) = \\log\\!\\left(\\frac{1 + x}{1 - x}\\right)$ for $|x| < 1$. Then $y^{(n)}(0)$ for $n \\ge 1$ is equal to",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$ if $n$ is even, and $2(n - 1)!$ if $n$ is odd."
+        },
+        {
+          "key": "B",
+          "text": "$0$ if $n$ is even, and $(n - 1)!$ if $n$ is odd."
+        },
+        {
+          "key": "C",
+          "text": "$2(n - 1)!$ if $n$ is even, and $0$ if $n$ is odd."
+        },
+        {
+          "key": "D",
+          "text": "$0$ if $n$ is even, and $(-1)^{n-1} 2n!$ if $n$ is odd."
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "A"
+      },
+      "solution": "1. Expand Maclaurin series (Notes Pt 38): $\\log\\frac{1+x}{1-x} = \\log(1+x) - \\log(1-x) = 2\\left(x + \\frac{x^3}{3} + \\frac{x^5}{5} + \\cdots\\right)$.\n2. Apply $y^{(n)}(0) = n! \\times [x^n]$:\n   - Even $n$: $[x^n] = 0 \\implies y^{(n)}(0) = 0$.\n   - Odd $n$: $y^{(n)}(0) = n! \\cdot \\frac{2}{n} = 2(n - 1)!$.\n3. Answer: **A**.",
+      "commonMistake": "- **What goes wrong:** Keeping $2n!$ instead of cancelling $n$ to get $2(n-1)!$ (picking **D**), or forgetting the factor of $2$ (picking **B**).\n- **How to avoid it:** Always test $n = 1$ and $n = 3$ on $y'(x) = \\frac{2}{1 - x^2} = 2 + 2x^2 + \\cdots$ ($y'(0) = 2, y'''(0) = 4 = 2\\cdot 2!$).",
+      "fastSolution": "1. Expand Maclaurin series (Notes Pt 38): $\\log\\frac{1+x}{1-x} = \\log(1+x) - \\log(1-x) = 2\\left(x + \\frac{x^3}{3} + \\frac{x^5}{5} + \\cdots\\right)$.\n2. Apply $y^{(n)}(0) = n! \\times [x^n]$:\n   - Even $n$: $[x^n] = 0 \\implies y^{(n)}(0) = 0$.\n   - Odd $n$: $y^{(n)}(0) = n! \\cdot \\frac{2}{n} = 2(n - 1)!$.\n3. Answer: **A**.",
+      "standardSolution": "1. Split the logarithm: $y(x) = \\log(1 + x) - \\log(1 - x)$ for $|x| < 1$.\n2. Use standard $n$-th derivatives (Notes Pt 32) for $n \\ge 1$:\n   - $\\frac{d^n}{dx^n}\\log(1 + x) = \\frac{(-1)^{n-1}(n-1)!}{(1 + x)^n}$\n   - $\\frac{d^n}{dx^n}\\log(1 - x) = \\frac{(-1)^{n-1}(n-1)!(-1)^n}{(1 - x)^n} = \\frac{-(n-1)!}{(1 - x)^n}$.\n3. Subtract and evaluate at $x = 0$:\n   $$y^{(n)}(0) = (-1)^{n-1}(n-1)! - \\bigl(-(n-1)!\\bigr) = (n-1)!\\bigl[(-1)^{n-1} + 1\\bigr].$$\n4. Check parity of $n$:\n   - If $n$ is **even**, $(-1)^{n-1} = -1$, so $(-1) + 1 = 0 \\implies y^{(n)}(0) = 0$.\n   - If $n$ is **odd**, $(-1)^{n-1} = +1$, so $1 + 1 = 2 \\implies y^{(n)}(0) = 2(n-1)!$.\n5. Matches Option **A**.",
+      "alternativeApproaches": [
+        "**Odd-function parity check:** $y(-x) = -y(x)$ is odd, so every even derivative vanishes at $0$! Check $n = 1$: $y'(0) = 2 = 2(0!)$, confirming (A) in 5 seconds."
+      ]
+    },
+    {
+      "id": "DC-Q54",
+      "number": 54,
+      "unitId": "differential-calculus",
+      "patternId": "DC-13",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 3.0,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $y(x) = x\\cos(2x)$. By Leibniz's rule, the value of $y^{(10)}\\!\\left(\\frac{\\pi}{4}\\right)$ is",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-2^8 \\cdot 10$"
+        },
+        {
+          "key": "B",
+          "text": "$2^9 \\cdot 10$"
+        },
+        {
+          "key": "C",
+          "text": "$2^8 \\cdot 10$"
+        },
+        {
+          "key": "D",
+          "text": "$-2^9 \\cdot 10$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "D"
+      },
+      "solution": "1. Apply Leibniz rule with $u = x, v = \\cos(2x)$:\n   $$y^{(10)}(x) = x\\cdot 2^{10}\\cos(2x + 5\\pi) + \\binom{10}{1}\\cdot 1 \\cdot 2^9\\cos\\!\\left(2x + \\frac{9\\pi}{2}\\right).$$\n2. Evaluate at $x = \\frac{\\pi}{4}$ ($2x = \\frac{\\pi}{2}$):\n   - First term: $\\cos\\!\\left(\\frac{11\\pi}{2}\\right) = 0$.\n   - Second term: $10\\cdot 2^9\\cos(5\\pi) = 10\\cdot 2^9(-1) = \\mathbf{-2^9\\cdot 10}$ (Option **D**).",
+      "commonMistake": "- **What goes wrong:** Dropping the binomial coefficient $\\binom{10}{1} = 10$, or getting $+2^9\\cdot 10$ by miscomputing $\\cos(5\\pi)$ as $+1$ (Option **B**).\n- **How to avoid it:** Always remember $\\cos(k\\pi) = (-1)^k$, so $\\cos(5\\pi) = -1$.",
+      "fastSolution": "1. Apply Leibniz rule with $u = x, v = \\cos(2x)$:\n   $$y^{(10)}(x) = x\\cdot 2^{10}\\cos(2x + 5\\pi) + \\binom{10}{1}\\cdot 1 \\cdot 2^9\\cos\\!\\left(2x + \\frac{9\\pi}{2}\\right).$$\n2. Evaluate at $x = \\frac{\\pi}{4}$ ($2x = \\frac{\\pi}{2}$):\n   - First term: $\\cos\\!\\left(\\frac{11\\pi}{2}\\right) = 0$.\n   - Second term: $10\\cdot 2^9\\cos(5\\pi) = 10\\cdot 2^9(-1) = \\mathbf{-2^9\\cdot 10}$ (Option **D**).",
+      "standardSolution": "1. Recall $\\frac{d^k}{dx^k}\\cos(2x) = 2^k\\cos\\!\\left(2x + \\frac{k\\pi}{2}\\right)$ (Notes Pt 32).\n2. Apply Leibniz's rule with $u(x) = x$ ($u' = 1$, $u^{(r)} = 0$ for $r \\ge 2$) and $v(x) = \\cos(2x)$:\n   $$y^{(10)}(x) = \\binom{10}{0} x \\cdot 2^{10}\\cos\\!\\left(2x + \\frac{10\\pi}{2}\\right) + \\binom{10}{1}(1)\\cdot 2^9\\cos\\!\\left(2x + \\frac{9\\pi}{2}\\right).$$\n3. Simplify the angles at $x = \\frac{\\pi}{4}$ (so $2x = \\frac{\\pi}{2}$):\n   - $\\frac{\\pi}{2} + 5\\pi = \\frac{11\\pi}{2}$: since $\\cos(\\text{odd}\\cdot\\frac{\\pi}{2}) = 0$, the entire first term vanishes!\n   - $\\frac{\\pi}{2} + \\frac{9\\pi}{2} = \\frac{10\\pi}{2} = 5\\pi$: since $\\cos(5\\pi) = \\cos\\pi = -1$, the second term is $10 \\cdot 2^9 \\cdot (-1) = -2^9\\cdot 10$.\n4. Thus $y^{(10)}\\!\\left(\\frac{\\pi}{4}\\right) = -2^9\\cdot 10$ (**D**).",
+      "alternativeApproaches": [
+        "**Verify with $n = 2$ pattern:** $(x\\cos 2x)'' = -4x\\cos 2x - 4\\sin 2x$; at $x = \\pi/4$ this is $-4 = -2^1\\cdot 2$. Inductively at $n = 2m$: $(-1)^m \\cdot 2^{2m-1}\\cdot (2m)$, so $m = 5$ gives $-2^9\\cdot 10$!"
+      ]
+    },
+    {
       "id": "DC-Q55",
-      "number": 48,
+      "number": 55,
       "unitId": "differential-calculus",
       "patternId": "DC-14",
       "format": "NAT",
@@ -2127,7 +2428,7 @@
     },
     {
       "id": "DC-Q56",
-      "number": 49,
+      "number": 56,
       "unitId": "differential-calculus",
       "patternId": "DC-14",
       "format": "NAT",
@@ -2155,8 +2456,96 @@
       ]
     },
     {
+      "id": "DC-Q57",
+      "number": 57,
+      "unitId": "differential-calculus",
+      "patternId": "DC-14",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Consider Taylor's theorem for $f(x) = e^x$ about $a = 0$ with remainder $R_n(x)$ after the degree-$n$ polynomial $P_n(x)$. For $n = 1$ and $x = 1$, if $R_1(1) = \\frac{f''(c_L)}{2!} \\cdot 1^2$ (Lagrange's form) and $R_1(1) = \\frac{f''(c_C)}{1!} (1 - c_C)\\cdot 1$ (Cauchy's form), then the ratio $\\dfrac{e^{c_L}}{e^{c_C}(1 - c_C)}$ equals",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{1}{2}$"
+        },
+        {
+          "key": "B",
+          "text": "$1$"
+        },
+        {
+          "key": "C",
+          "text": "$2$"
+        },
+        {
+          "key": "D",
+          "text": "$e - 2$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "1. Both Lagrange's and Cauchy's forms equal the **exact same remainder** $R_1(1) = e - (1 + 1) = e - 2$.\n2. Equate them: $\\dfrac{e^{c_L}}{2!} = \\dfrac{e^{c_C}(1 - c_C)}{1!}$.\n3. Rearrange immediately: $\\dfrac{e^{c_L}}{e^{c_C}(1 - c_C)} = \\dfrac{2!}{1!} = \\mathbf{2}$ (Option **C**).",
+      "commonMistake": "- **What goes wrong:** Inverting the fraction to $\\frac{1}{2}$ (Option **A**), or trying to solve transcendental equations for $c_L$ and $c_C$.\n- **How to avoid it:** Always write $R_1(1)_{\\text{Lagrange}} = R_1(1)_{\\text{Cauchy}}$ side by side first — the desired ratio falls out in one algebraic step.",
+      "fastSolution": "1. Both Lagrange's and Cauchy's forms equal the **exact same remainder** $R_1(1) = e - (1 + 1) = e - 2$.\n2. Equate them: $\\dfrac{e^{c_L}}{2!} = \\dfrac{e^{c_C}(1 - c_C)}{1!}$.\n3. Rearrange immediately: $\\dfrac{e^{c_L}}{e^{c_C}(1 - c_C)} = \\dfrac{2!}{1!} = \\mathbf{2}$ (Option **C**).",
+      "standardSolution": "1. For $f(x) = e^x$ about $a = 0$, the degree-$1$ Taylor polynomial is $P_1(x) = f(0) + f'(0)x = 1 + x$.\n2. By Taylor's theorem, the exact remainder at $x = 1$ is $R_1(1) = f(1) - P_1(1) = e - 2$, regardless of which remainder form is used to express it.\n3. Since $f''(t) = e^t$:\n   - Lagrange's form: $R_1(1) = \\frac{f''(c_L)}{2!}(1 - 0)^2 = \\frac{e^{c_L}}{2}$.\n   - Cauchy's form: $R_1(1) = \\frac{f''(c_C)}{1!}(1 - c_C)^1(1 - 0) = e^{c_C}(1 - c_C)$.\n4. Equating the two expressions for $R_1(1)$:\n   $$\\frac{e^{c_L}}{2} = e^{c_C}(1 - c_C) \\implies \\frac{e^{c_L}}{e^{c_C}(1 - c_C)} = 2.$$\n5. Notice that we never need the numerical values of $c_L$ or $c_C$!",
+      "alternativeApproaches": [
+        "**Verify numerically (sanity check):** $e - 2 \\approx 0.7183$, so $e^{c_L} = 2(e-2) \\approx 1.4366$ and $e^{c_C}(1 - c_C) = e - 2 \\approx 0.7183$; their ratio is indeed $2$."
+      ]
+    },
+    {
+      "id": "DC-Q58",
+      "number": 58,
+      "unitId": "differential-calculus",
+      "patternId": "DC-14",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Which of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The Maclaurin series of $\\log(1 + x)$ converges to $\\log(1 + x)$ at $x = 1$, but diverges at $x = -1$."
+        },
+        {
+          "key": "B",
+          "text": "For $f(x) = \\begin{cases} e^{-1/x^2}, & x \\neq 0, \\\\ 0, & x = 0, \\end{cases}$ every derivative satisfies $f^{(n)}(0) = 0$, yet $f(x)$ is NOT equal to its Maclaurin series for any $x \\neq 0$."
+        },
+        {
+          "key": "C",
+          "text": "For $f(x) = \\sin x$ on $[0, 1]$, the Lagrange remainder $|R_3(1)|$ satisfies $|R_3(1)| \\le \\frac{1}{24}$."
+        },
+        {
+          "key": "D",
+          "text": "The Maclaurin series of $\\tan^{-1} x$ converges to $\\tan^{-1} x$ for all $x \\in \\mathbb{R}$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "solution": "- **(A) True:** $\\log(1+x)$ converges to $\\log 2$ at $x = 1$ (alternating series) and diverges at $x = -1$ (negative harmonic series).\n- **(B) True:** Classic smooth non-analytic function: $f^{(n)}(0) = 0$ for all $n$, yet $f(x) > 0$ for all $x \\neq 0$.\n- **(C) True:** $|R_3(1)| = \\frac{|\\sin c|}{4!} \\le \\frac{1}{24}$.\n- **(D) False:** $\\tan^{-1} x$ Maclaurin series has radius of convergence $1$ (valid only on $|x| \\le 1$, NOT all $\\mathbb{R}$!).\n- Answer: **A, B, C**.",
+      "commonMistake": "- **What goes wrong:** Assuming $\\tan^{-1} x$ equals its Maclaurin series on all of $\\mathbb{R}$ because $\\tan^{-1} x$ is smooth on all of $\\mathbb{R}$ (same fallacy as forgetting $\\frac{1}{1+x^2}$ has poles at $\\pm i$).\n- **How to avoid it:** Always check the endpoint/radius column of your Notes Pt 38 Maclaurin table!",
+      "fastSolution": "- **(A) True:** $\\log(1+x)$ converges to $\\log 2$ at $x = 1$ (alternating series) and diverges at $x = -1$ (negative harmonic series).\n- **(B) True:** Classic smooth non-analytic function: $f^{(n)}(0) = 0$ for all $n$, yet $f(x) > 0$ for all $x \\neq 0$.\n- **(C) True:** $|R_3(1)| = \\frac{|\\sin c|}{4!} \\le \\frac{1}{24}$.\n- **(D) False:** $\\tan^{-1} x$ Maclaurin series has radius of convergence $1$ (valid only on $|x| \\le 1$, NOT all $\\mathbb{R}$!).\n- Answer: **A, B, C**.",
+      "standardSolution": "1. **(A):** The Maclaurin series of $\\log(1+x)$ is $\\sum_{n=1}^\\infty \\frac{(-1)^{n-1} x^n}{n}$ with radius of convergence $R = 1$.\n   - At $x = 1$: $\\sum \\frac{(-1)^{n-1}}{n}$ converges by Leibniz's alternating series test (and equals $\\log 2$ since the remainder $R_n(1) \\to 0$).\n   - At $x = -1$: $-\\sum \\frac{1}{n}$ diverges to $-\\infty$ (harmonic series). (**A** is true.)\n2. **(B):** For $f(x) = e^{-1/x^2}$ ($x\\neq 0$), $f(0) = 0$, every derivative $f^{(n)}(x)$ for $x \\neq 0$ is of the form $P_n(1/x)e^{-1/x^2}$. Since exponentials beat all polynomials, $f^{(n)}(0) = 0$ for every $n \\ge 0$. Thus its Maclaurin series is identically $0$, which differs from $f(x) > 0$ at every $x \\neq 0$. (**B** is true.)\n3. **(C):** For $f(x) = \\sin x$ about $a = 0$, $f^{(4)}(t) = \\sin t$. The Lagrange remainder is $R_3(1) = \\frac{\\sin c}{4!}(1)^4$ for some $c \\in (0, 1)$. Since $|\\sin c| \\le 1$, $|R_3(1)| \\le \\frac{1}{24}$. (**C** is true.)\n4. **(D):** $\\tan^{-1} x = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\cdots$ is derived by integrating $\\frac{1}{1+x^2} = \\sum (-1)^n x^{2n}$, which converges **only for $|x| \\le 1$** (e.g., at $x = 2$, the terms $\\frac{2^{2n+1}}{2n+1} \\to \\infty$!). (**D** is false.)",
+      "alternativeApproaches": [
+        "**For (D), instant test:** Plug $x = 2$ into $x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\cdots$ — terms grow to $\\infty$, so it obviously diverges outside $[-1, 1]$."
+      ]
+    },
+    {
       "id": "DC-Q59",
-      "number": 50,
+      "number": 59,
       "unitId": "differential-calculus",
       "patternId": "DC-15",
       "format": "MCQ",
@@ -2198,7 +2587,7 @@
     },
     {
       "id": "DC-Q60",
-      "number": 51,
+      "number": 60,
       "unitId": "differential-calculus",
       "patternId": "DC-15",
       "format": "MSQ",
@@ -2243,7 +2632,7 @@
     },
     {
       "id": "DC-Q61",
-      "number": 52,
+      "number": 61,
       "unitId": "differential-calculus",
       "patternId": "DC-15",
       "format": "NAT",
@@ -2271,8 +2660,54 @@
       ]
     },
     {
+      "id": "DC-Q62",
+      "number": 62,
+      "unitId": "differential-calculus",
+      "patternId": "DC-15",
+      "format": "MSQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Consider $f : \\mathbb{R} \\to \\mathbb{R}$ defined by\n$$f(x) = \\begin{cases} x^4\\left(3 + \\cos\\!\\left(\\frac{1}{x}\\right)\\right), & x \\neq 0, \\\\ 0, & x = 0. \\end{cases}$$\nWhich of the following statements is/are TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f$ attains its global minimum at $x = 0$."
+        },
+        {
+          "key": "B",
+          "text": "$f$ is differentiable at $x = 0$ with $f'(0) = 0$."
+        },
+        {
+          "key": "C",
+          "text": "$f$ is strictly increasing on $[0, \\delta)$ for some $\\delta > 0$."
+        },
+        {
+          "key": "D",
+          "text": "There exists a sequence $x_n \\to 0^+$ such that $f'(x_n) < 0$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "solution": "- **(A) True:** For $x \\neq 0$, $f(x) \\ge 2x^4 > 0 = f(0) \\implies$ strict global min at $x = 0$.\n- **(B) True:** $\\left|\\frac{f(x) - 0}{x}\\right| \\le 4|x|^3 \\to 0 \\implies f'(0) = 0$.\n- **(C) False & (D) True:** $f'(x) = 4x^3(3 + \\cos\\frac{1}{x}) + x^2\\sin\\frac{1}{x}$. On $x_n = \\frac{1}{2n\\pi - \\pi/2} \\to 0^+$, $\\sin(1/x_n) = -1$ and $x_n^2 \\gg x_n^3$, so $f'(x_n) < 0$!\n- Answer: **A, B, D**.",
+      "commonMistake": "- **What goes wrong:** Assuming that having a strict global minimum at $x = 0$ (and $f(x) \\ge 2x^4$) forces $f$ to be increasing on some interval $[0, \\delta)$ (selecting **C**).\n- **How to avoid it:** Always differentiate $x^p(c + \\cos(1/x))$ — the chain rule drops the power by $2$ (from $x^4$ to $x^2\\sin(1/x)$), dominating $x^3$ near $0$!",
+      "fastSolution": "- **(A) True:** For $x \\neq 0$, $f(x) \\ge 2x^4 > 0 = f(0) \\implies$ strict global min at $x = 0$.\n- **(B) True:** $\\left|\\frac{f(x) - 0}{x}\\right| \\le 4|x|^3 \\to 0 \\implies f'(0) = 0$.\n- **(C) False & (D) True:** $f'(x) = 4x^3(3 + \\cos\\frac{1}{x}) + x^2\\sin\\frac{1}{x}$. On $x_n = \\frac{1}{2n\\pi - \\pi/2} \\to 0^+$, $\\sin(1/x_n) = -1$ and $x_n^2 \\gg x_n^3$, so $f'(x_n) < 0$!\n- Answer: **A, B, D**.",
+      "standardSolution": "1. **(A):** Since $-1 \\le \\cos(1/x) \\le 1$, we have $2 \\le 3 + \\cos(1/x) \\le 4$ for all $x \\neq 0$. Thus $2x^4 \\le f(x) \\le 4x^4$ for all $x \\neq 0$. Since $2x^4 > 0 = f(0)$ for $x \\neq 0$, $f$ attains its strict global minimum at $x = 0$. (**A** is true.)\n2. **(B):** For $h \\neq 0$, $0 \\le \\left|\\frac{f(h) - f(0)}{h}\\right| \\le 4|h|^3 \\to 0$ as $h \\to 0$. By Squeeze Theorem, $f'(0) = 0$. (**B** is true.)\n3. **(D) and (C):** For $x \\neq 0$, differentiate using the product and chain rules:\n   $$f'(x) = 4x^3\\left(3 + \\cos\\frac{1}{x}\\right) + x^4\\left(-\\sin\\frac{1}{x}\\right)\\left(-\\frac{1}{x^2}\\right) = 4x^3\\left(3 + \\cos\\frac{1}{x}\\right) + x^2\\sin\\frac{1}{x}.$$\n   Evaluate along the sequence $x_n = \\frac{1}{2n\\pi - \\pi/2} \\to 0^+$ (so $\\cos(1/x_n) = 0$ and $\\sin(1/x_n) = -1$):\n   $$f'(x_n) = 12x_n^3 - x_n^2 = x_n^2(12x_n - 1).$$\n   For all $n \\ge 1$, $x_n < \\frac{1}{12}$ (actually for $n \\ge 3$, $x_n \\approx \\frac{1}{17.3} < \\frac{1}{12}$), so $f'(x_n) < 0$! Hence **D** is true, which immediately implies $f$ is NOT increasing on $[0, \\delta)$ for any $\\delta > 0$ (**C** is false).",
+      "alternativeApproaches": [
+        "**Comparison test for monotonicity:** Notice $f$ sits trapped between $2x^4$ and $4x^4$, yet wiggles rapidly enough between those parabolas to dip downward infinitely often as $x \\to 0^+$."
+      ]
+    },
+    {
       "id": "DC-Q63",
-      "number": 53,
+      "number": 63,
       "unitId": "differential-calculus",
       "patternId": "DC-16",
       "format": "NAT",
@@ -2301,7 +2736,7 @@
     },
     {
       "id": "DC-Q64",
-      "number": 54,
+      "number": 64,
       "unitId": "differential-calculus",
       "patternId": "DC-16",
       "format": "NAT",
@@ -2330,7 +2765,7 @@
     },
     {
       "id": "DC-Q65",
-      "number": 55,
+      "number": 65,
       "unitId": "differential-calculus",
       "patternId": "DC-16",
       "format": "MCQ",
@@ -2372,7 +2807,7 @@
     },
     {
       "id": "DC-Q66",
-      "number": 56,
+      "number": 66,
       "unitId": "differential-calculus",
       "patternId": "DC-16",
       "format": "MCQ",
@@ -2414,7 +2849,7 @@
     },
     {
       "id": "DC-Q67",
-      "number": 57,
+      "number": 67,
       "unitId": "differential-calculus",
       "patternId": "DC-17",
       "format": "NAT",
@@ -2443,7 +2878,7 @@
     },
     {
       "id": "DC-Q68",
-      "number": 58,
+      "number": 68,
       "unitId": "differential-calculus",
       "patternId": "DC-17",
       "format": "MCQ",
@@ -2484,8 +2919,53 @@
       ]
     },
     {
+      "id": "DC-Q69",
+      "number": 69,
+      "unitId": "differential-calculus",
+      "patternId": "DC-17",
+      "format": "MSQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be twice differentiable. Which of the following statements is/are necessarily TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "If $f''(c) = 0$, then $(c, f(c))$ is a point of inflection of $f$."
+        },
+        {
+          "key": "B",
+          "text": "If $f''(x) > 0$ for all $x \\in \\mathbb{R}$, then $f$ can have at most one critical point on $\\mathbb{R}$."
+        },
+        {
+          "key": "C",
+          "text": "If $f''(x) \\ge 0$ for all $x \\in \\mathbb{R}$, then $f(x) \\ge f(0) + f'(0)x$ for all $x \\in \\mathbb{R}$."
+        },
+        {
+          "key": "D",
+          "text": "If $(c, f(c))$ is a point of inflection of $f$, then $f'(c) = 0$."
+        }
+      ],
+      "answer": {
+        "type": "MSQ",
+        "correct": [
+          "B",
+          "C"
+        ]
+      },
+      "solution": "- **(A) False:** $f(x) = x^4$ has $f''(0) = 0$ with NO sign change (local min, not inflection).\n- **(B) True:** $f'' > 0 \\implies f'$ strictly increasing $\\implies f'(x) = 0$ has at most $1$ real root.\n- **(C) True:** Convexity puts the graph on or above its tangent line at $0$: $f(x) = f(0) + f'(0)x + \\frac{f''(c)}{2}x^2 \\ge f(0) + f'(0)x$.\n- **(D) False:** $f(x) = x^3 + x$ has an inflection at $x = 0$ with $f'(0) = 1 \\neq 0$.\n- Answer: **B, C**.",
+      "commonMistake": "- **What goes wrong:** Confusing \"point of inflection\" with \"horizontal inflection point\" ($f'(c) = 0$) in (D), or skipping the sign-change test in (A).\n- **How to avoid it:** Keep $x^4$ (for A) and $x^3 + x$ (for D) as instant mental counterexamples.",
+      "fastSolution": "- **(A) False:** $f(x) = x^4$ has $f''(0) = 0$ with NO sign change (local min, not inflection).\n- **(B) True:** $f'' > 0 \\implies f'$ strictly increasing $\\implies f'(x) = 0$ has at most $1$ real root.\n- **(C) True:** Convexity puts the graph on or above its tangent line at $0$: $f(x) = f(0) + f'(0)x + \\frac{f''(c)}{2}x^2 \\ge f(0) + f'(0)x$.\n- **(D) False:** $f(x) = x^3 + x$ has an inflection at $x = 0$ with $f'(0) = 1 \\neq 0$.\n- Answer: **B, C**.",
+      "standardSolution": "1. **(A):** Counterexample: $f(x) = x^4$ satisfies $f''(0) = 0$, yet $f''(x) = 12x^2 \\ge 0$ everywhere, so $(0, 0)$ is a strict global minimum, not an inflection point. (**A** is false.)\n2. **(B):** Since $f''(x) > 0$ for all $x \\in \\mathbb{R}$, $f'$ is strictly increasing on $\\mathbb{R}$. A strictly increasing function can take the value $0$ at most once. Because $f$ is differentiable everywhere, critical points are precisely zeros of $f'$, so $f$ has at most one critical point. (**B** is true.)\n3. **(C):** For any $x \\neq 0$, Taylor's theorem with Lagrange remainder at $a = 0$ gives $f(x) = f(0) + f'(0)x + \\frac{f''(c)}{2}x^2$ for some $c$ between $0$ and $x$. Since $f''(c) \\ge 0$ and $x^2 \\ge 0$, we have $\\frac{f''(c)}{2}x^2 \\ge 0$, so $f(x) \\ge f(0) + f'(0)x$. (At $x = 0$, equality holds.) (**C** is true.)\n4. **(D):** Counterexample: $f(x) = x^3 + x$ has $f''(x) = 6x$ (flips sign at $x = 0$, so $(0, 0)$ IS an inflection point), yet $f'(0) = 1 \\neq 0$. (**D** is false.)",
+      "alternativeApproaches": [
+        "**For (C), LMVT view:** $f'' \\ge 0 \\implies f'$ is non-decreasing, so $g(x) = f(x) - f(0) - f'(0)x$ has $g' = f'(x) - f'(0)$ negative for $x<0$ and positive for $x>0$, giving min $g(0) = 0$."
+      ]
+    },
+    {
       "id": "DC-Q70",
-      "number": 59,
+      "number": 70,
       "unitId": "differential-calculus",
       "patternId": "DC-17",
       "format": "MCQ",
@@ -2527,7 +3007,7 @@
     },
     {
       "id": "DC-Q71",
-      "number": 60,
+      "number": 71,
       "unitId": "differential-calculus",
       "patternId": "DC-18",
       "format": "MCQ",
@@ -2569,7 +3049,7 @@
     },
     {
       "id": "DC-Q72",
-      "number": 61,
+      "number": 72,
       "unitId": "differential-calculus",
       "patternId": "DC-18",
       "format": "NAT",
@@ -2598,7 +3078,7 @@
     },
     {
       "id": "DC-Q73",
-      "number": 62,
+      "number": 73,
       "unitId": "differential-calculus",
       "patternId": "DC-18",
       "format": "MSQ",
@@ -2644,7 +3124,7 @@
     },
     {
       "id": "DC-Q74",
-      "number": 63,
+      "number": 74,
       "unitId": "differential-calculus",
       "patternId": "DC-18",
       "format": "MCQ",
@@ -2686,7 +3166,7 @@
     },
     {
       "id": "DC-Q75",
-      "number": 64,
+      "number": 75,
       "unitId": "differential-calculus",
       "patternId": "DC-19",
       "format": "MCQ",
@@ -2728,7 +3208,7 @@
     },
     {
       "id": "DC-Q76",
-      "number": 65,
+      "number": 76,
       "unitId": "differential-calculus",
       "patternId": "DC-19",
       "format": "MCQ",
@@ -2770,7 +3250,7 @@
     },
     {
       "id": "DC-Q77",
-      "number": 66,
+      "number": 77,
       "unitId": "differential-calculus",
       "patternId": "DC-19",
       "format": "MSQ",
@@ -2816,7 +3296,7 @@
     },
     {
       "id": "DC-Q78",
-      "number": 67,
+      "number": 78,
       "unitId": "differential-calculus",
       "patternId": "DC-19",
       "format": "NAT",
@@ -2845,7 +3325,7 @@
     },
     {
       "id": "DC-Q79",
-      "number": 68,
+      "number": 79,
       "unitId": "differential-calculus",
       "patternId": "DC-20",
       "format": "MSQ",
@@ -2891,7 +3371,7 @@
     },
     {
       "id": "DC-Q80",
-      "number": 69,
+      "number": 80,
       "unitId": "differential-calculus",
       "patternId": "DC-20",
       "format": "MCQ",
@@ -2933,7 +3413,7 @@
     },
     {
       "id": "DC-Q81",
-      "number": 70,
+      "number": 81,
       "unitId": "differential-calculus",
       "patternId": "DC-20",
       "format": "MCQ",
@@ -2975,7 +3455,7 @@
     },
     {
       "id": "DC-Q82",
-      "number": 71,
+      "number": 82,
       "unitId": "differential-calculus",
       "patternId": "DC-20",
       "format": "NAT",
@@ -3004,7 +3484,7 @@
     },
     {
       "id": "DC-Q83",
-      "number": 72,
+      "number": 83,
       "unitId": "differential-calculus",
       "patternId": "DC-20",
       "format": "MSQ",
@@ -3049,7 +3529,7 @@
     },
     {
       "id": "DC-Q84",
-      "number": 73,
+      "number": 84,
       "unitId": "differential-calculus",
       "patternId": "DC-21",
       "format": "NAT",
@@ -3078,7 +3558,7 @@
     },
     {
       "id": "DC-Q85",
-      "number": 74,
+      "number": 85,
       "unitId": "differential-calculus",
       "patternId": "DC-21",
       "format": "MCQ",
@@ -3120,7 +3600,7 @@
     },
     {
       "id": "DC-Q86",
-      "number": 75,
+      "number": 86,
       "unitId": "differential-calculus",
       "patternId": "DC-21",
       "format": "MSQ",
@@ -3164,8 +3644,205 @@
       ]
     },
     {
+      "id": "DC-Q87",
+      "number": 87,
+      "unitId": "differential-calculus",
+      "patternId": "DC-21",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $f(x, y) = \\dfrac{xy(x^2 + \\alpha y^2)}{x^2 + y^2}$ for $(x, y) \\neq (0, 0)$ and $f(0, 0) = 0$. The unique real value of $\\alpha$ for which $f_{xy}(0, 0) = f_{yx}(0, 0)$ is",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-1$"
+        },
+        {
+          "key": "B",
+          "text": "$0$"
+        },
+        {
+          "key": "C",
+          "text": "$1$"
+        },
+        {
+          "key": "D",
+          "text": "$2$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "1. Using the exact same calculation as **Q84**:\n   - $f_y(x, 0) = \\lim_{k\\to 0}\\frac{x(x^2 + \\alpha k^2)}{x^2 + k^2} = x \\implies f_{xy}(0, 0) = 1$.\n   - $f_x(0, y) = \\lim_{h\\to 0}\\frac{y(h^2 + \\alpha y^2)}{h^2 + y^2} = \\alpha y \\implies f_{yx}(0, 0) = \\alpha$.\n2. Equate: $1 = \\alpha \\implies \\alpha = \\mathbf{1}$ (Option **C**).",
+      "commonMistake": "- **What goes wrong:** Guessing $\\alpha = -1$ (Option **A**) because $\\frac{xy(x^2-y^2)}{x^2+y^2}$ is the most famous Peano counterexample (that's precisely the one where $f_{xy} \\neq f_{yx}$!).\n- **How to avoid it:** Always substitute $\\alpha$ back into $f$: $\\alpha = 1$ collapses $f$ to $xy$ immediately.",
+      "fastSolution": "1. Using the exact same calculation as **Q84**:\n   - $f_y(x, 0) = \\lim_{k\\to 0}\\frac{x(x^2 + \\alpha k^2)}{x^2 + k^2} = x \\implies f_{xy}(0, 0) = 1$.\n   - $f_x(0, y) = \\lim_{h\\to 0}\\frac{y(h^2 + \\alpha y^2)}{h^2 + y^2} = \\alpha y \\implies f_{yx}(0, 0) = \\alpha$.\n2. Equate: $1 = \\alpha \\implies \\alpha = \\mathbf{1}$ (Option **C**).",
+      "standardSolution": "1. Note $f(x, 0) = f(0, y) = 0$, so $f_x(0, 0) = f_y(0, 0) = 0$.\n2. **Compute $f_{xy}(0, 0)$:** For $x \\neq 0$,\n   $$f_y(x, 0) = \\lim_{k\\to 0}\\frac{f(x, k) - 0}{k} = \\lim_{k\\to 0}\\frac{x(x^2 + \\alpha k^2)}{x^2 + k^2} = \\frac{x^3}{x^2} = x.$$\n   Therefore $f_{xy}(0, 0) = \\lim_{h\\to 0}\\frac{h - 0}{h} = 1$.\n3. **Compute $f_{yx}(0, 0)$:** For $y \\neq 0$,\n   $$f_x(0, y) = \\lim_{h\\to 0}\\frac{f(h, y) - 0}{h} = \\lim_{h\\to 0}\\frac{y(h^2 + \\alpha y^2)}{h^2 + y^2} = \\frac{\\alpha y^3}{y^2} = \\alpha y.$$\n   Therefore $f_{yx}(0, 0) = \\lim_{k\\to 0}\\frac{\\alpha k - 0}{k} = \\alpha$.\n4. Set $f_{xy}(0, 0) = f_{yx}(0, 0)$: $\\alpha = 1$.\n5. (Sanity check: when $\\alpha = 1$, $f(x, y) = \\frac{xy(x^2+y^2)}{x^2+y^2} = xy$ everywhere, which is a smooth polynomial with $f_{xy} = f_{yx} = 1$!)",
+      "alternativeApproaches": [
+        "**Algebraic cancellation eye-test:** Setting $\\alpha = 1$ makes $(x^2 + \\alpha y^2)$ cancel the denominator $(x^2 + y^2)$ identically, turning $f$ into $xy$!"
+      ]
+    },
+    {
+      "id": "DC-Q88",
+      "number": 88,
+      "unitId": "differential-calculus",
+      "patternId": "DC-22",
+      "format": "MCQ",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $u(x, y) = \\sin^{-1}\\!\\left(\\dfrac{x^3 + y^3}{\\sqrt{x} + \\sqrt{y}}\\right)$ for $x > 0, y > 0$ (where the argument lies in $(0, 1)$). Then $x u_x + y u_y$ equals",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\frac{5}{2} \\sin u$"
+        },
+        {
+          "key": "B",
+          "text": "$\\frac{5}{2} \\tan u$"
+        },
+        {
+          "key": "C",
+          "text": "$\\frac{5}{2} \\cot u$"
+        },
+        {
+          "key": "D",
+          "text": "$\\frac{3}{2} \\tan u$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "B"
+      },
+      "solution": "1. Apply Euler to $f(x, y) = \\sin u = \\frac{x^3 + y^3}{\\sqrt{x} + \\sqrt{y}}$, which is homogeneous of degree $n = 3 - \\frac{1}{2} = \\frac{5}{2}$.\n2. Euler gives $xf_x + yf_y = \\frac{5}{2}f \\implies (\\cos u)(xu_x + yu_y) = \\frac{5}{2}\\sin u$.\n3. Divide by $\\cos u$: $xu_x + yu_y = \\mathbf{\\frac{5}{2}\\tan u}$ (Option **B**).",
+      "commonMistake": "- **What goes wrong:** Writing $\\frac{5}{2}\\sin u$ (forgetting to divide by $g'(u) = \\cos u$, Option **A**), or using $n = 3 - 2 = 1$.\n- **How to avoid it:** Always write $f = g(u)$, apply Euler to $f$, and remember the chain-rule derivative $g'(u)$ on the LHS.",
+      "fastSolution": "1. Apply Euler to $f(x, y) = \\sin u = \\frac{x^3 + y^3}{\\sqrt{x} + \\sqrt{y}}$, which is homogeneous of degree $n = 3 - \\frac{1}{2} = \\frac{5}{2}$.\n2. Euler gives $xf_x + yf_y = \\frac{5}{2}f \\implies (\\cos u)(xu_x + yu_y) = \\frac{5}{2}\\sin u$.\n3. Divide by $\\cos u$: $xu_x + yu_y = \\mathbf{\\frac{5}{2}\\tan u}$ (Option **B**).",
+      "standardSolution": "1. Because $\\sin^{-1}$ is not homogeneous, rewrite the equation as:\n   $$f(x, y) = \\sin u(x, y) = \\frac{x^3 + y^3}{x^{1/2} + y^{1/2}}.$$\n2. Check homogeneity of $f$: for any $t > 0$,\n   $$f(tx, ty) = \\frac{t^3(x^3 + y^3)}{t^{1/2}(x^{1/2} + y^{1/2})} = t^{3 - 1/2} f(x, y) = t^{5/2} f(x, y).$$\n   So $f$ is homogeneous of degree $n = \\frac{5}{2}$.\n3. Apply Euler's theorem to $f$: $x f_x + y f_y = \\frac{5}{2} f$.\n4. Use the chain rule: $f_x = (\\cos u)u_x$ and $f_y = (\\cos u)u_y$. Substitute:\n   $$x(\\cos u)u_x + y(\\cos u)u_y = \\frac{5}{2}\\sin u \\implies (\\cos u)(xu_x + yu_y) = \\frac{5}{2}\\sin u.$$\n5. Since the argument of $\\sin^{-1}$ lies in $(0, 1)$, $u \\in (0, \\frac{\\pi}{2})$, so $\\cos u > 0$. Dividing by $\\cos u$ gives:\n   $$xu_x + yu_y = \\frac{5}{2}\\tan u.$$",
+      "alternativeApproaches": [
+        "**General formula for $u = g^{-1}(f)$:** $xu_x + yu_y = n \\cdot \\frac{g(u)}{g'(u)}$. For $g(u) = \\sin u$, that gives $\\frac{5}{2}\\cdot\\frac{\\sin u}{\\cos u} = \\frac{5}{2}\\tan u$ instantly!"
+      ]
+    },
+    {
+      "id": "DC-Q89",
+      "number": 89,
+      "unitId": "differential-calculus",
+      "patternId": "DC-22",
+      "format": "MCQ",
+      "difficulty": "Trap-Heavy",
+      "targetTimeMin": 2.5,
+      "isHybridTwist": true,
+      "marks": 2,
+      "negativeMarks": 0.666667,
+      "statement": "Let $f : \\mathbb{R}^2 \\to \\mathbb{R}$ be a continuous function. Define $h : \\mathbb{R} \\to \\mathbb{R}$ by\n$$h(x) = \\int_0^{x^2} \\int_0^{x} f(u, v)\\,du\\,dv.$$\nThen $h'(1)$ equals",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f(1, 1)$"
+        },
+        {
+          "key": "B",
+          "text": "$\\displaystyle\\int_0^1 \\bigl(f(1, v) + f(v, 1)\\bigr)\\,dv$"
+        },
+        {
+          "key": "C",
+          "text": "$\\displaystyle\\int_0^1 f(1, v)\\,dv + 2\\int_0^1 f(u, 1)\\,du$"
+        },
+        {
+          "key": "D",
+          "text": "$3\\displaystyle\\int_0^1 f(t, t)\\,dt$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "C"
+      },
+      "solution": "1. Let $H(a, b) = \\int_0^b \\int_0^a f(u, v)\\,du\\,dv$, so $h(x) = H(x, x^2)$.\n2. By multivariable chain rule (Notes Pt 54):\n   $$h'(x) = H_a(x, x^2)\\cdot 1 + H_b(x, x^2)\\cdot 2x = \\int_0^{x^2} f(x, v)\\,dv + 2x\\int_0^x f(u, x^2)\\,du.$$\n3. Plug in $x = 1$: $h'(1) = \\displaystyle\\int_0^1 f(1, v)\\,dv + 2\\int_0^1 f(u, 1)\\,du$ (Option **C**).",
+      "commonMistake": "- **What goes wrong:** Dropping the chain-rule factor $2$ from $\\frac{d}{dx}(x^2) = 2x$ (picking Option **B**), or naively applying 1D FTC twice to get $f(1, 1)$ (Option **A**).\n- **How to avoid it:** Always verify integral-derivative MCQs in 10 seconds with a tiny asymmetric test function like $f(u, v) = u$!",
+      "fastSolution": "1. Let $H(a, b) = \\int_0^b \\int_0^a f(u, v)\\,du\\,dv$, so $h(x) = H(x, x^2)$.\n2. By multivariable chain rule (Notes Pt 54):\n   $$h'(x) = H_a(x, x^2)\\cdot 1 + H_b(x, x^2)\\cdot 2x = \\int_0^{x^2} f(x, v)\\,dv + 2x\\int_0^x f(u, x^2)\\,du.$$\n3. Plug in $x = 1$: $h'(1) = \\displaystyle\\int_0^1 f(1, v)\\,dv + 2\\int_0^1 f(u, 1)\\,du$ (Option **C**).",
+      "standardSolution": "1. Define the two-variable function $H(a, b) = \\int_0^b \\left(\\int_0^a f(u, v)\\,du\\right)dv$. Then $h(x) = H(a(x), b(x))$ with $a(x) = x$ and $b(x) = x^2$.\n2. Compute the partial derivatives of $H$ using FTC (since $f$ is continuous, the order of integration may be swapped):\n   - $H_a(a, b) = \\frac{\\partial}{\\partial a}\\int_0^b \\left(\\int_0^a f(u, v)\\,du\\right)dv = \\int_0^b f(a, v)\\,dv$.\n   - $H_b(a, b) = \\frac{\\partial}{\\partial b}\\int_0^b \\left(\\int_0^a f(u, v)\\,du\\right)dv = \\int_0^a f(u, b)\\,du$.\n3. Apply the multivariable chain rule: $h'(x) = H_a(a(x), b(x))\\,a'(x) + H_b(a(x), b(x))\\,b'(x)$:\n   $$h'(x) = \\left(\\int_0^{x^2} f(x, v)\\,dv\\right)\\cdot 1 + \\left(\\int_0^x f(u, x^2)\\,du\\right)\\cdot 2x.$$\n4. Evaluate at $x = 1$:\n   $$h'(1) = \\int_0^1 f(1, v)\\,dv + 2\\int_0^1 f(u, 1)\\,du.$$",
+      "alternativeApproaches": [
+        "**Test with $f(u, v) = u$:** Then $h(x) = x^2 \\cdot \\frac{x^2}{2} = \\frac{x^4}{2} \\implies h'(1) = 2$. Check (C): $\\int_0^1 1\\,dv + 2\\int_0^1 u\\,du = 1 + 2(\\frac{1}{2}) = 2$ ✓! (Whereas B gives $1 + \\frac{1}{2} = 1.5$ and A gives $1$.)"
+      ]
+    },
+    {
+      "id": "DC-Q90",
+      "number": 90,
+      "unitId": "differential-calculus",
+      "patternId": "DC-22",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $u(x, y) = \\dfrac{x^4 + x^2 y^2 + y^4}{x + y}$ for $x + y \\neq 0$. The value of\n$$x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy}$$\nat $(x, y) = (1, 1)$ equals ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "9",
+        "exact": 9.0,
+        "min": 9.0,
+        "max": 9.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "1. Check homogeneity degree of $u = \\frac{x^4 + x^2y^2 + y^4}{x + y}$: $n = 4 - 1 = 3$.\n2. Apply 2nd-order Euler's theorem (Notes Pt 55):\n   $$x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy} = n(n - 1)u = 3(2)u = 6u.$$\n3. Evaluate $u(1, 1) = \\frac{1 + 1 + 1}{1 + 1} = \\frac{3}{2} \\implies 6 \\times \\frac{3}{2} = \\mathbf{9}$.",
+      "commonMistake": "- **What goes wrong:** Using $n^2 u = 9u$ instead of $n(n - 1)u = 6u$, or computing all three second partials manually (slow and error-prone).\n- **How to avoid it:** Sanity-check the $n(n-1)$ formula on $u(x, y) = x^3$: $x^2(6x) + 0 + 0 = 6x^3 = 3(2)u$!",
+      "fastSolution": "1. Check homogeneity degree of $u = \\frac{x^4 + x^2y^2 + y^4}{x + y}$: $n = 4 - 1 = 3$.\n2. Apply 2nd-order Euler's theorem (Notes Pt 55):\n   $$x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy} = n(n - 1)u = 3(2)u = 6u.$$\n3. Evaluate $u(1, 1) = \\frac{1 + 1 + 1}{1 + 1} = \\frac{3}{2} \\implies 6 \\times \\frac{3}{2} = \\mathbf{9}$.",
+      "standardSolution": "1. Verify homogeneity for $t > 0$:\n   $$u(tx, ty) = \\frac{t^4(x^4 + x^2 y^2 + y^4)}{t(x + y)} = t^3 u(x, y).$$\n   Thus $u$ is homogeneous of degree $n = 3$ (and smooth near $(1, 1)$ since $1 + 1 = 2 \\neq 0$).\n2. First-order Euler gives $x u_x + y u_y = 3u$.\n3. Differentiate this identity w.r.t. $x$ and $y$, multiply by $x$ and $y$ respectively, and add (2nd-order Euler's theorem):\n   - $x(u_x + xu_{xx} + yu_{yx}) + y(xu_{xy} + u_y + yu_{yy}) = 3(xu_x + yu_y) = 9u$.\n   - Subtract $(xu_x + yu_y) = 3u$ from both sides:\n     $$x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy} = 9u - 3u = 6u = n(n - 1)u.$$\n4. Evaluate $u(1, 1) = \\frac{1^4 + 1^2(1^2) + 1^4}{1 + 1} = \\frac{3}{2}$.\n5. Answer: $6 \\times \\frac{3}{2} = 9$.",
+      "alternativeApproaches": [
+        "**1-variable slice check ($y = x$):** By symmetry, $u(x, x) = \\frac{3}{2}x^3$, whose 2nd derivative gives $x^2 \\frac{d^2}{dx^2}u(x, x) = 6u(x, x) = 9x^3$; at $x = 1$ this equals $9$!"
+      ]
+    },
+    {
+      "id": "DC-Q91",
+      "number": 91,
+      "unitId": "differential-calculus",
+      "patternId": "DC-22",
+      "format": "MCQ",
+      "difficulty": "Core",
+      "targetTimeMin": 1.5,
+      "isHybridTwist": true,
+      "marks": 1,
+      "negativeMarks": 0.333333,
+      "statement": "Let $y(x)$ be defined implicitly near $(1, 2)$ by $F(x, y) = x^3 + x y^2 - 2y^3 + 11 = 0$. Using implicit differentiation and the total differential $dy \\approx y'(1)\\,dx$, the approximate value of $y(1.02)$ is",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1.993$"
+        },
+        {
+          "key": "B",
+          "text": "$2.007$"
+        },
+        {
+          "key": "C",
+          "text": "$2.014$"
+        },
+        {
+          "key": "D",
+          "text": "$1.986$"
+        }
+      ],
+      "answer": {
+        "type": "MCQ",
+        "correct": "B"
+      },
+      "solution": "1. Compute $F_x = 3x^2 + y^2$ and $F_y = 2xy - 6y^2$.\n2. At $(1, 2)$: $F_x = 3 + 4 = 7$ and $F_y = 4 - 24 = -20$.\n3. Implicit slope: $y'(1) = -\\dfrac{F_x}{F_y} = -\\dfrac{7}{-20} = 0.35$.\n4. Linear approx.: $y(1.02) \\approx 2 + 0.35(0.02) = \\mathbf{2.007}$ (Option **B**).",
+      "commonMistake": "- **What goes wrong:** Dropping the minus sign in $-\\frac{F_x}{F_y}$ (giving $1.993$, Option **A**), or doubling the step error (Option **C**).\n- **How to avoid it:** Always write $F_x\\,dx + F_y\\,dy = 0$ explicitly before solving for $dy/dx$ — impossible to lose the minus sign!",
+      "fastSolution": "1. Compute $F_x = 3x^2 + y^2$ and $F_y = 2xy - 6y^2$.\n2. At $(1, 2)$: $F_x = 3 + 4 = 7$ and $F_y = 4 - 24 = -20$.\n3. Implicit slope: $y'(1) = -\\dfrac{F_x}{F_y} = -\\dfrac{7}{-20} = 0.35$.\n4. Linear approx.: $y(1.02) \\approx 2 + 0.35(0.02) = \\mathbf{2.007}$ (Option **B**).",
+      "standardSolution": "1. Confirm $(1, 2)$ lies on the curve: $F(1, 2) = 1^3 + 1(2^2) - 2(2^3) + 11 = 1 + 4 - 16 + 11 = 0$.\n2. Compute partial derivatives of $F(x, y) = x^3 + xy^2 - 2y^3 + 11$:\n   - $F_x(x, y) = 3x^2 + y^2 \\implies F_x(1, 2) = 3(1) + 4 = 7$.\n   - $F_y(x, y) = 2xy - 6y^2 \\implies F_y(1, 2) = 2(1)(2) - 6(4) = 4 - 24 = -20 \\neq 0$.\n3. By the implicit function formula (total differential $dF = F_x dx + F_y dy = 0$):\n   $$y'(1) = \\left.\\frac{dy}{dx}\\right|_{(1,2)} = -\\frac{F_x(1, 2)}{F_y(1, 2)} = -\\frac{7}{-20} = \\frac{7}{20} = 0.35.$$\n4. With $dx = 1.02 - 1 = 0.02$, we get $dy \\approx 0.35 \\times 0.02 = 0.007$.\n5. Therefore $y(1.02) \\approx 2 + 0.007 = 2.007$ (**B**).",
+      "alternativeApproaches": [
+        "**Direct implicit differentiation:** Differentiate $3x^2 + y^2 + 2xy y' - 6y^2 y' = 0$ and plug in $(1, 2)$: $7 - 20y' = 0 \\implies y' = 0.35$ (avoids remembering the minus sign!)."
+      ]
+    },
+    {
       "id": "DC-Q92",
-      "number": 76,
+      "number": 92,
       "unitId": "differential-calculus",
       "patternId": "DC-23",
       "format": "MCQ",
@@ -3207,7 +3884,7 @@
     },
     {
       "id": "DC-Q93",
-      "number": 77,
+      "number": 93,
       "unitId": "differential-calculus",
       "patternId": "DC-23",
       "format": "MSQ",
@@ -3254,7 +3931,7 @@
     },
     {
       "id": "DC-Q94",
-      "number": 78,
+      "number": 94,
       "unitId": "differential-calculus",
       "patternId": "DC-23",
       "format": "MCQ",
@@ -3296,7 +3973,7 @@
     },
     {
       "id": "DC-Q95",
-      "number": 79,
+      "number": 95,
       "unitId": "differential-calculus",
       "patternId": "DC-23",
       "format": "NAT",
@@ -3325,7 +4002,7 @@
     },
     {
       "id": "DC-Q96",
-      "number": 80,
+      "number": 96,
       "unitId": "differential-calculus",
       "patternId": "DC-24",
       "format": "MCQ",
@@ -3367,7 +4044,7 @@
     },
     {
       "id": "DC-Q97",
-      "number": 81,
+      "number": 97,
       "unitId": "differential-calculus",
       "patternId": "DC-24",
       "format": "MCQ",
@@ -3409,7 +4086,7 @@
     },
     {
       "id": "DC-Q98",
-      "number": 82,
+      "number": 98,
       "unitId": "differential-calculus",
       "patternId": "DC-24",
       "format": "MSQ",
@@ -3454,8 +4131,37 @@
       ]
     },
     {
+      "id": "DC-Q99",
+      "number": 99,
+      "unitId": "differential-calculus",
+      "patternId": "DC-24",
+      "format": "NAT",
+      "difficulty": "Exam-Standard",
+      "targetTimeMin": 2.0,
+      "isHybridTwist": false,
+      "marks": 2,
+      "negativeMarks": 0,
+      "statement": "Let $f(x, y) = x^2 + 4xy + 4y^2 - 6x - 12y + 14$ for $(x, y) \\in \\mathbb{R}^2$. Note that $f$ has an entire line of critical points. The global minimum value of $f$ on $\\mathbb{R}^2$ is ______ (exact integer).",
+      "options": [],
+      "answer": {
+        "type": "NAT",
+        "display": "5",
+        "exact": 5.0,
+        "min": 5.0,
+        "max": 5.0,
+        "roundingNote": "exact integer"
+      },
+      "solution": "1. Group the quadratic terms as a perfect square: $x^2 + 4xy + 4y^2 = (x + 2y)^2$.\n2. Complete the square in $u = x + 2y$:\n   $$f(x, y) = u^2 - 6u + 14 = (u - 3)^2 + 5 = (x + 2y - 3)^2 + 5.$$\n3. Minimum occurs along the entire line $x + 2y = 3$, with global min value $\\mathbf{5}$.",
+      "commonMistake": "- **What goes wrong:** Arithmetic error when completing the square (writing $14 - 3 = 11$ instead of $14 - 9 = 5$).\n- **How to avoid it:** Always pick a concrete point on the line (like $(3, 0)$) and substitute it directly into the original $f(x, y)$ to cross-check!",
+      "fastSolution": "1. Group the quadratic terms as a perfect square: $x^2 + 4xy + 4y^2 = (x + 2y)^2$.\n2. Complete the square in $u = x + 2y$:\n   $$f(x, y) = u^2 - 6u + 14 = (u - 3)^2 + 5 = (x + 2y - 3)^2 + 5.$$\n3. Minimum occurs along the entire line $x + 2y = 3$, with global min value $\\mathbf{5}$.",
+      "standardSolution": "1. Compute the critical-point equations:\n   $$f_x = 2x + 4y - 6 = 0, \\qquad f_y = 4x + 8y - 12 = 0.$$\n   Notice the second equation is exact twice the first, so every point on the line $x + 2y = 3$ is a critical point (and $rt - s^2 = 2(8) - 4^2 = 0$).\n2. Set $u = x + 2y$. Then $x^2 + 4xy + 4y^2 = u^2$ and $-6x - 12y = -6u$.\n3. Substitute and complete the square in $u$:\n   $$f(x, y) = u^2 - 6u + 14 = (u - 3)^2 - 9 + 14 = (x + 2y - 3)^2 + 5.$$\n4. Since $(x + 2y - 3)^2 \\ge 0$ everywhere with equality on $x + 2y = 3$, the global minimum value is $5$.",
+      "alternativeApproaches": [
+        "**Substitute any point on the CP line:** Plug $(x, y) = (3, 0)$ into $f$: $9 + 0 + 0 - 18 - 0 + 14 = 5$! (Just verify $f_{xx} = 2 > 0$ so it's a min, not a max.)"
+      ]
+    },
+    {
       "id": "DC-Q100",
-      "number": 83,
+      "number": 100,
       "unitId": "differential-calculus",
       "patternId": "DC-25",
       "format": "NAT",
@@ -3484,7 +4190,7 @@
     },
     {
       "id": "DC-Q101",
-      "number": 84,
+      "number": 101,
       "unitId": "differential-calculus",
       "patternId": "DC-25",
       "format": "MCQ",
@@ -3526,7 +4232,7 @@
     },
     {
       "id": "DC-Q102",
-      "number": 85,
+      "number": 102,
       "unitId": "differential-calculus",
       "patternId": "DC-25",
       "format": "NAT",
@@ -3555,7 +4261,7 @@
     },
     {
       "id": "DC-Q103",
-      "number": 86,
+      "number": 103,
       "unitId": "differential-calculus",
       "patternId": "DC-25",
       "format": "MSQ",
@@ -3601,7 +4307,7 @@
     },
     {
       "id": "DC-Q104",
-      "number": 87,
+      "number": 104,
       "unitId": "differential-calculus",
       "patternId": "DC-26",
       "format": "MSQ",
@@ -3646,7 +4352,7 @@
     },
     {
       "id": "DC-Q105",
-      "number": 88,
+      "number": 105,
       "unitId": "differential-calculus",
       "patternId": "DC-26",
       "format": "NAT",
@@ -3675,7 +4381,7 @@
     },
     {
       "id": "DC-Q106",
-      "number": 89,
+      "number": 106,
       "unitId": "differential-calculus",
       "patternId": "DC-26",
       "format": "MSQ",
@@ -3721,7 +4427,7 @@
     },
     {
       "id": "DC-Q107",
-      "number": 90,
+      "number": 107,
       "unitId": "differential-calculus",
       "patternId": "DC-26",
       "format": "NAT",
@@ -3750,7 +4456,7 @@
     },
     {
       "id": "DC-Q108",
-      "number": 91,
+      "number": 108,
       "unitId": "differential-calculus",
       "patternId": "DC-26",
       "format": "MCQ",
